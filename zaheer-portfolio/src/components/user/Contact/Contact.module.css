@@ -1,0 +1,509 @@
+
+.contact {
+    position: relative;
+    padding: 100px 24px;
+    background: var(--page-bg);
+    overflow: hidden;
+}
+
+.container {
+    width: 100%;
+    max-width: 1150px;
+    margin: 0 auto;
+}
+
+/* SECTION HEADER */
+
+.sectionHeader {
+    max-width: 650px;
+    margin: 0 auto 55px;
+    text-align: center;
+}
+
+.eyebrow {
+    display: inline-block;
+    margin-bottom: 14px;
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+}
+
+.sectionTitle {
+    color: var(--text-primary);
+    font-size: clamp(30px, 4vw, 43px);
+    font-weight: 850;
+    letter-spacing: -1.5px;
+}
+
+.sectionTitle span {
+    color: var(--accent);
+}
+
+.headingLine {
+    width: 55px;
+    height: 4px;
+    margin: 18px auto;
+    border-radius: 20px;
+    background: var(--accent);
+}
+
+.sectionDescription {
+    color: var(--text-secondary);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* MAIN GRID */
+
+.contactGrid {
+    display: grid;
+    grid-template-columns: 0.85fr 1.4fr;
+    gap: 25px;
+    align-items: stretch;
+}
+
+/* INFORMATION CARD */
+
+.infoCard {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 35px;
+    overflow: hidden;
+    color: #ffffff;
+    background:
+        radial-gradient(
+            circle at 100% 0%,
+            rgba(59, 130, 246, 0.24),
+            transparent 40%
+        ),
+        #101827;
+    border: 1px solid rgba(148, 163, 184, 0.15);
+    border-radius: 23px;
+}
+
+.infoEyebrow {
+    color: #93b4ff;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.infoHeading h3 {
+    margin-top: 15px;
+    font-size: 27px;
+    font-weight: 800;
+    letter-spacing: -0.8px;
+}
+
+.infoHeading p {
+    margin-top: 13px;
+    color: #aab5c6;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+/* CONTACT DETAILS */
+
+.contactDetails {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    margin-top: 38px;
+}
+
+.detailItem {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    min-width: 0;
+    color: inherit;
+    text-decoration: none;
+}
+
+.detailIcon {
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 43px;
+    height: 43px;
+    color: white;
+    background: rgba(59, 130, 246, 0.2);
+    border: 1px solid rgba(96, 165, 250, 0.2);
+    border-radius: 13px;
+    font-size: 19px;
+}
+
+.detailText {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+.detailText small {
+    color: #8d9aaf;
+    font-size: 11px;
+}
+
+.detailText strong {
+    color: #f1f5f9;
+    font-size: 12px;
+    font-weight: 650;
+    overflow-wrap: anywhere;
+}
+
+/* SOCIAL LINKS */
+
+.socialSection {
+    margin-top: 38px;
+    padding-top: 24px;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.socialSection > p {
+    margin-bottom: 14px;
+    color: #aab5c6;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.socialLinks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.socialLinks a {
+    padding: 10px 17px;
+    color: #e2e8f0;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: 0.25s ease;
+}
+
+.socialLinks a:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: white;
+}
+
+/* AVAILABILITY */
+
+.availability {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-top: auto;
+    padding-top: 35px;
+    color: #cbd5e1;
+    font-size: 11px;
+    font-weight: 650;
+}
+
+.availabilityDot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #22c55e;
+    box-shadow: 0 0 12px rgba(34, 197, 94, 0.6);
+}
+
+/* FORM CARD */
+
+.formCard {
+    padding: 35px;
+    background: var(--surface);
+    border: 1px solid var(--border-color);
+    border-radius: 23px;
+}
+
+.formHeading > span {
+    color: var(--accent);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.8px;
+}
+
+.formHeading h3 {
+    margin-top: 12px;
+    color: var(--text-primary);
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: -0.7px;
+}
+
+.formHeading p {
+    margin-top: 9px;
+    color: var(--text-secondary);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* FORM */
+
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 21px;
+    margin-top: 29px;
+}
+
+.inputRow {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 17px;
+}
+
+.formGroup {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    min-width: 0;
+}
+
+.formGroup label {
+    color: var(--text-primary);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.formGroup input,
+.formGroup textarea {
+    width: 100%;
+    padding: 14px 15px;
+    color: var(--text-primary);
+    background: var(--page-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 11px;
+    outline: none;
+    font-family: inherit;
+    font-size: 13px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.formGroup input {
+    min-height: 48px;
+}
+
+.formGroup textarea {
+    min-height: 145px;
+    resize: vertical;
+    line-height: 1.7;
+}
+
+.formGroup input::placeholder,
+.formGroup textarea::placeholder {
+    color: var(--text-muted);
+}
+
+.formGroup input:focus,
+.formGroup textarea:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+/* SUBMIT BUTTON */
+
+.submitButton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    width: fit-content;
+    min-width: 175px;
+    padding: 14px 22px;
+    color: white;
+    background: var(--accent);
+    border: 0;
+    border-radius: 11px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 750;
+    cursor: pointer;
+    transition: transform 0.25s ease, opacity 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.submitButton:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px var(--accent-shadow);
+}
+
+.submitButton:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.submitButton span {
+    font-size: 15px;
+}
+
+.formNote {
+    color: var(--text-muted);
+    font-size: 10px;
+    line-height: 1.6;
+}
+
+/* TABLET */
+
+@media (max-width: 900px) {
+    .contact {
+        padding: 80px 22px;
+    }
+
+    .contactGrid {
+        grid-template-columns: 1fr 1.3fr;
+        gap: 18px;
+    }
+
+    .infoCard,
+    .formCard {
+        padding: 25px;
+    }
+
+    .infoHeading h3 {
+        font-size: 23px;
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 650px) {
+    .contact {
+        padding: 65px 16px;
+    }
+
+    .sectionHeader {
+        margin-bottom: 35px;
+    }
+
+    .sectionDescription {
+        font-size: 12px;
+    }
+
+    .contactGrid {
+        grid-template-columns: 1fr;
+        gap: 17px;
+    }
+
+    .infoCard {
+        padding: 23px;
+        border-radius: 17px;
+    }
+
+    .infoHeading h3 {
+        margin-top: 10px;
+        font-size: 22px;
+    }
+
+    .infoHeading p {
+        font-size: 12px;
+    }
+
+    .contactDetails {
+        gap: 19px;
+        margin-top: 25px;
+    }
+
+    .detailIcon {
+        width: 38px;
+        height: 38px;
+        border-radius: 11px;
+        font-size: 16px;
+    }
+
+    .detailText strong {
+        font-size: 11px;
+    }
+
+    .socialSection {
+        margin-top: 25px;
+        padding-top: 19px;
+    }
+
+    .availability {
+        padding-top: 24px;
+    }
+
+    .formCard {
+        padding: 22px;
+        border-radius: 17px;
+    }
+
+    .formHeading h3 {
+        font-size: 21px;
+    }
+
+    .formHeading p {
+        font-size: 12px;
+    }
+
+    .form {
+        gap: 17px;
+        margin-top: 23px;
+    }
+
+    .inputRow {
+        grid-template-columns: 1fr;
+        gap: 17px;
+    }
+
+    .formGroup {
+        gap: 7px;
+    }
+
+    .formGroup label {
+        font-size: 11px;
+    }
+
+    .formGroup input {
+        min-height: 45px;
+    }
+
+    .formGroup input,
+    .formGroup textarea {
+        padding: 12px;
+        font-size: 12px;
+        border-radius: 9px;
+    }
+
+    .formGroup textarea {
+        min-height: 120px;
+    }
+
+    .submitButton {
+        width: 100%;
+        min-height: 46px;
+        font-size: 12px;
+    }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 380px) {
+    .contact {
+        padding-right: 13px;
+        padding-left: 13px;
+    }
+
+    .infoCard,
+    .formCard {
+        padding: 17px;
+    }
+
+    .sectionTitle {
+        font-size: 29px;
+    }
+
+    .socialLinks a {
+        padding: 9px 13px;
+        font-size: 11px;
+    }
+}

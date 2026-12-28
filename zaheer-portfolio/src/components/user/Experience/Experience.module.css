@@ -1,0 +1,817 @@
+
+/* =========================================
+   EXPERIENCE SECTION
+========================================= */
+
+.experience {
+    position: relative;
+    width: 100%;
+    padding: 110px 6%;
+    overflow: hidden;
+    scroll-margin-top: 110px;
+
+    background: var(--page-bg);
+    color: var(--text-primary);
+}
+
+.container {
+    width: 100%;
+    max-width: 1050px;
+    margin: 0 auto;
+}
+
+/* =========================================
+   SECTION HEADER
+========================================= */
+
+.sectionHeader {
+    max-width: 720px;
+    margin: 0 auto 45px;
+    text-align: center;
+}
+
+.eyebrow {
+    display: inline-block;
+    margin-bottom: 14px;
+
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 2.5px;
+}
+
+.sectionTitle {
+    margin: 0;
+
+    color: var(--text-primary);
+    font-size: clamp(34px, 4vw, 52px);
+    font-weight: 950;
+    letter-spacing: -2px;
+    line-height: 1.2;
+}
+
+.sectionTitle span {
+    color: var(--accent);
+}
+
+.sectionDescription {
+    max-width: 580px;
+    margin: 17px auto 0;
+
+    color: var(--text-secondary);
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.headingLine {
+    width: 55px;
+    height: 4px;
+    margin: 22px auto 0;
+
+    border-radius: 20px;
+    background: linear-gradient(90deg, #3479f6, #8655e8);
+}
+
+/* =========================================
+   OVERVIEW
+========================================= */
+
+.overview {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+
+    margin-bottom: 38px;
+    padding: 20px 23px;
+
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+
+    background: var(--surface);
+}
+
+.overviewIcon {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+
+    display: grid;
+    place-items: center;
+
+    border: 1px solid var(--nav-active-border);
+    border-radius: 13px;
+
+    background: var(--accent-soft);
+    color: var(--accent);
+
+    font-size: 15px;
+    font-weight: 950;
+}
+
+.overviewContent {
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+
+    flex: 1;
+}
+
+.overviewContent strong {
+    color: var(--text-primary);
+    font-size: 14px;
+    font-weight: 850;
+}
+
+.overviewContent span {
+    color: var(--text-secondary);
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.overviewStatus {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+
+    color: var(--text-secondary);
+    font-size: 10px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.activeDot {
+    width: 7px;
+    height: 7px;
+    flex-shrink: 0;
+
+    border-radius: 50%;
+    background: #23b47d;
+    box-shadow: 0 0 0 4px rgba(35, 180, 125, 0.12);
+}
+
+/* =========================================
+   TIMELINE
+========================================= */
+
+.timeline {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.timelineItem {
+    position: relative;
+    padding-left: 40px;
+}
+
+/* Timeline line */
+
+.timelineItem::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: -25px;
+    left: 9px;
+
+    width: 1px;
+    background: var(--border-color);
+}
+
+.timelineItem:last-child::before {
+    display: none;
+}
+
+/* Timeline marker */
+
+.timelineMarker {
+    position: absolute;
+    top: 28px;
+    left: 2px;
+
+    width: 16px;
+    height: 16px;
+
+    display: grid;
+    place-items: center;
+
+    border: 2px solid var(--accent);
+    border-radius: 50%;
+
+    background: var(--page-bg);
+}
+
+.timelineMarker span {
+    width: 6px;
+    height: 6px;
+
+    border-radius: 50%;
+    background: var(--accent);
+}
+
+/* =========================================
+   EXPERIENCE CARD
+========================================= */
+
+.experienceCard {
+    min-width: 0;
+    padding: 30px;
+
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+
+    background: var(--surface);
+
+    transition:
+        border-color 0.3s ease,
+        box-shadow 0.3s ease,
+        transform 0.3s ease;
+}
+
+.experienceCard:hover {
+    transform: translateY(-3px);
+    border-color: var(--accent);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.07);
+}
+
+/* =========================================
+   CARD TOP
+========================================= */
+
+.cardTop {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+.roleInformation {
+    min-width: 0;
+}
+
+.employmentType {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    padding: 7px 10px;
+
+    border: 1px solid var(--nav-active-border);
+    border-radius: 8px;
+
+    background: var(--accent-soft);
+    color: var(--accent);
+
+    font-size: 10px;
+    font-weight: 850;
+}
+
+.briefcaseIcon {
+    font-size: 9px;
+    font-weight: 950;
+    letter-spacing: 0.5px;
+}
+
+.role {
+    margin: 16px 0 0;
+
+    color: var(--text-primary);
+    font-size: 26px;
+    font-weight: 950;
+    letter-spacing: -0.8px;
+}
+
+.company {
+    margin: 7px 0 0;
+
+    color: var(--accent);
+    font-size: 15px;
+    font-weight: 800;
+    line-height: 1.5;
+}
+
+/* =========================================
+   META INFORMATION
+========================================= */
+
+.metaInformation {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding-top: 5px;
+}
+
+.metaItem {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    color: var(--text-secondary);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.metaIcon {
+    width: 27px;
+    height: 27px;
+    flex-shrink: 0;
+
+    display: grid;
+    place-items: center;
+
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+
+    color: var(--accent);
+    font-size: 8px;
+    font-weight: 900;
+}
+
+/* =========================================
+   DIVIDER
+========================================= */
+
+.cardDivider {
+    width: 100%;
+    height: 1px;
+    margin: 25px 0;
+
+    background: var(--border-color);
+}
+
+/* =========================================
+   DESCRIPTION
+========================================= */
+
+.descriptionBlock {
+    margin-bottom: 25px;
+}
+
+.contentLabel {
+    display: block;
+    margin-bottom: 9px;
+
+    color: var(--text-muted);
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+}
+
+.description {
+    margin: 0;
+
+    color: var(--text-secondary);
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+/* =========================================
+   RESPONSIBILITIES
+========================================= */
+
+.responsibilities {
+    margin-bottom: 26px;
+}
+
+.subHeading {
+    margin: 0 0 16px;
+
+    color: var(--text-primary);
+    font-size: 14px;
+    font-weight: 900;
+}
+
+.responsibilityList {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+.responsibilityItem {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+}
+
+.checkIcon {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    margin-top: 2px;
+
+    color: var(--accent);
+}
+
+.responsibilityItem p {
+    margin: 0;
+
+    color: var(--text-secondary);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+/* =========================================
+   TECHNOLOGIES
+========================================= */
+
+.technologySection {
+    padding-top: 23px;
+    border-top: 1px solid var(--border-color);
+}
+
+.technologyList {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.technologyTag {
+    padding: 7px 11px;
+
+    border: 1px solid var(--border-color);
+    border-radius: 7px;
+
+    background: var(--page-bg);
+    color: var(--text-secondary);
+
+    font-size: 10px;
+    font-weight: 750;
+}
+
+/* =========================================
+   CARD FOOTER
+========================================= */
+
+.cardFooter {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    margin-top: 25px;
+    padding-top: 17px;
+
+    border-top: 1px solid var(--border-color);
+
+    color: var(--text-muted);
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: 1.2px;
+}
+
+.footerDot {
+    width: 7px;
+    height: 7px;
+
+    border-radius: 50%;
+    background: var(--accent);
+}
+
+/* =========================================
+   BOTTOM MESSAGE
+========================================= */
+
+.bottomMessage {
+    margin-top: 35px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+}
+
+.bottomMessage > span {
+    color: var(--accent);
+    font-size: 18px;
+}
+
+.bottomMessage p {
+    margin: 0;
+
+    color: var(--text-secondary);
+    font-size: 11px;
+    font-weight: 650;
+    text-align: center;
+}
+
+/* =========================================
+   LIGHT THEME
+========================================= */
+
+:global([data-theme="light"]) .experienceCard:hover {
+    box-shadow: 0 16px 40px rgba(30, 55, 100, 0.09);
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 768px) {
+    .experience {
+        padding: 85px 5%;
+    }
+
+    .experienceCard {
+        padding: 25px;
+    }
+
+    .cardTop {
+        gap: 18px;
+    }
+
+    .role {
+        font-size: 23px;
+    }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+    .experience {
+        padding: 68px 15px;
+    }
+
+    .sectionHeader {
+        margin-bottom: 30px;
+    }
+
+    .eyebrow {
+        font-size: 9px;
+        letter-spacing: 2px;
+    }
+
+    .sectionTitle {
+        font-size: clamp(28px, 7vw, 35px);
+        letter-spacing: -1.4px;
+    }
+
+    .sectionDescription {
+        margin-top: 12px;
+        font-size: 12px;
+        line-height: 1.75;
+    }
+
+    .headingLine {
+        width: 43px;
+        height: 3px;
+        margin-top: 17px;
+    }
+
+    /* OVERVIEW */
+
+    .overview {
+        gap: 10px;
+        margin-bottom: 25px;
+        padding: 14px;
+        border-radius: 13px;
+    }
+
+    .overviewIcon {
+        width: 38px;
+        height: 38px;
+        border-radius: 10px;
+        font-size: 12px;
+    }
+
+    .overviewContent strong {
+        font-size: 11px;
+    }
+
+    .overviewContent span {
+        font-size: 9px;
+        line-height: 1.5;
+    }
+
+    .overviewStatus {
+        font-size: 8px;
+    }
+
+    .activeDot {
+        width: 6px;
+        height: 6px;
+    }
+
+    /* TIMELINE */
+
+    .timelineItem {
+        padding-left: 24px;
+    }
+
+    .timelineItem::before {
+        left: 6px;
+    }
+
+    .timelineMarker {
+        left: 0;
+        top: 22px;
+        width: 14px;
+        height: 14px;
+    }
+
+    .timelineMarker span {
+        width: 5px;
+        height: 5px;
+    }
+
+    /* CARD */
+
+    .experienceCard {
+        padding: 17px;
+        border-radius: 15px;
+    }
+
+    .cardTop {
+        flex-direction: column;
+        gap: 17px;
+    }
+
+    .employmentType {
+        padding: 6px 8px;
+        font-size: 9px;
+    }
+
+    .role {
+        margin-top: 12px;
+        font-size: 21px;
+    }
+
+    .company {
+        font-size: 12px;
+    }
+
+    /* META */
+
+    .metaInformation {
+        width: 100%;
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 10px 15px;
+    }
+
+    .metaItem {
+        gap: 6px;
+        font-size: 9px;
+    }
+
+    .metaIcon {
+        width: 23px;
+        height: 23px;
+        font-size: 7px;
+    }
+
+    .cardDivider {
+        margin: 18px 0;
+    }
+
+    /* DESCRIPTION */
+
+    .descriptionBlock {
+        margin-bottom: 20px;
+    }
+
+    .description {
+        font-size: 11px;
+        line-height: 1.8;
+    }
+
+    /* RESPONSIBILITIES */
+
+    .responsibilities {
+        margin-bottom: 21px;
+    }
+
+    .subHeading {
+        margin-bottom: 12px;
+        font-size: 12px;
+    }
+
+    .responsibilityList {
+        gap: 11px;
+    }
+
+    .responsibilityItem {
+        gap: 8px;
+    }
+
+    .checkIcon {
+        width: 15px;
+        height: 15px;
+    }
+
+    .responsibilityItem p {
+        font-size: 10px;
+        line-height: 1.7;
+    }
+
+    /* TECHNOLOGIES */
+
+    .technologySection {
+        padding-top: 18px;
+    }
+
+    .technologyList {
+        gap: 6px;
+    }
+
+    .technologyTag {
+        padding: 6px 8px;
+        font-size: 9px;
+    }
+
+    /* FOOTER */
+
+    .cardFooter {
+        margin-top: 19px;
+        padding-top: 13px;
+        font-size: 7px;
+        letter-spacing: 0.8px;
+    }
+
+    .footerDot {
+        width: 6px;
+        height: 6px;
+    }
+
+    .bottomMessage {
+        margin-top: 25px;
+    }
+
+    .bottomMessage p {
+        font-size: 9px;
+        line-height: 1.6;
+    }
+}
+
+/* =========================================
+   EXTRA SMALL MOBILE
+========================================= */
+
+@media (max-width: 380px) {
+    .experience {
+        padding: 60px 12px;
+    }
+
+    .sectionTitle {
+        font-size: 28px;
+    }
+
+    .overview {
+        padding: 11px;
+        gap: 8px;
+    }
+
+    .overviewIcon {
+        width: 33px;
+        height: 33px;
+    }
+
+    .overviewStatus {
+        font-size: 7px;
+        gap: 5px;
+    }
+
+    .experienceCard {
+        padding: 14px;
+    }
+
+    .role {
+        font-size: 19px;
+    }
+
+    .company {
+        font-size: 11px;
+    }
+
+    .metaInformation {
+        gap: 8px 10px;
+    }
+
+    .metaItem {
+        font-size: 8px;
+    }
+
+    .responsibilityItem p {
+        font-size: 9px;
+    }
+
+    .technologyTag {
+        padding: 5px 7px;
+        font-size: 8px;
+    }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    .experience *,
+    .experience *::before,
+    .experience *::after {
+        transition: none !important;
+        animation: none !important;
+    }
+}

@@ -1,0 +1,1141 @@
+
+/* =========================================
+   MZH PORTFOLIO — ABOUT SECTION
+========================================= */
+
+.about {
+    position: relative;
+    width: 100%;
+    padding: 110px 6%;
+
+    overflow: hidden;
+    scroll-margin-top: 100px;
+
+    background: var(--section-bg);
+    color: var(--text-primary);
+}
+
+.about *,
+.about *::before,
+.about *::after {
+    box-sizing: border-box;
+}
+
+.container {
+    width: 100%;
+    max-width: 1450px;
+    margin: 0 auto;
+}
+
+/* =========================================
+   SECTION HEADER
+========================================= */
+
+.sectionHeader {
+    max-width: 680px;
+    margin: 0 auto 65px;
+    text-align: center;
+}
+
+.eyebrow {
+    display: inline-block;
+    margin-bottom: 13px;
+
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 2.8px;
+}
+
+.sectionTitle {
+    margin: 0;
+
+    color: var(--text-primary);
+    font-size: clamp(36px, 4vw, 52px);
+    font-weight: 950;
+    letter-spacing: -2px;
+}
+
+.sectionTitle span {
+    color: var(--accent);
+}
+
+.sectionDescription {
+    max-width: 530px;
+    margin: 16px auto 0;
+
+    color: var(--text-secondary);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.headingLine {
+    width: 55px;
+    height: 4px;
+    margin: 22px auto 0;
+
+    border-radius: 20px;
+    background: linear-gradient(90deg, #3479f6, #8655e8);
+}
+
+/* =========================================
+   MAIN GRID
+========================================= */
+
+.mainGrid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+
+    align-items: start;
+    gap: 65px;
+}
+
+/* =========================================
+   INTRODUCTION
+========================================= */
+
+.introduction,
+.highlightsSection {
+    min-width: 0;
+}
+
+.introLabel {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+
+    margin-bottom: 20px;
+
+    color: var(--accent);
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.introDot {
+    width: 8px;
+    height: 8px;
+
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 12px var(--accent-shadow);
+}
+
+.introTitle {
+    margin: 0 0 23px;
+
+    color: var(--text-primary);
+    font-size: clamp(29px, 3vw, 43px);
+    font-weight: 900;
+    line-height: 1.25;
+    letter-spacing: -1.5px;
+}
+
+.introTitle span {
+    color: var(--accent);
+}
+
+.paragraph {
+    margin: 0 0 15px;
+
+    color: var(--text-secondary);
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+/* =========================================
+   CAREER GOAL
+========================================= */
+
+.goalCard {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+
+    margin-top: 28px;
+    padding: 21px;
+
+    border: 1px solid rgba(66, 125, 245, 0.22);
+    border-radius: 17px;
+
+    background: linear-gradient(
+        135deg,
+        rgba(66, 125, 245, 0.10),
+        rgba(126, 82, 224, 0.06)
+    );
+
+    transition:
+        transform 0.3s ease,
+        border-color 0.3s ease;
+}
+
+.goalCard:hover {
+    transform: translateY(-3px);
+    border-color: var(--accent);
+}
+
+.goalIcon {
+    width: 45px;
+    height: 45px;
+    flex-shrink: 0;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 13px;
+
+    background: linear-gradient(135deg, #3479f6, #7350df);
+    color: #ffffff;
+
+    font-size: 27px;
+}
+
+.goalContent {
+    min-width: 0;
+}
+
+.goalLabel {
+    display: block;
+    margin-bottom: 7px;
+
+    color: var(--accent);
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+}
+
+.goalContent h4 {
+    margin: 0;
+
+    color: var(--text-primary);
+    font-size: 15px;
+    font-weight: 850;
+    line-height: 1.5;
+}
+
+.goalContent p {
+    margin: 8px 0 0;
+
+    color: var(--text-secondary);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+/* =========================================
+   PERSONAL DETAILS
+========================================= */
+
+.detailsGrid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 22px;
+
+    margin-top: 30px;
+    padding-top: 25px;
+
+    border-top: 1px solid var(--border-color);
+}
+
+.detailItem {
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.detailLabel {
+    color: var(--text-muted);
+    font-size: 9px;
+    font-weight: 850;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.detailValue {
+    color: var(--text-primary);
+    font-size: 12px;
+    font-weight: 750;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+/* =========================================
+   EXPERTISE HEADER
+========================================= */
+
+.highlightsHeader {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+
+    margin-bottom: 20px;
+}
+
+.highlightsEyebrow {
+    display: block;
+    margin-bottom: 7px;
+
+    color: var(--accent);
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.highlightsHeader h3 {
+    margin: 0;
+
+    color: var(--text-primary);
+    font-size: 25px;
+    font-weight: 900;
+    letter-spacing: -0.7px;
+}
+
+.highlightsCount {
+    padding: 7px 10px;
+
+    border: 1px solid var(--border-color);
+    border-radius: 7px;
+
+    color: var(--text-muted);
+    font-size: 9px;
+    font-weight: 850;
+    letter-spacing: 1px;
+    white-space: nowrap;
+}
+
+/* =========================================
+   EXPERTISE GRID
+========================================= */
+
+.highlightsGrid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.highlightCard {
+    min-width: 0;
+    min-height: 230px;
+
+    display: flex;
+    flex-direction: column;
+
+    padding: 20px;
+
+    border: 1px solid var(--border-color);
+    border-radius: 17px;
+
+    background: var(--surface);
+
+    transition:
+        transform 0.25s ease,
+        border-color 0.25s ease,
+        box-shadow 0.25s ease,
+        background 0.25s ease;
+}
+
+.highlightCard:hover {
+    transform: translateY(-4px);
+    border-color: var(--accent);
+    background: var(--surface-hover);
+
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+}
+
+/* CARD TOP */
+
+.cardTop {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    margin-bottom: 16px;
+}
+
+.cardIcon {
+    width: 43px;
+    height: 43px;
+    flex-shrink: 0;
+
+    display: grid;
+    place-items: center;
+
+    border: 1px solid var(--nav-active-border);
+    border-radius: 12px;
+
+    background: var(--accent-soft);
+    color: var(--accent);
+
+    font-size: 15px;
+    font-weight: 950;
+
+    transition:
+        background 0.25s ease,
+        color 0.25s ease;
+}
+
+.highlightCard:hover .cardIcon {
+    background: var(--accent);
+    color: #ffffff;
+}
+
+.cardNumber {
+    color: var(--text-muted);
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+
+/* CARD CONTENT */
+
+.cardTitle {
+    margin: 0;
+
+    color: var(--text-primary);
+    font-size: 15px;
+    font-weight: 850;
+    line-height: 1.4;
+}
+
+.cardDescription {
+    flex: 1;
+
+    margin: 9px 0 15px;
+
+    color: var(--text-secondary);
+    font-size: 11px;
+    line-height: 1.75;
+}
+
+/* CARD TAGS */
+
+.cardTags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.cardTags span {
+    padding: 5px 7px;
+
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+
+    background: var(--section-bg);
+    color: var(--text-secondary);
+
+    font-size: 9px;
+    font-weight: 750;
+    line-height: 1.4;
+}
+
+/* =========================================
+   EDUCATION CARD
+========================================= */
+
+.educationCard {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+
+    margin-top: 17px;
+    padding: 17px;
+
+    border: 1px solid var(--border-color);
+    border-radius: 15px;
+
+    background: var(--surface);
+}
+
+.educationIcon {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 11px;
+
+    background: var(--accent-soft);
+    color: var(--accent);
+
+    font-size: 12px;
+    font-weight: 950;
+}
+
+.educationContent {
+    flex: 1;
+    min-width: 0;
+}
+
+.educationContent > span {
+    display: block;
+    margin-bottom: 6px;
+
+    color: var(--accent);
+    font-size: 8px;
+    font-weight: 900;
+    letter-spacing: 1.2px;
+}
+
+.educationContent h4 {
+    margin: 0;
+
+    color: var(--text-primary);
+    font-size: 11px;
+    font-weight: 850;
+    line-height: 1.55;
+}
+
+.educationContent p {
+    margin: 5px 0 0;
+
+    color: var(--text-secondary);
+    font-size: 9px;
+    line-height: 1.6;
+}
+
+.cgpa {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+
+    padding-left: 12px;
+    border-left: 1px solid var(--border-color);
+}
+
+.cgpa strong {
+    color: var(--accent);
+    font-size: 20px;
+    font-weight: 950;
+}
+
+.cgpa span {
+    color: var(--text-muted);
+    font-size: 8px;
+    font-weight: 850;
+    letter-spacing: 1px;
+}
+
+/* =========================================
+   BOTTOM MESSAGE
+========================================= */
+
+.bottomMessage {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    margin-top: 65px;
+    padding-top: 23px;
+
+    border-top: 1px solid var(--border-color);
+}
+
+.bottomMessage p {
+    margin: 0;
+
+    color: var(--text-secondary);
+    font-size: 12px;
+    font-weight: 650;
+    text-align: center;
+    line-height: 1.7;
+}
+
+.bottomDot {
+    width: 7px;
+    height: 7px;
+    flex-shrink: 0;
+
+    border-radius: 50%;
+    background: var(--accent);
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 1100px) {
+    .about {
+        padding: 90px 5%;
+    }
+
+    .mainGrid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 45px;
+    }
+
+    .introduction {
+        max-width: 850px;
+    }
+
+    .highlightCard {
+        min-height: 220px;
+    }
+}
+
+/* =========================================
+   SMALL TABLET
+========================================= */
+
+@media (max-width: 768px) {
+    .about {
+        padding: 80px 5%;
+    }
+
+    .sectionHeader {
+        margin-bottom: 45px;
+    }
+
+    .introTitle {
+        font-size: 34px;
+    }
+
+    .highlightsGrid {
+        gap: 12px;
+    }
+
+    .highlightCard {
+        padding: 18px;
+    }
+
+    .bottomMessage {
+        margin-top: 45px;
+    }
+}
+
+/* =========================================
+   MOBILE — 600px
+   Keep expertise cards in 2 columns
+========================================= */
+
+@media (max-width: 600px) {
+    .about {
+        padding: 65px 20px;
+    }
+
+    .sectionHeader {
+        margin-bottom: 38px;
+    }
+
+    .eyebrow {
+        font-size: 9px;
+    }
+
+    .sectionTitle {
+        font-size: 34px;
+    }
+
+    .sectionDescription {
+        margin-top: 12px;
+        font-size: 12px;
+    }
+
+    .headingLine {
+        margin-top: 18px;
+    }
+
+    .mainGrid {
+        gap: 36px;
+    }
+
+    .introLabel {
+        margin-bottom: 15px;
+        font-size: 9px;
+    }
+
+    .introTitle {
+        margin-bottom: 18px;
+        font-size: 28px;
+        letter-spacing: -1px;
+    }
+
+    .paragraph {
+        margin-bottom: 12px;
+        font-size: 12px;
+        line-height: 1.8;
+    }
+
+    .goalCard {
+        gap: 12px;
+        margin-top: 22px;
+        padding: 15px;
+        border-radius: 14px;
+    }
+
+    .goalIcon {
+        width: 38px;
+        height: 38px;
+        border-radius: 10px;
+        font-size: 23px;
+    }
+
+    .goalLabel {
+        font-size: 8px;
+    }
+
+    .goalContent h4 {
+        font-size: 13px;
+    }
+
+    .goalContent p {
+        font-size: 10px;
+        line-height: 1.7;
+    }
+
+    .detailsGrid {
+        gap: 16px 12px;
+        margin-top: 24px;
+        padding-top: 20px;
+    }
+
+    .detailLabel {
+        font-size: 8px;
+    }
+
+    .detailValue {
+        font-size: 10px;
+    }
+
+    .highlightsHeader {
+        margin-bottom: 15px;
+    }
+
+    .highlightsHeader h3 {
+        font-size: 21px;
+    }
+
+    .highlightsCount {
+        padding: 6px 8px;
+        font-size: 8px;
+    }
+
+    /* IMPORTANT: 2 × 2 MOBILE GRID */
+
+    .highlightsGrid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .highlightCard {
+        min-height: 0;
+        padding: 13px 11px;
+        border-radius: 13px;
+    }
+
+    .cardTop {
+        margin-bottom: 12px;
+    }
+
+    .cardIcon {
+        width: 34px;
+        height: 34px;
+        border-radius: 9px;
+        font-size: 12px;
+    }
+
+    .cardNumber {
+        font-size: 8px;
+    }
+
+    .cardTitle {
+        font-size: 12px;
+        line-height: 1.4;
+    }
+
+    .cardDescription {
+        flex: 1;
+        margin: 7px 0 10px;
+        font-size: 9px;
+        line-height: 1.65;
+    }
+
+    .cardTags {
+        gap: 4px;
+    }
+
+    .cardTags span {
+        padding: 4px 5px;
+        border-radius: 5px;
+        font-size: 7px;
+    }
+
+    .educationCard {
+        gap: 9px;
+        margin-top: 12px;
+        padding: 12px;
+        border-radius: 12px;
+    }
+
+    .educationIcon {
+        width: 34px;
+        height: 34px;
+        border-radius: 9px;
+        font-size: 10px;
+    }
+
+    .educationContent > span {
+        font-size: 7px;
+    }
+
+    .educationContent h4 {
+        font-size: 9px;
+    }
+
+    .educationContent p {
+        font-size: 8px;
+    }
+
+    .cgpa {
+        padding-left: 9px;
+    }
+
+    .cgpa strong {
+        font-size: 17px;
+    }
+
+    .cgpa span {
+        font-size: 7px;
+    }
+
+    .bottomMessage {
+        gap: 8px;
+        margin-top: 35px;
+        padding-top: 18px;
+    }
+
+    .bottomMessage p {
+        font-size: 10px;
+    }
+}
+
+/* =========================================
+   MOBILE — 430px
+========================================= */
+
+@media (max-width: 430px) {
+    .about {
+        padding: 60px 17px;
+    }
+
+    .sectionTitle {
+        font-size: 32px;
+    }
+
+    .introTitle {
+        font-size: 26px;
+    }
+
+    .highlightsGrid {
+        gap: 9px;
+    }
+
+    .highlightCard {
+        padding: 12px 10px;
+    }
+
+    .cardTitle {
+        font-size: 11px;
+    }
+
+    .cardDescription {
+        font-size: 8.5px;
+    }
+
+    .cardTags span {
+        font-size: 7px;
+    }
+}
+
+/* =========================================
+   MOBILE — 400px
+========================================= */
+
+@media (max-width: 400px) {
+    .about {
+        padding: 55px 15px;
+    }
+
+    .sectionHeader {
+        margin-bottom: 32px;
+    }
+
+    .sectionDescription {
+        font-size: 11px;
+    }
+
+    .mainGrid {
+        gap: 30px;
+    }
+
+    .introTitle {
+        font-size: 24px;
+    }
+
+    .paragraph {
+        font-size: 11px;
+    }
+
+    .goalCard {
+        padding: 13px;
+    }
+
+    .detailsGrid {
+        gap: 14px 9px;
+    }
+
+    .detailValue {
+        font-size: 9px;
+    }
+
+    .highlightsHeader h3 {
+        font-size: 19px;
+    }
+
+    .highlightsGrid {
+        gap: 8px;
+    }
+
+    .highlightCard {
+        padding: 11px 9px;
+    }
+
+    .cardIcon {
+        width: 31px;
+        height: 31px;
+        font-size: 11px;
+    }
+
+    .cardTitle {
+        font-size: 10px;
+    }
+
+    .cardDescription {
+        font-size: 8px;
+    }
+
+    .educationCard {
+        padding: 10px;
+    }
+}
+
+/* =========================================
+   MOBILE — 375px
+========================================= */
+
+@media (max-width: 375px) {
+    .about {
+        padding: 50px 13px;
+    }
+
+    .sectionTitle {
+        font-size: 30px;
+    }
+
+    .introTitle {
+        font-size: 23px;
+    }
+
+    .goalContent h4 {
+        font-size: 12px;
+    }
+
+    .highlightsGrid {
+        gap: 7px;
+    }
+
+    .highlightCard {
+        padding: 10px 8px;
+    }
+
+    .cardTop {
+        margin-bottom: 10px;
+    }
+
+    .cardTitle {
+        font-size: 9.5px;
+    }
+
+    .cardDescription {
+        font-size: 7.5px;
+    }
+
+    .cardTags span {
+        padding: 3px 4px;
+        font-size: 6.5px;
+    }
+
+    .educationContent h4 {
+        font-size: 8px;
+    }
+}
+
+/* =========================================
+   MOBILE — 360px
+========================================= */
+
+@media (max-width: 360px) {
+    .about {
+        padding: 45px 12px;
+    }
+
+    .sectionHeader {
+        margin-bottom: 28px;
+    }
+
+    .eyebrow {
+        font-size: 8px;
+        letter-spacing: 2px;
+    }
+
+    .sectionTitle {
+        font-size: 28px;
+    }
+
+    .sectionDescription {
+        font-size: 10px;
+        line-height: 1.7;
+    }
+
+    .mainGrid {
+        gap: 27px;
+    }
+
+    .introTitle {
+        font-size: 22px;
+        line-height: 1.3;
+    }
+
+    .paragraph {
+        font-size: 10px;
+        line-height: 1.8;
+    }
+
+    .goalCard {
+        gap: 9px;
+        padding: 11px;
+    }
+
+    .goalIcon {
+        width: 33px;
+        height: 33px;
+        font-size: 20px;
+    }
+
+    .goalContent h4 {
+        font-size: 11px;
+    }
+
+    .goalContent p {
+        font-size: 9px;
+    }
+
+    .detailLabel {
+        font-size: 7px;
+    }
+
+    .detailValue {
+        font-size: 8px;
+    }
+
+    .highlightsHeader h3 {
+        font-size: 18px;
+    }
+
+    .highlightsCount {
+        font-size: 7px;
+    }
+
+    /* Maintain two columns even at 360px */
+
+    .highlightsGrid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 7px;
+    }
+
+    .highlightCard {
+        padding: 9px 7px;
+        border-radius: 11px;
+    }
+
+    .cardIcon {
+        width: 29px;
+        height: 29px;
+        font-size: 10px;
+    }
+
+    .cardNumber {
+        font-size: 7px;
+    }
+
+    .cardTitle {
+        font-size: 9px;
+    }
+
+    .cardDescription {
+        font-size: 7px;
+        line-height: 1.65;
+    }
+
+    .cardTags {
+        gap: 3px;
+    }
+
+    .cardTags span {
+        padding: 3px 4px;
+        font-size: 6px;
+    }
+
+    .educationCard {
+        gap: 7px;
+        padding: 9px;
+    }
+
+    .educationIcon {
+        width: 29px;
+        height: 29px;
+        font-size: 9px;
+    }
+
+    .educationContent > span {
+        font-size: 6px;
+    }
+
+    .educationContent h4 {
+        font-size: 7px;
+    }
+
+    .educationContent p {
+        font-size: 7px;
+    }
+
+    .cgpa {
+        padding-left: 7px;
+    }
+
+    .cgpa strong {
+        font-size: 15px;
+    }
+
+    .bottomMessage p {
+        font-size: 9px;
+    }
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    .about *,
+    .about *::before,
+    .about *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}

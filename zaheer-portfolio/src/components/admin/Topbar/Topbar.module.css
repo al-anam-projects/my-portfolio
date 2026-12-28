@@ -1,0 +1,496 @@
+
+/* =========================================
+   TOPBAR
+========================================= */
+
+.topbar {
+    position: fixed;
+    top: 0;
+    left: var(--admin-sidebar-width, 260px);
+    right: 0;
+    z-index: 90;
+
+    height: 82px;
+    box-sizing: border-box;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+
+    padding: 0 30px;
+
+    background: var(--surface);
+    border-bottom: 1px solid var(--border-color);
+
+    box-shadow: var(--card-shadow, 0 4px 20px rgba(20, 20, 40, 0.035));
+
+    color: var(--text-primary);
+
+    transition:
+        left 0.3s ease,
+        background 0.25s ease,
+        border-color 0.25s ease;
+}
+
+/* =========================================
+   LEFT SECTION
+========================================= */
+
+.leftSection {
+    min-width: 0;
+
+    display: flex;
+    align-items: center;
+}
+
+.pageInfo {
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    color: var(--text-muted);
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.breadcrumbSeparator {
+    opacity: 0.5;
+}
+
+.breadcrumb strong {
+    color: var(--accent);
+    font-weight: 750;
+}
+
+.pageHeading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.pageHeading h1 {
+    margin: 0;
+
+    color: var(--text-primary);
+
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.6px;
+}
+
+.pageDot {
+    width: 5px;
+    height: 5px;
+    flex-shrink: 0;
+
+    border-radius: 50%;
+    background: var(--accent);
+}
+
+.pageCaption {
+    color: var(--text-secondary);
+    font-size: 11px;
+}
+
+/* =========================================
+   RIGHT SECTION
+========================================= */
+
+.rightSection {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 17px;
+
+    flex-shrink: 0;
+}
+
+/* =========================================
+   DATE AND TIME
+========================================= */
+
+.dateTimeCard {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 9px 13px;
+
+    border: 1px solid var(--border-color);
+    border-radius: 13px;
+
+    background: var(--page-bg);
+
+    transition:
+        border-color 0.2s ease,
+        background 0.25s ease;
+}
+
+.dateTimeCard:hover {
+    border-color: var(--accent);
+}
+
+.clockIcon {
+    width: 37px;
+    height: 37px;
+    flex-shrink: 0;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 11px;
+
+    background: var(--accent-soft);
+    color: var(--accent);
+}
+
+.clockIcon svg {
+    width: 19px;
+    height: 19px;
+}
+
+.dateTimeInfo {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.timeRow {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.timeRow strong {
+    color: var(--text-primary);
+    font-size: 12px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.istBadge {
+    padding: 3px 6px;
+
+    border-radius: 5px;
+
+    background: var(--accent-soft);
+    color: var(--accent);
+
+    font-size: 8px;
+    font-weight: 850;
+    letter-spacing: 0.5px;
+}
+
+.dateText {
+    color: var(--text-muted);
+    font-size: 9px;
+    white-space: nowrap;
+}
+
+.liveIndicator {
+    width: 7px;
+    height: 7px;
+    flex-shrink: 0;
+
+    border-radius: 50%;
+    background: #27b887;
+
+    box-shadow: 0 0 9px rgba(39, 184, 135, 0.4);
+}
+
+/* =========================================
+   THEME BUTTON
+========================================= */
+
+.themeButton {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+
+    display: grid;
+    place-items: center;
+
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+
+    background: var(--page-bg);
+    color: var(--text-secondary);
+
+    cursor: pointer;
+
+    transition:
+        color 0.2s ease,
+        background 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.themeButton:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    transform: translateY(-2px);
+}
+
+.themeButton:active {
+    transform: scale(0.95);
+}
+
+.themeButton svg {
+    width: 19px;
+    height: 19px;
+}
+
+/* =========================================
+   VERTICAL DIVIDER
+========================================= */
+
+.verticalDivider {
+    width: 1px;
+    height: 38px;
+    flex-shrink: 0;
+
+    background: var(--border-color);
+}
+
+/* =========================================
+   PROFILE
+========================================= */
+
+.profile {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+
+    flex-shrink: 0;
+}
+
+.profileAvatar {
+    width: 41px;
+    height: 41px;
+    flex-shrink: 0;
+
+    display: grid;
+    place-items: center;
+
+    border: 2px solid var(--accent-soft);
+    border-radius: 13px;
+
+    background: linear-gradient(145deg, #a497ff, #6957e7);
+    color: #ffffff;
+
+    font-size: 15px;
+    font-weight: 850;
+}
+
+.profileInfo {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    white-space: nowrap;
+}
+
+.profileInfo strong {
+    color: var(--text-primary);
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.profileInfo span {
+    color: var(--text-muted);
+    font-size: 9px;
+}
+
+.profileStatus {
+    width: 7px;
+    height: 7px;
+    margin-left: 2px;
+    flex-shrink: 0;
+
+    border-radius: 50%;
+    background: #27b887;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 1100px) {
+    .topbar {
+        padding: 0 20px;
+    }
+
+    .rightSection {
+        gap: 12px;
+    }
+
+    .pageCaption {
+        display: none;
+    }
+}
+
+/* =========================================
+   MOBILE
+   Sidebar remains visible at 68px.
+========================================= */
+
+@media (max-width: 768px) {
+    .topbar {
+        left: var(--admin-sidebar-width, 68px);
+        right: 0;
+
+        height: 72px;
+        padding: 0 12px;
+        gap: 8px;
+    }
+
+    .breadcrumb {
+        display: none;
+    }
+
+    .pageInfo {
+        gap: 0;
+    }
+
+    .pageHeading {
+        gap: 7px;
+    }
+
+    .pageHeading h1 {
+        font-size: 15px;
+    }
+
+    .pageCaption,
+    .pageDot {
+        display: none;
+    }
+
+    .rightSection {
+        gap: 8px;
+    }
+
+    .dateTimeCard {
+        gap: 7px;
+        padding: 6px 8px;
+    }
+
+    .clockIcon {
+        width: 29px;
+        height: 29px;
+    }
+
+    .clockIcon svg {
+        width: 16px;
+        height: 16px;
+    }
+
+    .timeRow strong {
+        font-size: 9px;
+    }
+
+    .dateText {
+        font-size: 8px;
+    }
+
+    .themeButton {
+        width: 35px;
+        height: 35px;
+        border-radius: 10px;
+    }
+
+    .themeButton svg {
+        width: 17px;
+        height: 17px;
+    }
+
+    .verticalDivider {
+        height: 29px;
+    }
+
+    .profile {
+        gap: 0;
+    }
+
+    .profileAvatar {
+        width: 33px;
+        height: 33px;
+        border-radius: 10px;
+        font-size: 12px;
+    }
+
+    .profileInfo,
+    .profileStatus {
+        display: none;
+    }
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 420px) {
+    .topbar {
+        height: 72px;
+        padding: 0 8px;
+        gap: 5px;
+    }
+
+    .pageHeading h1 {
+        font-size: 13px;
+    }
+
+    .rightSection {
+        gap: 5px;
+    }
+
+    .dateTimeCard {
+        gap: 4px;
+        padding: 5px 6px;
+    }
+
+    .clockIcon {
+        display: none;
+    }
+
+    .timeRow {
+        gap: 4px;
+    }
+
+    .timeRow strong {
+        font-size: 8px;
+    }
+
+    .istBadge {
+        padding: 2px 4px;
+        font-size: 7px;
+    }
+
+    .dateText {
+        font-size: 7px;
+    }
+
+    .themeButton {
+        width: 32px;
+        height: 32px;
+    }
+
+    .verticalDivider {
+        height: 25px;
+    }
+
+    .profileAvatar {
+        width: 29px;
+        height: 29px;
+    }
+}

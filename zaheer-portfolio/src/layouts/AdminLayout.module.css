@@ -1,0 +1,82 @@
+
+.adminLayout {
+    --sidebar-width: 260px;
+    --sidebar-collapsed-width: 82px;
+    --topbar-height: 82px;
+
+    min-height: 100vh;
+    min-height: 100dvh;
+
+    background: var(--page-bg);
+    color: var(--text-primary);
+}
+
+.mainArea {
+    min-height: 100vh;
+    min-height: 100dvh;
+
+    margin-left: var(--sidebar-width);
+
+    --admin-sidebar-width: var(--sidebar-width);
+
+    transition: margin-left 0.3s ease;
+}
+
+.mainAreaCollapsed {
+    margin-left: var(--sidebar-collapsed-width);
+    --admin-sidebar-width: var(--sidebar-collapsed-width);
+}
+
+.pageContent {
+    min-height: 100vh;
+
+    padding: calc(var(--topbar-height) + 27px) 30px 35px;
+
+    background: var(--page-bg);
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+    .adminLayout {
+        --sidebar-width: 220px;
+        --sidebar-collapsed-width: 72px;
+    }
+
+    .pageContent {
+        padding: 108px 20px 30px;
+    }
+}
+
+@media (max-width: 768px) {
+    .adminLayout {
+        --sidebar-width: 68px;
+        --sidebar-collapsed-width: 68px;
+        --topbar-height: 72px;
+    }
+
+    .mainArea,
+    .mainAreaCollapsed {
+        margin-left: 68px;
+        --admin-sidebar-width: 68px;
+    }
+
+    .pageContent {
+        padding: 94px 14px 25px;
+    }
+}
+
+@media (max-width: 360px) {
+    .adminLayout {
+        --sidebar-width: 60px;
+        --sidebar-collapsed-width: 60px;
+    }
+
+    .mainArea,
+    .mainAreaCollapsed {
+        margin-left: 60px;
+        --admin-sidebar-width: 60px;
+    }
+
+    .pageContent {
+        padding: 85px 10px 20px;
+    }
+}
