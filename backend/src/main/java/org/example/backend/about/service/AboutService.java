@@ -54,49 +54,32 @@ public class AboutService {
         about.setIntroHeadingSecond("that solves");
         about.setIntroHeadingHighlight(" real problems.");
 
-        // Paragraphs
         about.setParagraphs(List.of(
                 "I am Mohammed Zaheer Hussain M., a B.Tech graduate in Artificial Intelligence and Data Science, currently working as a Data Analyst.",
                 "My work involves business data analysis, Excel and Power BI reporting. Alongside my professional role, I build full-stack applications using Java, Spring Boot, React.js and PostgreSQL.",
                 "I am also exploring Machine Learning, Deep Learning, Large Language Models and Retrieval-Augmented Generation (RAG) to develop practical AI-powered applications."
         ));
 
-        // Career Goal
-        about.setCareerGoal(Map.<String, Object>of(
+        about.setCareerGoal(Map.of(
                 "icon", "◎",
                 "label", "MY CAREER GOAL",
                 "title", "Software Developer & AI Engineer",
                 "description", "Building scalable software systems and intelligent AI solutions while continuously improving my engineering skills."
         ));
 
-        // Personal Details
         about.setDetails(List.of(
-                Map.<String, Object>of(
-                        "label", "Education",
-                        "value", "B.Tech – AI & Data Science"
-                ),
-                Map.<String, Object>of(
-                        "label", "Experience",
-                        "value", "Data Analyst"
-                ),
-                Map.<String, Object>of(
-                        "label", "Location",
-                        "value", "Tuticorin, Tamil Nadu"
-                ),
-                Map.<String, Object>of(
-                        "label", "Career Focus",
-                        "value", "Software Development & AI"
-                )
+                Map.of("label", "Education", "value", "B.Tech – AI & Data Science"),
+                Map.of("label", "Experience", "value", "Data Analyst"),
+                Map.of("label", "Location", "value", "Tuticorin, Tamil Nadu"),
+                Map.of("label", "Career Focus", "value", "Software Development & AI")
         ));
 
-        // Expertise
         about.setExpertiseEyebrow("WHAT I DO");
         about.setExpertiseTitle("My Expertise");
 
-        // Highlights
         about.setHighlights(List.of(
 
-                Map.<String, Object>of(
+                Map.of(
                         "number", "01",
                         "icon", "</>",
                         "title", "Software Development",
@@ -104,7 +87,7 @@ public class AboutService {
                         "tags", List.of("Java", "Spring Boot", "React.js")
                 ),
 
-                Map.<String, Object>of(
+                Map.of(
                         "number", "02",
                         "icon", "AI",
                         "title", "Artificial Intelligence",
@@ -112,7 +95,7 @@ public class AboutService {
                         "tags", List.of("Machine Learning", "LLMs", "RAG")
                 ),
 
-                Map.<String, Object>of(
+                Map.of(
                         "number", "03",
                         "icon", "DB",
                         "title", "Data & Analytics",
@@ -120,7 +103,7 @@ public class AboutService {
                         "tags", List.of("Power BI", "Excel", "SQL")
                 ),
 
-                Map.<String, Object>of(
+                Map.of(
                         "number", "04",
                         "icon", "ED",
                         "title", "Academic Foundation",
@@ -129,7 +112,6 @@ public class AboutService {
                 )
         ));
 
-        // Education
         about.setEducationEyebrow("ACADEMIC BACKGROUND");
 
         about.setInstitution(
@@ -145,12 +127,10 @@ public class AboutService {
         about.setCgpaLabel("CGPA");
         about.setEducationIcon("ED");
 
-        // Bottom Message
         about.setBottomMessage(
                 "Learning continuously. Building practically. Growing professionally."
         );
 
-        // Section Visibility
         about.setShowSectionHeader(true);
         about.setShowIntroduction(true);
         about.setShowCareerGoal(true);
@@ -173,7 +153,14 @@ public class AboutService {
                 .findFirstByOrderByIdAsc()
                 .orElseGet(this::createDefaultAbout);
 
+        // Copy ordinary matching fields
         BeanUtils.copyProperties(request, about);
+
+        // Explicitly map JSONB fields
+        about.setParagraphs(request.getParagraphs());
+        about.setCareerGoal(request.getCareerGoal());
+        about.setDetails(request.getDetails());
+        about.setHighlights(request.getHighlights());
 
         About updatedAbout = aboutRepository.save(about);
 
@@ -191,6 +178,12 @@ public class AboutService {
         BeanUtils.copyProperties(about, response);
 
         response.setId(about.getId());
+
+        // Explicitly map JSONB fields
+        response.setParagraphs(about.getParagraphs());
+        response.setCareerGoal(about.getCareerGoal());
+        response.setDetails(about.getDetails());
+        response.setHighlights(about.getHighlights());
 
         return response;
     }
