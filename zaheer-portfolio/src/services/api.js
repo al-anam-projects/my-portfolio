@@ -4,11 +4,14 @@ import axios from "axios";
 const api = axios.create({
     baseURL: import.meta.env.VITE_API_BASE_URL,
     headers: {
-        "Content-Type": "application/json",
         Accept: "application/json",
     },
     timeout: 20000,
 });
+
+// =========================================
+// REQUEST INTERCEPTOR
+// =========================================
 
 api.interceptors.request.use(
     (config) => {
@@ -20,10 +23,23 @@ api.interceptors.request.use(
             config.headers.Authorization = `Bearer ${token}`;
         }
 
+        // Remove default JSON Content-Type for FormData.
+        // Browser/Axios will automatically set multipart boundary.
+        if (config.data instanceof FormData) {
+            delete config.headers["Content-Type"];
+            delete config.headers["content-type"];
+        } else if (config.data !== undefined) {
+            config.headers["Content-Type"] = "application/json";
+        }
+
         return config;
     },
     (error) => Promise.reject(error)
 );
+
+// =========================================
+// RESPONSE INTERCEPTOR
+// =========================================
 
 api.interceptors.response.use(
     (response) => response,
