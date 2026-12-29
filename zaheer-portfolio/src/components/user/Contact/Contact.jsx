@@ -18,10 +18,19 @@ const initialForm = {
 };
 
 // =========================================
+// EMAIL VALIDATION
+// =========================================
+
+const isValidEmail = (email) => {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+};
+
+// =========================================
 // CONTACT COMPONENT
 // =========================================
 
 function Contact() {
+
     const [formData, setFormData] = useState(initialForm);
     const [contactDetails, setContactDetails] = useState(null);
 
@@ -33,19 +42,44 @@ function Contact() {
     // =========================================
 
     useEffect(() => {
+
+        let isMounted = true;
+
         const fetchContactDetails = async () => {
+
             try {
+
                 const response = await getContactDetails();
-                setContactDetails(response || null);
+
+                if (isMounted) {
+                    setContactDetails(response || null);
+                }
+
             } catch (error) {
-                console.error("Failed to load contact details:", error);
-                setContactDetails(null);
+
+                console.error(
+                    "Failed to load contact details:",
+                    error
+                );
+
+                if (isMounted) {
+                    setContactDetails(null);
+                }
+
             } finally {
-                setContactLoading(false);
+
+                if (isMounted) {
+                    setContactLoading(false);
+                }
             }
         };
 
         fetchContactDetails();
+
+        return () => {
+            isMounted = false;
+        };
+
     }, []);
 
     // =========================================
@@ -53,10 +87,11 @@ function Contact() {
     // =========================================
 
     const handleChange = (e) => {
+
         const { name, value } = e.target;
 
-        setFormData((prev) => ({
-            ...prev,
+        setFormData((previous) => ({
+            ...previous,
             [name]: value,
         }));
     };
@@ -66,7 +101,10 @@ function Contact() {
     // =========================================
 
     const handleSubmit = async (e) => {
+
         e.preventDefault();
+
+        if (loading) return;
 
         const payload = {
             name: formData.name.trim(),
@@ -74,6 +112,8 @@ function Contact() {
             subject: formData.subject.trim(),
             message: formData.message.trim(),
         };
+
+        // REQUIRED FIELD VALIDATION
 
         if (
             !payload.name ||
@@ -85,26 +125,51 @@ function Contact() {
             return;
         }
 
-        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(payload.email)) {
+        // EMAIL VALIDATION
+
+        if (!isValidEmail(payload.email)) {
             toast.error("Please enter a valid email address.");
+            return;
+        }
+
+        // LENGTH VALIDATION
+
+        if (
+            payload.name.length > 100 ||
+            payload.email.length > 150 ||
+            payload.subject.length > 200 ||
+            payload.message.length > 5000
+        ) {
+            toast.error("One or more fields exceed the allowed length.");
             return;
         }
 
         setLoading(true);
 
         try {
+
             await submitContactMessage(payload);
 
-            toast.success("Your message has been sent successfully!");
+            toast.success(
+                "Your message has been sent successfully!"
+            );
+
             setFormData({ ...initialForm });
+
         } catch (error) {
-            console.error("Contact message submission failed:", error);
+
+            console.error(
+                "Contact message submission failed:",
+                error
+            );
 
             toast.error(
                 error?.response?.data?.message ||
                 "Unable to send your message. Please try again."
             );
+
         } finally {
+
             setLoading(false);
         }
     };
@@ -113,12 +178,13 @@ function Contact() {
     // CONTACT DETAILS
     // =========================================
 
-    const email = contactDetails?.email || "";
-    const phone = contactDetails?.phone || "";
-    const whatsapp = contactDetails?.whatsapp || "";
-    const location = contactDetails?.location || "";
-    const githubUrl = contactDetails?.githubUrl || "";
-    const linkedinUrl = contactDetails?.linkedinUrl || "";
+    const email = contactDetails?.email?.trim() || "";
+    const phone = contactDetails?.phone?.trim() || "";
+    const whatsapp = contactDetails?.whatsapp?.trim() || "";
+    const location = contactDetails?.location?.trim() || "";
+
+    const githubUrl = contactDetails?.githubUrl?.trim() || "";
+    const linkedinUrl = contactDetails?.linkedinUrl?.trim() || "";
 
     const professionalFocus =
         contactDetails?.professionalFocus ||
@@ -126,6 +192,10 @@ function Contact() {
 
     const openToOpportunities =
         contactDetails?.openToOpportunities ?? true;
+
+    // =========================================
+    // WHATSAPP URL
+    // =========================================
 
     const whatsappNumber = whatsapp.replace(/\D/g, "");
 
@@ -138,12 +208,15 @@ function Contact() {
     // =========================================
 
     return (
+
         <section id="contact" className={styles.contact}>
+
             <div className={styles.container}>
 
                 {/* SECTION HEADER */}
 
                 <div className={styles.sectionHeader}>
+
                     <span className={styles.eyebrow}>
                         Get In Touch
                     </span>
@@ -158,15 +231,19 @@ function Contact() {
                         Have an opportunity, project, or idea?
                         Feel free to reach out. I'd love to connect.
                     </p>
+
                 </div>
 
                 <div className={styles.contactGrid}>
 
+                    {/* ================================= */}
                     {/* CONTACT INFORMATION */}
+                    {/* ================================= */}
 
                     <div className={styles.infoCard}>
 
                         <div className={styles.infoHeading}>
+
                             <span className={styles.infoEyebrow}>
                                 CONTACT DETAILS
                             </span>
@@ -178,6 +255,7 @@ function Contact() {
                                 software development, AI engineering,
                                 opportunities and collaborations.
                             </p>
+
                         </div>
 
                         <div className={styles.contactDetails}>
@@ -185,10 +263,12 @@ function Contact() {
                             {/* EMAIL */}
 
                             {email && (
+
                                 <a
                                     href={`mailto:${email}`}
                                     className={styles.detailItem}
                                 >
+
                                     <span className={styles.detailIcon}>
                                         ✉
                                     </span>
@@ -197,16 +277,20 @@ function Contact() {
                                         <small>Email Address</small>
                                         <strong>{email}</strong>
                                     </span>
+
                                 </a>
+
                             )}
 
                             {/* PHONE */}
 
                             {phone && (
+
                                 <a
                                     href={`tel:${phone.replace(/\s/g, "")}`}
                                     className={styles.detailItem}
                                 >
+
                                     <span className={styles.detailIcon}>
                                         ☎
                                     </span>
@@ -215,18 +299,22 @@ function Contact() {
                                         <small>Phone Number</small>
                                         <strong>{phone}</strong>
                                     </span>
+
                                 </a>
+
                             )}
 
                             {/* WHATSAPP */}
 
-                            {whatsapp && (
+                            {whatsapp && whatsappUrl && (
+
                                 <a
                                     href={whatsappUrl}
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     className={styles.detailItem}
                                 >
+
                                     <span className={styles.detailIcon}>
                                         ◉
                                     </span>
@@ -235,13 +323,17 @@ function Contact() {
                                         <small>WhatsApp</small>
                                         <strong>{whatsapp}</strong>
                                     </span>
+
                                 </a>
+
                             )}
 
                             {/* LOCATION */}
 
                             {location && (
+
                                 <div className={styles.detailItem}>
+
                                     <span className={styles.detailIcon}>
                                         ⌖
                                     </span>
@@ -250,12 +342,15 @@ function Contact() {
                                         <small>Location</small>
                                         <strong>{location}</strong>
                                     </span>
+
                                 </div>
+
                             )}
 
                             {/* PROFESSIONAL FOCUS */}
 
                             <div className={styles.detailItem}>
+
                                 <span className={styles.detailIcon}>
                                     ⌘
                                 </span>
@@ -264,7 +359,14 @@ function Contact() {
                                     <small>Professional Focus</small>
                                     <strong>{professionalFocus}</strong>
                                 </span>
+
                             </div>
+
+                            {/* LOADING */}
+
+                            {contactLoading && (
+                                <p>Loading contact information...</p>
+                            )}
 
                             {/* EMPTY STATE */}
 
@@ -273,10 +375,12 @@ function Contact() {
                                 !phone &&
                                 !whatsapp &&
                                 !location && (
+
                                     <p>
                                         Contact information is not
                                         available right now.
                                     </p>
+
                                 )}
 
                         </div>
@@ -284,12 +388,15 @@ function Contact() {
                         {/* SOCIAL LINKS */}
 
                         {(githubUrl || linkedinUrl) && (
+
                             <div className={styles.socialSection}>
+
                                 <p>Find me on</p>
 
                                 <div className={styles.socialLinks}>
 
                                     {githubUrl && (
+
                                         <a
                                             href={githubUrl}
                                             target="_blank"
@@ -297,9 +404,11 @@ function Contact() {
                                         >
                                             GitHub
                                         </a>
+
                                     )}
 
                                     {linkedinUrl && (
+
                                         <a
                                             href={linkedinUrl}
                                             target="_blank"
@@ -307,15 +416,19 @@ function Contact() {
                                         >
                                             LinkedIn
                                         </a>
+
                                     )}
 
                                 </div>
+
                             </div>
+
                         )}
 
                         {/* AVAILABILITY */}
 
                         <div className={styles.availability}>
+
                             <span
                                 className={styles.availabilityDot}
                                 style={{
@@ -326,15 +439,19 @@ function Contact() {
                             {openToOpportunities
                                 ? "Open to opportunities"
                                 : "Currently unavailable for opportunities"}
+
                         </div>
 
                     </div>
 
+                    {/* ================================= */}
                     {/* CONTACT FORM */}
+                    {/* ================================= */}
 
                     <div className={styles.formCard}>
 
                         <div className={styles.formHeading}>
+
                             <span>HAVE A PROJECT IN MIND?</span>
 
                             <h3>Send Me a Message</h3>
@@ -343,6 +460,7 @@ function Contact() {
                                 Fill out the form below and I'll be happy
                                 to hear from you.
                             </p>
+
                         </div>
 
                         <form
@@ -355,6 +473,7 @@ function Contact() {
                             <div className={styles.inputRow}>
 
                                 <div className={styles.formGroup}>
+
                                     <label htmlFor="contact-name">
                                         Your Name
                                     </label>
@@ -371,9 +490,11 @@ function Contact() {
                                         required
                                         disabled={loading}
                                     />
+
                                 </div>
 
                                 <div className={styles.formGroup}>
+
                                     <label htmlFor="contact-email">
                                         Email Address
                                     </label>
@@ -390,6 +511,7 @@ function Contact() {
                                         required
                                         disabled={loading}
                                     />
+
                                 </div>
 
                             </div>
@@ -397,6 +519,7 @@ function Contact() {
                             {/* SUBJECT */}
 
                             <div className={styles.formGroup}>
+
                                 <label htmlFor="contact-subject">
                                     Subject
                                 </label>
@@ -412,11 +535,13 @@ function Contact() {
                                     required
                                     disabled={loading}
                                 />
+
                             </div>
 
                             {/* MESSAGE */}
 
                             <div className={styles.formGroup}>
+
                                 <label htmlFor="contact-message">
                                     Message
                                 </label>
@@ -432,6 +557,7 @@ function Contact() {
                                     required
                                     disabled={loading}
                                 />
+
                             </div>
 
                             {/* SUBMIT */}
@@ -441,11 +567,15 @@ function Contact() {
                                 disabled={loading}
                                 className={styles.submitButton}
                             >
-                                {loading ? "Sending..." : "Send Message"}
+
+                                {loading
+                                    ? "Sending..."
+                                    : "Send Message"}
 
                                 <span>
                                     {loading ? "..." : "➤"}
                                 </span>
+
                             </button>
 
                             <p className={styles.formNote}>
@@ -454,10 +584,13 @@ function Contact() {
                             </p>
 
                         </form>
+
                     </div>
 
                 </div>
+
             </div>
+
         </section>
     );
 }

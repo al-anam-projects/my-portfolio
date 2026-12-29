@@ -160,6 +160,7 @@ const normalizeContent = (response = {}) => {
 // ============================================
 
 function AboutAdmin() {
+
     const [content, setContent] = useState(clone(defaultContent));
     const [activeTab, setActiveTab] = useState("introduction");
 
@@ -168,9 +169,9 @@ function AboutAdmin() {
     const [saved, setSaved] = useState(false);
     const [error, setError] = useState("");
 
-    // ----------------------------------------
+    // ========================================
     // SAFE PREVIEW DATA
-    // ----------------------------------------
+    // ========================================
 
     const previewParagraphs = useMemo(
         () => parseArray(content.paragraphs),
@@ -187,11 +188,12 @@ function AboutAdmin() {
         [content.highlights]
     );
 
-    // ----------------------------------------
-    // LOAD CONTENT FROM BACKEND
-    // ----------------------------------------
+    // ========================================
+    // LOAD CONTENT
+    // ========================================
 
     const loadAboutContent = async () => {
+
         try {
             setLoading(true);
             setError("");
@@ -199,7 +201,9 @@ function AboutAdmin() {
             const response = await aboutService.getAdminAbout();
 
             setContent(normalizeContent(response || {}));
+
         } catch (err) {
+
             console.error("Failed to load About content:", err);
 
             setContent(clone(defaultContent));
@@ -208,6 +212,7 @@ function AboutAdmin() {
                 err.response?.data?.message ||
                 "Unable to load About content. Showing default content."
             );
+
         } finally {
             setLoading(false);
         }
@@ -217,11 +222,12 @@ function AboutAdmin() {
         loadAboutContent();
     }, []);
 
-    // ----------------------------------------
+    // ========================================
     // UPDATE FUNCTIONS
-    // ----------------------------------------
+    // ========================================
 
     const updateField = (field, value) => {
+
         setContent((previous) => ({
             ...previous,
             [field]: value
@@ -231,6 +237,7 @@ function AboutAdmin() {
     };
 
     const updateNestedField = (parent, field, value) => {
+
         setContent((previous) => ({
             ...previous,
             [parent]: {
@@ -243,7 +250,9 @@ function AboutAdmin() {
     };
 
     const updateArrayItem = (field, index, key, value) => {
+
         setContent((previous) => {
+
             const items = parseArray(previous[field]).map((item, i) =>
                 i === index
                     ? { ...item, [key]: value }
@@ -259,7 +268,12 @@ function AboutAdmin() {
         setSaved(false);
     };
 
+    // ========================================
+    // DYNAMIC PARAGRAPHS
+    // ========================================
+
     const addParagraph = () => {
+
         setContent((previous) => ({
             ...previous,
             paragraphs: [
@@ -271,18 +285,43 @@ function AboutAdmin() {
         setSaved(false);
     };
 
+    const updateParagraph = (index, value) => {
+
+        setContent((previous) => {
+
+            const updatedParagraphs = parseArray(
+                previous.paragraphs
+            ).map((paragraph, i) =>
+                i === index ? value : paragraph
+            );
+
+            return {
+                ...previous,
+                paragraphs: updatedParagraphs
+            };
+        });
+
+        setSaved(false);
+    };
+
     const removeParagraph = (index) => {
+
         setContent((previous) => ({
             ...previous,
-            paragraphs: parseArray(previous.paragraphs).filter(
-                (_, i) => i !== index
-            )
+            paragraphs: parseArray(
+                previous.paragraphs
+            ).filter((_, i) => i !== index)
         }));
 
         setSaved(false);
     };
 
+    // ========================================
+    // DYNAMIC DETAILS
+    // ========================================
+
     const addDetail = () => {
+
         setContent((previous) => ({
             ...previous,
             details: [
@@ -294,78 +333,115 @@ function AboutAdmin() {
         setSaved(false);
     };
 
+    // ========================================
+    // DYNAMIC EXPERTISE
+    // ========================================
+
     const addHighlight = () => {
-        setContent((previous) => ({
-            ...previous,
-            highlights: [
-                ...parseArray(previous.highlights),
-                {
-                    number: String(
-                        parseArray(previous.highlights).length + 1
-                    ).padStart(2, "0"),
-                    icon: "✦",
-                    title: "",
-                    description: "",
-                    tags: []
-                }
-            ]
-        }));
+
+        setContent((previous) => {
+
+            const currentHighlights = parseArray(
+                previous.highlights
+            );
+
+            return {
+                ...previous,
+                highlights: [
+                    ...currentHighlights,
+                    {
+                        number: String(
+                            currentHighlights.length + 1
+                        ).padStart(2, "0"),
+                        icon: "✦",
+                        title: "",
+                        description: "",
+                        tags: []
+                    }
+                ]
+            };
+        });
 
         setSaved(false);
     };
+
+    // ========================================
+    // REMOVE DYNAMIC ITEMS
+    // ========================================
 
     const removeItem = (field, index) => {
+
         setContent((previous) => ({
             ...previous,
-            [field]: parseArray(previous[field]).filter(
-                (_, i) => i !== index
-            )
+            [field]: parseArray(
+                previous[field]
+            ).filter((_, i) => i !== index)
         }));
 
         setSaved(false);
     };
 
-    // ----------------------------------------
+    // ========================================
     // SAVE TO BACKEND
-    // ----------------------------------------
+    // ========================================
 
     const handleSave = async () => {
+
         try {
+
             setSaving(true);
             setSaved(false);
             setError("");
 
             const payload = {
                 ...content,
-                paragraphs: parseArray(content.paragraphs),
-                details: parseArray(content.details),
-                highlights: parseArray(content.highlights)
+
+                paragraphs: [
+                    ...parseArray(content.paragraphs)
+                ],
+
+                details: [
+                    ...parseArray(content.details)
+                ],
+
+                highlights: [
+                    ...parseArray(content.highlights)
+                ],
+
+                careerGoal: {
+                    ...content.careerGoal
+                }
             };
 
             const response = await aboutService.updateAbout(payload);
 
+            // Use the saved backend response
             setContent(
                 normalizeContent(response || payload)
             );
 
             setSaved(true);
+
         } catch (err) {
+
             console.error("Failed to save About content:", err);
 
             setError(
                 err.response?.data?.message ||
                 "Unable to save About content. Please try again."
             );
+
         } finally {
             setSaving(false);
         }
     };
 
-    // ----------------------------------------
+    // ========================================
     // RESET CONTENT
-    // ----------------------------------------
+    // ========================================
 
     const handleReset = async () => {
+
         const confirmed = window.confirm(
             "Are you sure you want to reset the About section to its default content?"
         );
@@ -373,26 +449,32 @@ function AboutAdmin() {
         if (!confirmed) return;
 
         try {
+
             setSaving(true);
             setSaved(false);
             setError("");
 
+            const resetPayload = clone(defaultContent);
+
             const response = await aboutService.updateAbout(
-                clone(defaultContent)
+                resetPayload
             );
 
             setContent(
-                normalizeContent(response || defaultContent)
+                normalizeContent(response || resetPayload)
             );
 
             setSaved(true);
+
         } catch (err) {
+
             console.error("Failed to reset About content:", err);
 
             setError(
                 err.response?.data?.message ||
                 "Unable to reset About content."
             );
+
         } finally {
             setSaving(false);
         }
@@ -403,6 +485,7 @@ function AboutAdmin() {
     // ========================================
 
     if (loading) {
+
         return (
             <div className={styles.loadingState}>
                 <div className={styles.loader}></div>
@@ -416,12 +499,15 @@ function AboutAdmin() {
     // ========================================
 
     return (
+
         <div className={styles.editor}>
 
             {/* PAGE HEADER */}
 
             <div className={styles.pageHeader}>
+
                 <div>
+
                     <div className={styles.breadcrumb}>
                         <span>Dashboard</span>
                         <span>/</span>
@@ -436,9 +522,11 @@ function AboutAdmin() {
                         Manage your introduction, expertise,
                         education and personal details.
                     </p>
+
                 </div>
 
                 <div className={styles.headerActions}>
+
                     <button
                         type="button"
                         className={styles.resetButton}
@@ -456,7 +544,9 @@ function AboutAdmin() {
                     >
                         {saving ? "Saving..." : "Save Changes"}
                     </button>
+
                 </div>
+
             </div>
 
             {/* STATUS MESSAGES */}
@@ -476,6 +566,7 @@ function AboutAdmin() {
             {/* TABS */}
 
             <div className={styles.tabs}>
+
                 {[
                     { id: "introduction", label: "Introduction" },
                     { id: "details", label: "Personal Details" },
@@ -483,6 +574,7 @@ function AboutAdmin() {
                     { id: "education", label: "Education" },
                     { id: "visibility", label: "Visibility" }
                 ].map((tab) => (
+
                     <button
                         key={tab.id}
                         type="button"
@@ -495,7 +587,9 @@ function AboutAdmin() {
                     >
                         {tab.label}
                     </button>
+
                 ))}
+
             </div>
 
             {/* EDITOR AND PREVIEW */}
@@ -506,10 +600,14 @@ function AboutAdmin() {
 
                 <div className={styles.editorContent}>
 
+                    {/* ================================= */}
                     {/* INTRODUCTION TAB */}
+                    {/* ================================= */}
 
                     {activeTab === "introduction" && (
+
                         <div className={styles.panel}>
+
                             <div className={styles.panelHeader}>
                                 <div>
                                     <h2>Introduction</h2>
@@ -652,15 +750,17 @@ function AboutAdmin() {
 
                             </div>
 
-                            {/* PARAGRAPHS */}
+                            {/* DYNAMIC PARAGRAPHS */}
 
                             <div className={styles.dynamicSection}>
+
                                 <div className={styles.dynamicHeader}>
+
                                     <div>
                                         <h3>Introduction Paragraphs</h3>
                                         <p>
-                                            Add or edit your introduction
-                                            paragraphs.
+                                            Add, edit or remove any number
+                                            of introduction paragraphs.
                                         </p>
                                     </div>
 
@@ -668,17 +768,21 @@ function AboutAdmin() {
                                         type="button"
                                         className={styles.addButton}
                                         onClick={addParagraph}
+                                        disabled={saving}
                                     >
                                         + Add Paragraph
                                     </button>
+
                                 </div>
 
                                 {parseArray(content.paragraphs).map(
                                     (paragraph, index) => (
+
                                         <div
                                             className={styles.paragraphEditor}
                                             key={index}
                                         >
+
                                             <div
                                                 className={
                                                     styles.paragraphNumber
@@ -694,20 +798,13 @@ function AboutAdmin() {
                                                         ? paragraph
                                                         : ""
                                                 }
-                                                onChange={(e) => {
-                                                    const paragraphs =
-                                                        parseArray(
-                                                            content.paragraphs
-                                                        );
-
-                                                    paragraphs[index] =
-                                                        e.target.value;
-
-                                                    updateField(
-                                                        "paragraphs",
-                                                        paragraphs
-                                                    );
-                                                }}
+                                                placeholder={`Write paragraph ${index + 1}...`}
+                                                onChange={(e) =>
+                                                    updateParagraph(
+                                                        index,
+                                                        e.target.value
+                                                    )
+                                                }
                                             />
 
                                             <button
@@ -716,12 +813,23 @@ function AboutAdmin() {
                                                 onClick={() =>
                                                     removeParagraph(index)
                                                 }
+                                                disabled={saving}
                                             >
                                                 Remove
                                             </button>
+
                                         </div>
+
                                     )
                                 )}
+
+                                {parseArray(content.paragraphs).length === 0 && (
+                                    <p>
+                                        No paragraphs added yet. Click
+                                        Add Paragraph to create one.
+                                    </p>
+                                )}
+
                             </div>
 
                             {/* CAREER GOAL */}
@@ -805,14 +913,21 @@ function AboutAdmin() {
                                 </div>
 
                             </div>
+
                         </div>
+
                     )}
 
+                    {/* ================================= */}
                     {/* PERSONAL DETAILS TAB */}
+                    {/* ================================= */}
 
                     {activeTab === "details" && (
+
                         <div className={styles.panel}>
+
                             <div className={styles.panelHeader}>
+
                                 <div>
                                     <h2>Personal Details</h2>
                                     <p>
@@ -828,15 +943,19 @@ function AboutAdmin() {
                                 >
                                     + Add Detail
                                 </button>
+
                             </div>
 
                             <div className={styles.dynamicCards}>
+
                                 {parseArray(content.details).map(
                                     (detail, index) => (
+
                                         <div
                                             className={styles.dynamicCard}
                                             key={index}
                                         >
+
                                             <div
                                                 className={
                                                     styles.dynamicCardHeader
@@ -848,9 +967,7 @@ function AboutAdmin() {
 
                                                 <button
                                                     type="button"
-                                                    className={
-                                                        styles.removeButton
-                                                    }
+                                                    className={styles.removeButton}
                                                     onClick={() =>
                                                         removeItem(
                                                             "details",
@@ -863,6 +980,7 @@ function AboutAdmin() {
                                             </div>
 
                                             <div className={styles.formGrid}>
+
                                                 <div className={styles.field}>
                                                     <label>Label</label>
                                                     <input
@@ -896,18 +1014,28 @@ function AboutAdmin() {
                                                         }
                                                     />
                                                 </div>
+
                                             </div>
+
                                         </div>
+
                                     )
                                 )}
+
                             </div>
+
                         </div>
+
                     )}
 
+                    {/* ================================= */}
                     {/* EXPERTISE TAB */}
+                    {/* ================================= */}
 
                     {activeTab === "expertise" && (
+
                         <div className={styles.panel}>
+
                             <div className={styles.panelHeader}>
                                 <div>
                                     <h2>Expertise Section</h2>
@@ -918,6 +1046,7 @@ function AboutAdmin() {
                             </div>
 
                             <div className={styles.formGrid}>
+
                                 <div className={styles.field}>
                                     <label>Eyebrow</label>
                                     <input
@@ -947,11 +1076,13 @@ function AboutAdmin() {
                                         }
                                     />
                                 </div>
+
                             </div>
 
                             <div className={styles.divider}></div>
 
                             <div className={styles.panelHeader}>
+
                                 <div>
                                     <h2>Expertise Cards</h2>
                                     <p>
@@ -966,29 +1097,32 @@ function AboutAdmin() {
                                 >
                                     + Add Card
                                 </button>
+
                             </div>
 
                             <div className={styles.dynamicCards}>
+
                                 {parseArray(content.highlights).map(
                                     (item, index) => (
+
                                         <div
                                             className={styles.dynamicCard}
                                             key={index}
                                         >
+
                                             <div
                                                 className={
                                                     styles.dynamicCardHeader
                                                 }
                                             >
+
                                                 <h3>
                                                     Expertise {index + 1}
                                                 </h3>
 
                                                 <button
                                                     type="button"
-                                                    className={
-                                                        styles.removeButton
-                                                    }
+                                                    className={styles.removeButton}
                                                     onClick={() =>
                                                         removeItem(
                                                             "highlights",
@@ -998,9 +1132,11 @@ function AboutAdmin() {
                                                 >
                                                     Remove
                                                 </button>
+
                                             </div>
 
                                             <div className={styles.formGrid}>
+
                                                 <div className={styles.field}>
                                                     <label>Number</label>
                                                     <input
@@ -1088,25 +1224,33 @@ function AboutAdmin() {
                                                                     .map((tag) =>
                                                                         tag.trim()
                                                                     )
-                                                                    .filter(
-                                                                        Boolean
-                                                                    )
+                                                                    .filter(Boolean)
                                                             )
                                                         }
                                                     />
                                                 </div>
+
                                             </div>
+
                                         </div>
+
                                     )
                                 )}
+
                             </div>
+
                         </div>
+
                     )}
 
+                    {/* ================================= */}
                     {/* EDUCATION TAB */}
+                    {/* ================================= */}
 
                     {activeTab === "education" && (
+
                         <div className={styles.panel}>
+
                             <div className={styles.panelHeader}>
                                 <div>
                                     <h2>Education</h2>
@@ -1117,6 +1261,7 @@ function AboutAdmin() {
                             </div>
 
                             <div className={styles.formGrid}>
+
                                 <div className={styles.field}>
                                     <label>Education Eyebrow</label>
                                     <input
@@ -1211,14 +1356,21 @@ function AboutAdmin() {
                                         }
                                     />
                                 </div>
+
                             </div>
+
                         </div>
+
                     )}
 
+                    {/* ================================= */}
                     {/* VISIBILITY TAB */}
+                    {/* ================================= */}
 
                     {activeTab === "visibility" && (
+
                         <div className={styles.panel}>
+
                             <div className={styles.panelHeader}>
                                 <div>
                                     <h2>Section Visibility</h2>
@@ -1230,6 +1382,7 @@ function AboutAdmin() {
                             </div>
 
                             <div className={styles.toggleList}>
+
                                 {[
                                     {
                                         key: "showSectionHeader",
@@ -1274,10 +1427,12 @@ function AboutAdmin() {
                                             "Show the closing message."
                                     }
                                 ].map((item) => (
+
                                     <label
                                         className={styles.toggleItem}
                                         key={item.key}
                                     >
+
                                         <div>
                                             <strong>{item.label}</strong>
                                             <p>{item.description}</p>
@@ -1295,8 +1450,11 @@ function AboutAdmin() {
                                                 )
                                             }
                                         />
+
                                     </label>
+
                                 ))}
+
                             </div>
 
                             <div className={styles.divider}></div>
@@ -1314,12 +1472,17 @@ function AboutAdmin() {
                                     }
                                 />
                             </div>
+
                         </div>
+
                     )}
 
+                    {/* ================================= */}
                     {/* BOTTOM ACTIONS */}
+                    {/* ================================= */}
 
                     <div className={styles.bottomActions}>
+
                         <button
                             type="button"
                             className={styles.resetButton}
@@ -1337,13 +1500,19 @@ function AboutAdmin() {
                         >
                             {saving ? "Saving..." : "Save Changes"}
                         </button>
+
                     </div>
+
                 </div>
 
+                {/* ================================= */}
                 {/* RIGHT LIVE PREVIEW */}
+                {/* ================================= */}
 
                 <aside className={styles.preview}>
+
                     <div className={styles.previewHeader}>
+
                         <div>
                             <span>LIVE PREVIEW</span>
                             <h2>About Section</h2>
@@ -1352,6 +1521,7 @@ function AboutAdmin() {
                         <span className={styles.previewIndicator}>
                             Live
                         </span>
+
                     </div>
 
                     <div className={styles.previewContent}>
@@ -1359,7 +1529,9 @@ function AboutAdmin() {
                         {/* SECTION HEADER */}
 
                         {content.showSectionHeader && (
+
                             <div className={styles.previewSectionHeader}>
+
                                 <span className={styles.previewEyebrow}>
                                     {content.sectionEyebrow}
                                 </span>
@@ -1372,13 +1544,17 @@ function AboutAdmin() {
                                 </h2>
 
                                 <p>{content.sectionDescription}</p>
+
                             </div>
+
                         )}
 
                         {/* INTRODUCTION */}
 
                         {content.showIntroduction && (
+
                             <div className={styles.previewIntroduction}>
+
                                 <span className={styles.previewLabel}>
                                     {content.introLabel}
                                 </span>
@@ -1392,28 +1568,37 @@ function AboutAdmin() {
                                 </h3>
 
                                 <div className={styles.previewParagraphs}>
+
                                     {previewParagraphs.map(
                                         (paragraph, index) => (
+
                                             <p key={index}>
                                                 {typeof paragraph === "string"
                                                     ? paragraph
                                                     : ""}
                                             </p>
+
                                         )
                                     )}
+
                                 </div>
+
                             </div>
+
                         )}
 
                         {/* CAREER GOAL */}
 
                         {content.showCareerGoal && (
+
                             <div className={styles.previewCareer}>
+
                                 <span>
                                     {content.careerGoal?.icon}
                                 </span>
 
                                 <div>
+
                                     <small>
                                         {content.careerGoal?.label}
                                     </small>
@@ -1425,17 +1610,23 @@ function AboutAdmin() {
                                     <p>
                                         {content.careerGoal?.description}
                                     </p>
+
                                 </div>
+
                             </div>
+
                         )}
 
                         {/* PERSONAL DETAILS */}
 
                         {content.showPersonalDetails && (
+
                             <div className={styles.previewDetails}>
+
                                 <h3>Personal Details</h3>
 
                                 {previewDetails.map((detail, index) => (
+
                                     <div
                                         className={styles.previewDetail}
                                         key={index}
@@ -1443,14 +1634,19 @@ function AboutAdmin() {
                                         <span>{detail.label}</span>
                                         <strong>{detail.value}</strong>
                                     </div>
+
                                 ))}
+
                             </div>
+
                         )}
 
                         {/* EXPERTISE */}
 
                         {content.showExpertise && (
+
                             <div className={styles.previewExpertise}>
+
                                 <span className={styles.previewEyebrow}>
                                     {content.expertiseEyebrow}
                                 </span>
@@ -1458,18 +1654,22 @@ function AboutAdmin() {
                                 <h3>{content.expertiseTitle}</h3>
 
                                 <div className={styles.previewCards}>
+
                                     {previewHighlights.map(
                                         (item, index) => (
+
                                             <div
                                                 className={styles.previewCard}
                                                 key={index}
                                             >
+
                                                 <div
                                                     className={
                                                         styles.previewCardTop
                                                     }
                                                 >
                                                     <span>{item.icon}</span>
+
                                                     <small>
                                                         {item.number}
                                                     </small>
@@ -1477,34 +1677,43 @@ function AboutAdmin() {
 
                                                 <h4>{item.title}</h4>
 
-                                                <p>
-                                                    {item.description}
-                                                </p>
+                                                <p>{item.description}</p>
 
                                                 <div
                                                     className={
                                                         styles.previewTags
                                                     }
                                                 >
+
                                                     {parseArray(
                                                         item.tags
                                                     ).map((tag, tagIndex) => (
+
                                                         <span key={tagIndex}>
                                                             {tag}
                                                         </span>
+
                                                     ))}
+
                                                 </div>
+
                                             </div>
+
                                         )
                                     )}
+
                                 </div>
+
                             </div>
+
                         )}
 
                         {/* EDUCATION */}
 
                         {content.showEducation && (
+
                             <div className={styles.previewEducation}>
+
                                 <span className={styles.previewEyebrow}>
                                     {content.educationEyebrow}
                                 </span>
@@ -1514,6 +1723,7 @@ function AboutAdmin() {
                                         styles.previewEducationCard
                                     }
                                 >
+
                                     <span>
                                         {content.educationIcon}
                                     </span>
@@ -1521,6 +1731,7 @@ function AboutAdmin() {
                                     <div>
                                         <h4>{content.institution}</h4>
                                         <p>{content.degree}</p>
+
                                         <small>
                                             {content.educationDuration}
                                         </small>
@@ -1528,25 +1739,34 @@ function AboutAdmin() {
 
                                     <strong>
                                         {content.cgpa}
+
                                         <small>
                                             {content.cgpaLabel}
                                         </small>
                                     </strong>
+
                                 </div>
+
                             </div>
+
                         )}
 
                         {/* BOTTOM MESSAGE */}
 
                         {content.showBottomMessage && (
+
                             <div className={styles.previewBottom}>
                                 {content.bottomMessage}
                             </div>
+
                         )}
 
                     </div>
+
                 </aside>
+
             </div>
+
         </div>
     );
 }
