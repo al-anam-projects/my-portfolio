@@ -189,41 +189,48 @@ function AdminProjects() {
     // LOAD PROJECTS
     // =========================================
 
-    const loadProjects = async () => {
-        try {
-            setLoading(true);
-            setError("");
-            setNotice("");
+  const loadProjects = async () => {
+    try {
+        setLoading(true);
+        setError("");
+        setNotice("");
 
-            const data = await getAdminProjects();
+        const data = await getAdminProjects();
 
-            if (Array.isArray(data) && data.length > 0) {
-                setProjects(
-                    [...data].sort(
-                        (a, b) =>
-                            (a.displayOrder ?? 0) -
-                            (b.displayOrder ?? 0)
-                    )
-                );
-            } else {
-                setProjects(defaultProjects);
-                setNotice(
-                    "Showing sample projects. Add projects to your database to replace these examples."
-                );
-            }
-        } catch (err) {
-            console.error("Failed to load projects:", err);
-
-            setProjects(defaultProjects);
-
-            setNotice(
-                "The projects API is unavailable. Showing sample projects instead."
+        if (Array.isArray(data)) {
+            setProjects(
+                [...data].sort(
+                    (a, b) =>
+                        (a.displayOrder ?? 0) -
+                        (b.displayOrder ?? 0)
+                )
             );
-        } finally {
-            setLoading(false);
-        }
-    };
 
+            if (data.length === 0) {
+                setNotice("No projects found in the database.");
+            }
+        } else {
+            throw new Error("Invalid projects API response.");
+        }
+
+    } catch (err) {
+        console.error("Failed to load projects:", err);
+
+        console.error("Backend response:", err.response?.data);
+
+        setProjects([]);
+
+        setError(
+            err.response?.data?.detail ||
+            err.response?.data?.message ||
+            err.message ||
+            "Unable to load projects."
+        );
+
+    } finally {
+        setLoading(false);
+    }
+};
     useEffect(() => {
         loadProjects();
     }, []);
