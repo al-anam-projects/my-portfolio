@@ -35,10 +35,7 @@ const defaultData = {
     email: "YOUR_EMAIL@example.com",
 
     cardHeading: "PERSONAL PROFILE",
-    cardCaption: "DEVELOPER IDENTITY",
-    cardName: "Mohammed Zaheer Hussain M.",
-    cardRole: "Software Developer & AI Engineer",
-    cardLogo: "MZH",
+    cardCaption: "DEVELOPER PROFILE",
     cardFooter: "Continuously Building & Learning",
 
     technologies: `Java | Primary Language | ☕
@@ -334,14 +331,18 @@ function Hero() {
 
                             </div>
 
-                            {/* PROFILE IDENTITY */}
+                            {/* PROFILE AVATAR */}
 
                             <div className={styles.profileIdentity}>
 
                                 <div className={styles.avatarWrapper}>
 
                                     <div className={styles.avatar}>
-                                        <span>{heroData.cardLogo}</span>
+                                        <img
+                                            src="/zaheer.png"
+                                            alt="3D cartoon avatar of the developer"
+                                            className={styles.avatarImage}
+                                        />
                                     </div>
 
                                     <span className={styles.avatarStatus}></span>
@@ -354,15 +355,8 @@ function Hero() {
                                         {heroData.cardCaption}
                                     </p>
 
-                                    <h3 className={styles.profileName}>
-                                        {heroData.cardName}
-                                    </h3>
-
-                                    <p className={styles.profileRole}>
-                                        {heroData.cardRole}
-                                    </p>
-
                                 </div>
+
                             </div>
 
                             <div className={styles.cardDivider}></div>

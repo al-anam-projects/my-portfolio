@@ -11,7 +11,6 @@
 
     position: relative;
     isolation: isolate;
-
     width: 100%;
     min-height: 100vh;
     min-height: 100svh;
@@ -20,7 +19,6 @@
     align-items: center;
 
     overflow: hidden;
-
     padding: 135px 7% 100px;
 
     background: var(--page-bg);
@@ -588,7 +586,7 @@
 }
 
 /* =========================================
-   PROFILE IDENTITY
+   PROFILE IDENTITY — CARTOON AVATAR
 ========================================= */
 
 .profileIdentity {
@@ -604,15 +602,19 @@
     flex-shrink: 0;
 }
 
+/* Circular avatar frame */
+
 .avatar {
+    position: relative;
+
     width: 85px;
     height: 85px;
 
-    display: grid;
-    place-items: center;
+    display: block;
+    overflow: hidden;
 
-    border: 1px solid rgba(115, 150, 255, 0.4);
-    border-radius: 23px;
+    border: 2px solid rgba(115, 150, 255, 0.65);
+    border-radius: 50%;
 
     background: linear-gradient(
         140deg,
@@ -621,19 +623,31 @@
         #9663e9
     );
 
-    box-shadow: 0 13px 32px rgba(65, 103, 235, 0.27);
+    box-shadow:
+        0 0 0 4px rgba(84, 136, 255, 0.10),
+        0 13px 32px rgba(65, 103, 235, 0.30),
+        0 0 25px rgba(84, 136, 255, 0.20);
 }
 
-.avatar span {
-    color: #ffffff;
-    font-size: 24px;
-    font-weight: 950;
-    letter-spacing: -1px;
+/* Your 3D cartoon image */
+
+.avatarImage {
+    width: 100%;
+    height: 100%;
+
+    display: block;
+
+    object-fit: cover;
+    object-position: center 20%;
+
+    border-radius: 50%;
 }
+
+/* Online status */
 
 .avatarStatus {
     position: absolute;
-    right: -4px;
+    right: 1px;
     bottom: 5px;
 
     width: 16px;
@@ -643,41 +657,25 @@
     border-radius: 50%;
 
     background: #37d99a;
+    box-shadow: 0 0 10px rgba(55, 217, 154, 0.45);
 }
+
+/* Profile caption */
 
 .profileNameWrapper {
     min-width: 0;
 }
 
 .profileCaption {
-    margin-bottom: 7px;
+    margin: 0;
 
     color: var(--hero-accent);
 
-    font-size: 8px;
-    font-weight: 900;
-    letter-spacing: 1.5px;
-}
-
-.profileName {
-    color: var(--text-primary);
-
-    font-size: 17px;
-    font-weight: 900;
-    line-height: 1.4;
-    letter-spacing: -0.4px;
-
-    overflow-wrap: anywhere;
-}
-
-.profileRole {
-    margin-top: 5px;
-
-    color: var(--text-secondary);
-
     font-size: 10px;
-    font-weight: 600;
+    font-weight: 900;
+    letter-spacing: 1.8px;
     line-height: 1.5;
+    text-transform: uppercase;
 }
 
 /* =========================================
@@ -1073,10 +1071,6 @@
         height: 72px;
     }
 
-    .profileName {
-        font-size: 15px;
-    }
-
     .floatingCard {
         padding: 9px 11px;
     }
@@ -1221,18 +1215,9 @@
     .avatar {
         width: 68px;
         height: 68px;
-        border-radius: 18px;
     }
 
-    .avatar span {
-        font-size: 20px;
-    }
-
-    .profileName {
-        font-size: 14px;
-    }
-
-    .profileRole {
+    .profileCaption {
         font-size: 9px;
     }
 
@@ -1359,14 +1344,6 @@
     }
 
     .profileCaption {
-        font-size: 7px;
-    }
-
-    .profileName {
-        font-size: 13px;
-    }
-
-    .profileRole {
         font-size: 8px;
     }
 
@@ -1460,10 +1437,6 @@
         height: 57px;
     }
 
-    .profileName {
-        font-size: 12px;
-    }
-
     .technologyItem {
         min-height: 45px;
     }
@@ -1518,16 +1491,8 @@
         height: 53px;
     }
 
-    .avatar span {
-        font-size: 16px;
-    }
-
-    .profileName {
-        font-size: 11px;
-    }
-
-    .profileRole {
-        font-size: 8px;
+    .profileCaption {
+        font-size: 7px;
     }
 
     .cardTopLabel {
@@ -1684,11 +1649,6 @@
     .avatar {
         width: 49px;
         height: 49px;
-        border-radius: 13px;
-    }
-
-    .avatar span {
-        font-size: 15px;
     }
 
     .avatarStatus {
@@ -1703,15 +1663,6 @@
         margin-bottom: 5px;
         font-size: 6px;
         letter-spacing: 1px;
-    }
-
-    .profileName {
-        font-size: 10px;
-    }
-
-    .profileRole {
-        margin-top: 4px;
-        font-size: 7px;
     }
 
     .stackHeading {
