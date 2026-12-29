@@ -106,7 +106,7 @@ public class Project {
     private List<String> technologies = new ArrayList<>();
 
     // =========================================
-    // CONSTRUCTOR
+    // CONSTRUCTORS
     // =========================================
 
     public Project() {

@@ -10,7 +10,7 @@ import {
 } from "../../../services/projectService";
 
 // =========================================
-// DEFAULT PROJECTS
+// DEFAULT PROJECTS - API FALLBACK ONLY
 // =========================================
 
 const defaultProjects = [
@@ -21,13 +21,7 @@ const defaultProjects = [
         category: "Full Stack Application",
         description:
             "A business billing and management system featuring sales invoices, purchases, customers, suppliers, payments, reports and business operations.",
-        technologies: [
-            "Java",
-            "Spring Boot",
-            "React",
-            "PostgreSQL",
-            "JWT",
-        ],
+        technologies: ["Java", "Spring Boot", "React", "PostgreSQL", "JWT"],
         icon: "Code",
         theme: "blue",
         github: "",
@@ -37,12 +31,9 @@ const defaultProjects = [
         projectNumber: "01",
         displayOrder: 1,
         active: true,
-        mainImageUrl:
-            "https://placehold.co/900x600/172554/ffffff?text=VLX+Billing",
-        subImage1Url:
-            "https://placehold.co/900x600/1e3a8a/ffffff?text=Dashboard",
-        subImage2Url:
-            "https://placehold.co/900x600/1d4ed8/ffffff?text=Billing+System",
+        mainImageUrl: "https://placehold.co/900x600/172554/ffffff?text=VLX+Billing",
+        subImage1Url: "https://placehold.co/900x600/1e3a8a/ffffff?text=Dashboard",
+        subImage2Url: "https://placehold.co/900x600/1d4ed8/ffffff?text=Billing+System",
     },
     {
         id: "default-hadis",
@@ -51,13 +42,7 @@ const defaultProjects = [
         category: "AI Powered Application",
         description:
             "A personal family assistant designed to manage family information, answer questions, support voice interactions and provide useful daily assistance.",
-        technologies: [
-            "Java",
-            "Spring Boot",
-            "Spring AI",
-            "Gemini",
-            "React Native",
-        ],
+        technologies: ["Java", "Spring Boot", "Spring AI", "Gemini", "React Native"],
         icon: "Brain",
         theme: "purple",
         github: "",
@@ -67,12 +52,9 @@ const defaultProjects = [
         projectNumber: "02",
         displayOrder: 2,
         active: true,
-        mainImageUrl:
-            "https://placehold.co/900x600/312e81/ffffff?text=Hadis+AI",
-        subImage1Url:
-            "https://placehold.co/900x600/4338ca/ffffff?text=AI+Assistant",
-        subImage2Url:
-            "https://placehold.co/900x600/5b21b6/ffffff?text=Voice+Assistant",
+        mainImageUrl: "https://placehold.co/900x600/312e81/ffffff?text=Hadis+AI",
+        subImage1Url: "https://placehold.co/900x600/4338ca/ffffff?text=AI+Assistant",
+        subImage2Url: "https://placehold.co/900x600/5b21b6/ffffff?text=Voice+Assistant",
     },
     {
         id: "default-chai-chew",
@@ -81,13 +63,7 @@ const defaultProjects = [
         category: "Full Stack Web Application",
         description:
             "A QR-based tea shop ordering platform with customer ordering, cart, order tracking, admin management and business analytics.",
-        technologies: [
-            "Java",
-            "Spring Boot",
-            "React",
-            "PostgreSQL",
-            "QR Ordering",
-        ],
+        technologies: ["Java", "Spring Boot", "React", "PostgreSQL", "QR Ordering"],
         icon: "Coffee",
         theme: "orange",
         github: "",
@@ -97,12 +73,9 @@ const defaultProjects = [
         projectNumber: "03",
         displayOrder: 3,
         active: true,
-        mainImageUrl:
-            "https://placehold.co/900x600/78350f/ffffff?text=Chai+Chew",
-        subImage1Url:
-            "https://placehold.co/900x600/92400e/ffffff?text=Customer+Ordering",
-        subImage2Url:
-            "https://placehold.co/900x600/b45309/ffffff?text=Admin+Dashboard",
+        mainImageUrl: "https://placehold.co/900x600/78350f/ffffff?text=Chai+Chew",
+        subImage1Url: "https://placehold.co/900x600/92400e/ffffff?text=Customer+Ordering",
+        subImage2Url: "https://placehold.co/900x600/b45309/ffffff?text=Admin+Dashboard",
     },
 ];
 
@@ -160,6 +133,16 @@ const initialPreviews = {
     subImage2: "",
 };
 
+const initialExistingImages = {
+    mainImageUrl: "",
+    subImage1Url: "",
+    subImage2Url: "",
+};
+
+// =========================================
+// COMPONENT
+// =========================================
+
 function AdminProjects() {
     const [projects, setProjects] = useState([]);
     const [form, setForm] = useState(emptyForm);
@@ -169,12 +152,7 @@ function AdminProjects() {
 
     const [selectedImages, setSelectedImages] = useState(initialImages);
     const [previews, setPreviews] = useState(initialPreviews);
-
-    const [existingImages, setExistingImages] = useState({
-        mainImageUrl: "",
-        subImage1Url: "",
-        subImage2Url: "",
-    });
+    const [existingImages, setExistingImages] = useState(initialExistingImages);
 
     const [loading, setLoading] = useState(true);
     const [saving, setSaving] = useState(false);
@@ -197,27 +175,36 @@ function AdminProjects() {
 
             const data = await getAdminProjects();
 
-            if (Array.isArray(data) && data.length > 0) {
-                setProjects(
-                    [...data].sort(
-                        (a, b) =>
-                            (a.displayOrder ?? 0) -
-                            (b.displayOrder ?? 0)
-                    )
+            // API SUCCESS: USE DATABASE DATA ONLY
+            if (Array.isArray(data)) {
+                const sortedProjects = [...data].sort(
+                    (a, b) =>
+                        (a.displayOrder ?? 0) -
+                        (b.displayOrder ?? 0)
                 );
-            } else {
-                setProjects(defaultProjects);
-                setNotice(
-                    "Showing sample projects. Add projects to your database to replace these examples."
-                );
+
+                setProjects(sortedProjects);
+
+                if (sortedProjects.length === 0) {
+                    setNotice(
+                        "No projects found in the database. Add your first project."
+                    );
+                }
+
+                return;
             }
+
+            // INVALID API RESPONSE: USE FALLBACK
+            throw new Error("Invalid projects API response.");
+
         } catch (err) {
             console.error("Failed to load projects:", err);
 
+            // API FAILURE: USE DEFAULT PROJECTS
             setProjects(defaultProjects);
 
             setNotice(
-                "The projects API is unavailable. Showing sample projects instead."
+                "Projects API is unavailable. Showing sample projects."
             );
         } finally {
             setLoading(false);
@@ -306,12 +293,7 @@ function AdminProjects() {
 
         setSelectedImages(initialImages);
         setPreviews(initialPreviews);
-
-        setExistingImages({
-            mainImageUrl: "",
-            subImage1Url: "",
-            subImage2Url: "",
-        });
+        setExistingImages(initialExistingImages);
 
         setError("");
         setSuccess("");
@@ -424,10 +406,7 @@ function AdminProjects() {
             return;
         }
 
-        if (
-            !editingId &&
-            !selectedImages.mainImage
-        ) {
+        if (!editingId && !editingDefault && !selectedImages.mainImage) {
             setError("Please select a main project image.");
             return;
         }
@@ -435,21 +414,18 @@ function AdminProjects() {
         try {
             setSaving(true);
 
-            // DEFAULT PROJECT: UPDATE LOCAL FALLBACK
+            // DEFAULT PROJECT: LOCAL SESSION UPDATE ONLY
             if (editingDefault) {
                 const updatedProject = {
                     ...getProjectData(),
                     id: editingId,
                     isDefault: true,
                     mainImageUrl:
-                        previews.mainImage ||
-                        existingImages.mainImageUrl,
+                        previews.mainImage || existingImages.mainImageUrl,
                     subImage1Url:
-                        previews.subImage1 ||
-                        existingImages.subImage1Url,
+                        previews.subImage1 || existingImages.subImage1Url,
                     subImage2Url:
-                        previews.subImage2 ||
-                        existingImages.subImage2Url,
+                        previews.subImage2 || existingImages.subImage2Url,
                 };
 
                 setProjects((previous) =>
@@ -466,36 +442,41 @@ function AdminProjects() {
                         )
                 );
 
+                resetForm();
+
                 setSuccess(
-                    "Sample project updated for this session. Save it to the database by creating a real project."
+                    "Sample project updated for this session. It is not saved to the database."
                 );
 
-                resetForm();
                 return;
             }
 
             const formData = buildFormData();
 
-            if (editingId) {
+            const isEditing = Boolean(editingId);
+
+            if (isEditing) {
                 await updateProject(editingId, formData);
-                setSuccess("Project updated successfully.");
             } else {
                 await createProject(formData);
-                setSuccess("Project created successfully.");
             }
 
             resetForm();
+
             await loadProjects();
+
             setSuccess(
-                editingId
+                isEditing
                     ? "Project updated successfully."
-                    : "Project saved successfully."
+                    : "Project created successfully."
             );
+
         } catch (err) {
             console.error("Failed to save project:", err);
 
             setError(
                 err.response?.data?.message ||
+                err.response?.data?.detail ||
                 "Unable to save project. Please try again."
             );
         } finally {
@@ -518,6 +499,7 @@ function AdminProjects() {
             setError("");
             setSuccess("");
 
+            // DEFAULT PROJECT: LOCAL SESSION DELETE
             if (project.isDefault) {
                 setProjects((previous) =>
                     previous.filter(
@@ -525,13 +507,13 @@ function AdminProjects() {
                     )
                 );
 
-                setSuccess(
-                    "Sample project hidden for this session."
-                );
-
                 if (editingId === project.id) {
                     resetForm();
                 }
+
+                setSuccess(
+                    "Sample project hidden for this session."
+                );
 
                 return;
             }
@@ -544,16 +526,18 @@ function AdminProjects() {
                 )
             );
 
-            setSuccess("Project deleted successfully.");
-
             if (editingId === project.id) {
                 resetForm();
             }
+
+            setSuccess("Project deleted successfully.");
+
         } catch (err) {
             console.error("Failed to delete project:", err);
 
             setError(
                 err.response?.data?.message ||
+                err.response?.data?.detail ||
                 "Unable to delete project."
             );
         }
@@ -673,7 +657,6 @@ function AdminProjects() {
             {error && (
                 <div className={styles.errorMessage}>
                     <span>{error}</span>
-
                     <button
                         type="button"
                         onClick={() => setError("")}
@@ -686,7 +669,6 @@ function AdminProjects() {
             {success && (
                 <div className={styles.successMessage}>
                     <span>{success}</span>
-
                     <button
                         type="button"
                         onClick={() => setSuccess("")}
@@ -707,9 +689,7 @@ function AdminProjects() {
                             </span>
 
                             <h2>
-                                {editingId
-                                    ? "Update Project"
-                                    : "Create Project"}
+                                {editingId ? "Update Project" : "Create Project"}
                             </h2>
                         </div>
 
@@ -730,15 +710,12 @@ function AdminProjects() {
                     )}
 
                     <form onSubmit={handleSubmit}>
-                        {/* BASIC INFORMATION */}
-
                         <div className={styles.formGroup}>
                             <h3>Basic Information</h3>
 
                             <div className={styles.formGrid}>
                                 <div className={styles.field}>
                                     <label>Project Title *</label>
-
                                     <input
                                         name="title"
                                         value={form.title}
@@ -750,7 +727,6 @@ function AdminProjects() {
 
                                 <div className={styles.field}>
                                     <label>Category</label>
-
                                     <input
                                         name="category"
                                         value={form.category}
@@ -761,7 +737,6 @@ function AdminProjects() {
 
                                 <div className={styles.field}>
                                     <label>Project Number</label>
-
                                     <input
                                         name="projectNumber"
                                         value={form.projectNumber}
@@ -772,7 +747,6 @@ function AdminProjects() {
 
                                 <div className={styles.field}>
                                     <label>Status</label>
-
                                     <input
                                         name="status"
                                         value={form.status}
@@ -783,7 +757,6 @@ function AdminProjects() {
 
                                 <div className={styles.field}>
                                     <label>Icon</label>
-
                                     <input
                                         name="icon"
                                         value={form.icon}
@@ -794,7 +767,6 @@ function AdminProjects() {
 
                                 <div className={styles.field}>
                                     <label>Theme</label>
-
                                     <input
                                         name="theme"
                                         value={form.theme}
@@ -805,9 +777,9 @@ function AdminProjects() {
 
                                 <div className={styles.field}>
                                     <label>Display Order</label>
-
                                     <input
                                         type="number"
+                                        min="0"
                                         name="displayOrder"
                                         value={form.displayOrder}
                                         onChange={handleChange}
@@ -817,7 +789,6 @@ function AdminProjects() {
 
                             <div className={styles.field}>
                                 <label>Description</label>
-
                                 <textarea
                                     name="description"
                                     value={form.description}
@@ -829,7 +800,6 @@ function AdminProjects() {
 
                             <div className={styles.field}>
                                 <label>Technologies</label>
-
                                 <textarea
                                     name="technologies"
                                     value={form.technologies}
@@ -837,14 +807,11 @@ function AdminProjects() {
                                     placeholder="Java, Spring Boot, React, PostgreSQL"
                                     rows={3}
                                 />
-
                                 <small>
                                     Separate technologies using commas or new lines.
                                 </small>
                             </div>
                         </div>
-
-                        {/* IMAGES */}
 
                         <div className={styles.formGroup}>
                             <h3>Project Images</h3>
@@ -860,15 +827,12 @@ function AdminProjects() {
                             </div>
                         </div>
 
-                        {/* LINKS */}
-
                         <div className={styles.formGroup}>
                             <h3>Project Links</h3>
 
                             <div className={styles.formGrid}>
                                 <div className={styles.field}>
                                     <label>GitHub URL</label>
-
                                     <input
                                         type="url"
                                         name="github"
@@ -880,7 +844,6 @@ function AdminProjects() {
 
                                 <div className={styles.field}>
                                     <label>Live Demo URL</label>
-
                                     <input
                                         type="url"
                                         name="demo"
@@ -892,7 +855,6 @@ function AdminProjects() {
 
                                 <div className={styles.fieldFull}>
                                     <label>Click Me URL</label>
-
                                     <input
                                         type="url"
                                         name="clickMeUrl"
@@ -900,7 +862,6 @@ function AdminProjects() {
                                         onChange={handleChange}
                                         placeholder="https://..."
                                     />
-
                                     <small>
                                         Destination opened when the project card
                                         or Click Me link is selected.
@@ -909,12 +870,9 @@ function AdminProjects() {
                             </div>
                         </div>
 
-                        {/* ACTIVE STATUS */}
-
                         <div className={styles.visibilityRow}>
                             <div>
                                 <strong>Active Project</strong>
-
                                 <p>
                                     Active projects are displayed on the public portfolio.
                                 </p>
@@ -927,12 +885,9 @@ function AdminProjects() {
                                     checked={form.active}
                                     onChange={handleChange}
                                 />
-
                                 <span className={styles.slider}></span>
                             </label>
                         </div>
-
-                        {/* ACTIONS */}
 
                         <div className={styles.formActions}>
                             <button
@@ -966,7 +921,6 @@ function AdminProjects() {
                 <div className={styles.listHeader}>
                     <div>
                         <h2>All Projects</h2>
-
                         <p>
                             {projects.length} project
                             {projects.length !== 1 ? "s" : ""} in your portfolio
@@ -977,13 +931,10 @@ function AdminProjects() {
                 {projects.length === 0 ? (
                     <div className={styles.emptyState}>
                         <div className={styles.emptyIcon}>▧</div>
-
                         <h3>No projects available</h3>
-
                         <p>
                             Add your first project to your portfolio.
                         </p>
-
                         <button
                             type="button"
                             className={styles.primaryButton}
@@ -1041,7 +992,6 @@ function AdminProjects() {
                                             <span>
                                                 {project.category || "Uncategorized"}
                                             </span>
-
                                             {project.projectNumber && (
                                                 <span>
                                                     #{project.projectNumber}
@@ -1069,10 +1019,7 @@ function AdminProjects() {
                                         </div>
 
                                         <div className={styles.imageCount}>
-                                            <span>
-                                                Images: {imageCount} / 3
-                                            </span>
-
+                                            <span>Images: {imageCount} / 3</span>
                                             <span>
                                                 Order: {project.displayOrder ?? 0}
                                             </span>

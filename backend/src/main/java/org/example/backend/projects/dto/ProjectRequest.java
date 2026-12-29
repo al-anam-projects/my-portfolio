@@ -5,24 +5,39 @@ import java.util.List;
 
 public record ProjectRequest(
 
-        // Project information
+        // =========================================
+        // PROJECT INFORMATION
+        // =========================================
+
         String title,
         String category,
         String description,
 
-        // Technologies
+        // =========================================
+        // TECHNOLOGIES
+        // =========================================
+
         List<String> technologies,
 
-        // Appearance
+        // =========================================
+        // APPEARANCE
+        // =========================================
+
         String icon,
         String theme,
 
-        // Project links
+        // =========================================
+        // PROJECT LINKS
+        // =========================================
+
         String github,
         String demo,
         String clickMeUrl,
 
-        // Status
+        // =========================================
+        // PROJECT STATUS
+        // =========================================
+
         String status,
         String projectNumber,
         Integer displayOrder,

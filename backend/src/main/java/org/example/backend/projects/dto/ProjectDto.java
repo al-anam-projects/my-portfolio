@@ -7,36 +7,60 @@ public record ProjectDto(
 
         Long id,
 
-        // Project information
+        // =========================================
+        // PROJECT INFORMATION
+        // =========================================
+
         String title,
         String category,
         String description,
 
-        // Technologies
+        // =========================================
+        // TECHNOLOGIES
+        // =========================================
+
         List<String> technologies,
 
-        // Appearance
+        // =========================================
+        // APPEARANCE
+        // =========================================
+
         String icon,
         String theme,
 
-        // Project links
+        // =========================================
+        // PROJECT LINKS
+        // =========================================
+
         String github,
         String demo,
         String clickMeUrl,
 
-        // Status
+        // =========================================
+        // PROJECT STATUS
+        // =========================================
+
         String status,
         String projectNumber,
         Integer displayOrder,
         boolean active,
 
-        // Main image
+        // =========================================
+        // MAIN IMAGE
+        // =========================================
+
         String mainImageUrl,
 
-        // Sub image 1
+        // =========================================
+        // SUB IMAGE 1
+        // =========================================
+
         String subImage1Url,
 
-        // Sub image 2
+        // =========================================
+        // SUB IMAGE 2
+        // =========================================
+
         String subImage2Url
 
 ) {

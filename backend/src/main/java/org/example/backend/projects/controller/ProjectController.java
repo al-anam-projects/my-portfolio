@@ -31,9 +31,10 @@ public class ProjectController {
     @GetMapping("/projects")
     public ResponseEntity<List<ProjectDto>> getPublicProjects() {
 
-        return ResponseEntity.ok(
-                projectService.getPublicProjects()
-        );
+        List<ProjectDto> projects =
+                projectService.getPublicProjects();
+
+        return ResponseEntity.ok(projects);
     }
 
     // =========================================
@@ -45,9 +46,16 @@ public class ProjectController {
             @PathVariable Long id
     ) {
 
-        return ResponseEntity.ok(
-                projectService.getPublicProject(id)
-        );
+        if (id == null || id <= 0) {
+            throw new IllegalArgumentException(
+                    "Invalid project ID"
+            );
+        }
+
+        ProjectDto project =
+                projectService.getPublicProject(id);
+
+        return ResponseEntity.ok(project);
     }
 
     // =========================================
@@ -57,9 +65,10 @@ public class ProjectController {
     @GetMapping("/admin/projects")
     public ResponseEntity<List<ProjectDto>> getAllProjects() {
 
-        return ResponseEntity.ok(
-                projectService.getAllProjects()
-        );
+        List<ProjectDto> projects =
+                projectService.getAllProjects();
+
+        return ResponseEntity.ok(projects);
     }
 
     // =========================================
@@ -86,12 +95,13 @@ public class ProjectController {
 
     ) {
 
-        ProjectDto createdProject = projectService.createProject(
-                request,
-                mainImage,
-                subImage1,
-                subImage2
-        );
+        ProjectDto createdProject =
+                projectService.createProject(
+                        request,
+                        mainImage,
+                        subImage1,
+                        subImage2
+                );
 
         return ResponseEntity
                 .status(HttpStatus.CREATED)
@@ -124,13 +134,20 @@ public class ProjectController {
 
     ) {
 
-        ProjectDto updatedProject = projectService.updateProject(
-                id,
-                request,
-                mainImage,
-                subImage1,
-                subImage2
-        );
+        if (id == null || id <= 0) {
+            throw new IllegalArgumentException(
+                    "Invalid project ID"
+            );
+        }
+
+        ProjectDto updatedProject =
+                projectService.updateProject(
+                        id,
+                        request,
+                        mainImage,
+                        subImage1,
+                        subImage2
+                );
 
         return ResponseEntity.ok(updatedProject);
     }
@@ -143,6 +160,12 @@ public class ProjectController {
     public ResponseEntity<Void> deleteProject(
             @PathVariable Long id
     ) {
+
+        if (id == null || id <= 0) {
+            throw new IllegalArgumentException(
+                    "Invalid project ID"
+            );
+        }
 
         projectService.deleteProject(id);
 

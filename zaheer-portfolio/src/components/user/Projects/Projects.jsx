@@ -89,14 +89,26 @@ const defaultProjects = [
 ];
 
 // ============================================
+// SAFE IMAGE URL
+// ============================================
+
+const getImageUrl = (url) => {
+    if (typeof url !== "string" || !url.trim()) {
+        return null;
+    }
+
+    return url.trim();
+};
+
+// ============================================
 // PROJECT VISUAL
 // ============================================
 
 function ProjectVisual({ project }) {
     const images = [
-        project.mainImageUrl,
-        project.subImage1Url,
-        project.subImage2Url,
+        getImageUrl(project.mainImageUrl),
+        getImageUrl(project.subImage1Url),
+        getImageUrl(project.subImage2Url),
     ].filter(Boolean);
 
     return (
@@ -122,7 +134,10 @@ function ProjectVisual({ project }) {
                     }`}
                 >
                     {images.map((image, index) => (
-                        <div className={styles.imageFrame} key={image}>
+                        <div
+                            className={styles.imageFrame}
+                            key={`${project.id}-${index}`}
+                        >
                             <img
                                 src={image}
                                 alt={`${project.title} screenshot ${index + 1}`}
@@ -181,11 +196,11 @@ function ProjectCard({ project }) {
                 </div>
 
                 <h3 className={styles.projectTitle}>
-                    {project.title}
+                    {project.title || "Untitled Project"}
                 </h3>
 
                 <p className={styles.projectDescription}>
-                    {project.description}
+                    {project.description || ""}
                 </p>
 
                 {technologies.length > 0 && (
@@ -258,11 +273,18 @@ export default function Projects() {
                     );
 
                     setProjects(sortedProjects);
+                } else {
+                    setProjects(defaultProjects);
                 }
-                // Empty API response: keep default projects.
             } catch (error) {
-                console.error("Failed to load projects:", error);
-                // API failure: keep default projects.
+                console.error(
+                    "Failed to load public projects:",
+                    error
+                );
+
+                if (mounted) {
+                    setProjects(defaultProjects);
+                }
             }
         };
 
@@ -273,17 +295,31 @@ export default function Projects() {
         };
     }, []);
 
+    // ========================================
+    // PROJECT STATISTICS
+    // ========================================
+
     const categoryCount = new Set(
-        projects.map((project) => project.category).filter(Boolean)
+        projects
+            .map((project) => project.category)
+            .filter(Boolean)
     ).size;
 
     const developmentCount = projects.filter((project) =>
         /development|progress/i.test(project.status || "")
     ).length;
 
+    // ========================================
+    // RENDER
+    // ========================================
+
     return (
-        <section id="projects" className={styles.projectsSection}>
+        <section
+            id="projects"
+            className={styles.projectsSection}
+        >
             <div className={styles.container}>
+
                 {/* HEADER */}
 
                 <div className={styles.sectionHeader}>
@@ -316,6 +352,7 @@ export default function Projects() {
                         <strong>
                             {String(projects.length).padStart(2, "0")}
                         </strong>
+
                         <span>PROJECTS</span>
                     </div>
 
@@ -325,6 +362,7 @@ export default function Projects() {
                         <strong>
                             {String(categoryCount).padStart(2, "0")}
                         </strong>
+
                         <span>CATEGORIES</span>
                     </div>
 
@@ -334,6 +372,7 @@ export default function Projects() {
                         <strong>
                             {String(developmentCount).padStart(2, "0")}
                         </strong>
+
                         <span>IN DEVELOPMENT</span>
                     </div>
                 </div>
@@ -341,9 +380,9 @@ export default function Projects() {
                 {/* PROJECT CARDS */}
 
                 <div className={styles.projectsGrid}>
-                    {projects.map((project) => (
+                    {projects.map((project, index) => (
                         <ProjectCard
-                            key={project.id}
+                            key={project.id ?? index}
                             project={project}
                         />
                     ))}
@@ -353,9 +392,14 @@ export default function Projects() {
 
                 <div className={styles.projectsFooter}>
                     <span className={styles.footerLine} />
-                    <p>MORE IDEAS. MORE BUILDING. MORE TO COME.</p>
+
+                    <p>
+                        MORE IDEAS. MORE BUILDING. MORE TO COME.
+                    </p>
+
                     <span className={styles.footerLine} />
                 </div>
+
             </div>
         </section>
     );

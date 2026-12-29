@@ -114,9 +114,12 @@ public class SecurityConfig {
     ) throws Exception {
 
         http
+
                 // CORS
                 .cors(cors ->
-                        cors.configurationSource(corsConfigurationSource())
+                        cors.configurationSource(
+                                corsConfigurationSource()
+                        )
                 )
 
                 // CSRF
