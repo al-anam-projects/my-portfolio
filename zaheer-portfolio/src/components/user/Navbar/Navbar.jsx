@@ -16,7 +16,13 @@ const navLinks = [
 function SunIcon() {
     return (
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <circle cx="12" cy="12" r="4" stroke="currentColor" strokeWidth="1.7" />
+            <circle
+                cx="12"
+                cy="12"
+                r="4"
+                stroke="currentColor"
+                strokeWidth="1.7"
+            />
             <path
                 d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"
                 stroke="currentColor"
@@ -97,6 +103,7 @@ function Navbar() {
                 }`}
             >
                 <div className={styles.navbar}>
+
                     {/* BRAND */}
                     <button
                         type="button"
@@ -107,10 +114,6 @@ function Navbar() {
                         <span className={styles.brandLogo}>MZH</span>
 
                         <span className={styles.brandInfo}>
-                            <span className={styles.brandName}>
-                                Mohammed Zaheer Hussain M.
-                            </span>
-
                             <span className={styles.brandCaption}>
                                 SOFTWARE DEVELOPER
                                 <span className={styles.captionDot}></span>
@@ -251,7 +254,7 @@ function Navbar() {
                 </a>
 
                 <p className={styles.mobileFooter}>
-                    MOHAMMED ZAHEER HUSSAIN M.
+                    SOFTWARE DEVELOPER · AI ENGINEER
                 </p>
             </nav>
         </>
