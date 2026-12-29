@@ -34,7 +34,7 @@ function Footer() {
                     >
                         <span className={styles.logo}>MZH</span>
                         <span>
-                            Mohammed Zaheer<span className={styles.dot}>.</span>
+                            Mohammed Zaheer Hussain.<span className={styles.dot}>.</span>
                         </span>
                     </a>
 
