@@ -32,19 +32,24 @@ public class Experience {
     private YearMonth startDate;
 
     // Employment end month and year
-    // Null means the employee is currently working
+    // Null means currently working
     @Column(name = "end_date")
     private YearMonth endDate;
 
-    // True when this is a current employment
+    // True when this is current employment
     @Column(name = "current", nullable = false)
     private Boolean current = false;
 
     @Column(length = 50)
     private String status;
 
+    // Complete work experience description
     @Column(columnDefinition = "TEXT")
     private String description;
+
+    // ==========================================
+    // RESPONSIBILITIES
+    // ==========================================
 
     @ElementCollection
     @CollectionTable(
@@ -54,12 +59,16 @@ public class Experience {
     @Column(name = "responsibility", columnDefinition = "TEXT")
     private List<String> responsibilities = new ArrayList<>();
 
+    // ==========================================
+    // TECHNOLOGIES
+    // ==========================================
+
     @ElementCollection
     @CollectionTable(
             name = "portfolio_experience_technologies",
             joinColumns = @JoinColumn(name = "experience_id")
     )
-    @Column(name = "technology", length = 150)
+    @Column(name = "technology", length = 500)
     private List<String> technologies = new ArrayList<>();
 
     @Column(name = "display_order")
