@@ -1,3 +1,4 @@
+
 /* =========================================
    MZH PREMIUM FIXED NAVBAR
    Desktop / Laptop / Tablet / Mobile
@@ -6,10 +7,10 @@
 .header {
     position: fixed;
     z-index: 1000;
-    top: 16px;
+    top: 20px;
     left: 0;
     width: 100%;
-    padding: 0 28px;
+    padding: 0 34px;
     transition: top 0.25s ease;
 }
 
@@ -19,19 +20,19 @@
 
 .navbar {
     width: 100%;
-    max-width: 1700px;
-    min-height: 86px;
+    max-width: 1760px;
+    min-height: 96px;
     margin: 0 auto;
-    padding: 0 25px;
+    padding: 0 30px;
 
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 18px;
+    gap: 24px;
 
     background: var(--nav-bg);
     border: 1px solid var(--nav-border);
-    border-radius: 20px;
+    border-radius: 22px;
 
     backdrop-filter: blur(25px);
     -webkit-backdrop-filter: blur(25px);
@@ -45,7 +46,7 @@
 }
 
 .headerScrolled .navbar {
-    min-height: 76px;
+    min-height: 84px;
 }
 
 /* =========================================
@@ -55,7 +56,7 @@
 .brand {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 15px;
     flex-shrink: 0;
 
     padding: 0;
@@ -66,20 +67,20 @@
 }
 
 .brandLogo {
-    width: 52px;
-    height: 52px;
+    width: 60px;
+    height: 60px;
     flex-shrink: 0;
 
     display: grid;
     place-items: center;
 
     border: 1px solid rgba(255, 255, 255, 0.2);
-    border-radius: 15px;
+    border-radius: 17px;
 
     background: linear-gradient(140deg, #3677f5, #7651dc);
     color: #ffffff;
 
-    font-size: 16px;
+    font-size: 18px;
     font-weight: 950;
     letter-spacing: -0.8px;
 
@@ -96,18 +97,18 @@
     min-width: 0;
     display: flex;
     flex-direction: column;
-    gap: 7px;
+    gap: 9px;
 }
 
 .brandCaption {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 9px;
 
     color: var(--text-muted);
-    font-size: 8px;
+    font-size: 10px;
     font-weight: 850;
-    letter-spacing: 1.5px;
+    letter-spacing: 1.8px;
     white-space: nowrap;
 }
 
@@ -139,15 +140,15 @@
     padding: 7px;
 
     border: 1px solid var(--nav-pill-border);
-    border-radius: 15px;
+    border-radius: 17px;
 
     background: var(--nav-pill-bg);
     box-shadow: inset 0 1px 0 var(--nav-pill-highlight);
 }
 
 .navItem {
-    min-height: 43px;
-    padding: 0 13px;
+    min-height: 48px;
+    padding: 0 15px;
 
     display: inline-flex;
     align-items: center;
@@ -159,7 +160,7 @@
     background: transparent;
     color: var(--text-secondary);
 
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 750;
     white-space: nowrap;
     cursor: pointer;
@@ -193,8 +194,8 @@
 }
 
 .themeButton {
-    width: 49px;
-    height: 49px;
+    width: 52px;
+    height: 52px;
     flex-shrink: 0;
 
     display: grid;
@@ -234,8 +235,8 @@
 /* RESUME */
 
 .resumeButton {
-    min-height: 49px;
-    padding: 0 21px;
+    min-height: 52px;
+    padding: 0 23px;
     flex-shrink: 0;
 
     display: inline-flex;
@@ -248,7 +249,7 @@
     background: linear-gradient(115deg, #3479f6, #7350df);
     color: #ffffff;
 
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 850;
     text-decoration: none;
     white-space: nowrap;
@@ -372,7 +373,7 @@
     }
 
     .actions {
-        gap: 7px;
+        gap: 9px;
     }
 
     .themeButton {
@@ -382,7 +383,7 @@
 
     .resumeButton {
         min-height: 41px;
-        padding: 0 13px;
+        padding: 0 15px;
         font-size: 10px;
     }
 }
@@ -441,7 +442,7 @@
 
         display: flex;
         flex-direction: column;
-        gap: 18px;
+        gap: 24px;
 
         padding: 24px;
 
@@ -576,7 +577,7 @@
 
     .mobileResume {
         width: 100%;
-        min-height: 49px;
+        min-height: 52px;
 
         display: flex;
         align-items: center;
@@ -586,7 +587,7 @@
         background: linear-gradient(115deg, #3479f6, #7350df);
         color: #ffffff;
 
-        font-size: 12px;
+        font-size: 13px;
         font-weight: 850;
         text-decoration: none;
     }
@@ -594,7 +595,7 @@
     .mobileFooter {
         margin: 0;
         color: var(--text-muted);
-        font-size: 8px;
+        font-size: 10px;
         font-weight: 800;
         letter-spacing: 1.2px;
         text-align: center;
@@ -613,7 +614,7 @@
     .navbar,
     .headerScrolled .navbar {
         min-height: 68px;
-        padding: 0 13px;
+        padding: 0 15px;
         border-radius: 16px;
     }
 
@@ -661,11 +662,11 @@
         min-height: 63px;
         padding: 0 10px;
         border-radius: 14px;
-        gap: 8px;
+        gap: 9px;
     }
 
     .brand {
-        gap: 8px;
+        gap: 9px;
         min-width: 0;
     }
 
@@ -673,7 +674,7 @@
         width: 39px;
         height: 39px;
         border-radius: 11px;
-        font-size: 12px;
+        font-size: 13px;
     }
 
     .brandInfo {
@@ -686,7 +687,7 @@
     }
 
     .actions {
-        gap: 7px;
+        gap: 9px;
     }
 
     .themeButton,
@@ -738,7 +739,7 @@
     }
 
     .brand {
-        gap: 7px;
+        gap: 9px;
     }
 
     .brandLogo {
@@ -788,7 +789,7 @@
     }
 
     .brand {
-        gap: 7px;
+        gap: 9px;
     }
 
     .brandLogo {
@@ -849,7 +850,7 @@
 
     .mobileLink {
         min-height: 45px;
-        font-size: 12px;
+        font-size: 13px;
     }
 }
 
@@ -934,8 +935,8 @@
     }
 
     .mobileLink {
-        min-height: 43px;
-        font-size: 12px;
+        min-height: 48px;
+        font-size: 13px;
     }
 
     .mobileResume {
@@ -999,5 +1000,349 @@
         transition: none !important;
         animation: none !important;
         scroll-behavior: auto !important;
+    }
+}
+
+
+/* =========================================
+   PREMIUM NAVBAR REFINEMENTS
+   Clear hierarchy, stronger proportions
+========================================= */
+
+.navbar {
+    min-height: 96px;
+    padding-inline: 30px;
+    gap: 24px;
+}
+
+.headerScrolled .navbar {
+    min-height: 84px;
+}
+
+.brand {
+    gap: 15px;
+}
+
+.brandLogo {
+    width: 60px;
+    height: 60px;
+    border-radius: 17px;
+    font-size: 18px;
+    letter-spacing: -1px;
+}
+
+.brandInfo {
+    gap: 0;
+}
+
+.brandCaption {
+    gap: 10px;
+    font-size: 10px;
+    line-height: 1.5;
+    letter-spacing: 1.8px;
+    font-weight: 850;
+}
+
+.captionDot {
+    width: 6px;
+    height: 6px;
+}
+
+.navigationPill {
+    gap: 4px;
+    padding: 8px;
+    border-radius: 16px;
+}
+
+.navItem {
+    min-height: 48px;
+    padding-inline: 15px;
+    font-size: 13px;
+    letter-spacing: 0.1px;
+}
+
+.actions {
+    gap: 11px;
+}
+
+.themeButton {
+    width: 52px;
+    height: 52px;
+    border-radius: 15px;
+}
+
+.resumeButton {
+    min-height: 52px;
+    padding-inline: 23px;
+    border-radius: 14px;
+    font-size: 13px;
+    letter-spacing: 0.15px;
+}
+
+@media (max-width: 1450px) and (min-width: 1081px) {
+    .navbar {
+        min-height: 86px;
+        padding-inline: 20px;
+        gap: 15px;
+    }
+
+    .headerScrolled .navbar {
+        min-height: 78px;
+    }
+
+    .brand {
+        gap: 11px;
+    }
+
+    .brandLogo {
+        width: 52px;
+        height: 52px;
+        font-size: 16px;
+    }
+
+    .brandCaption {
+        font-size: 9px;
+        letter-spacing: 1.2px;
+        gap: 8px;
+    }
+
+    .navigationPill {
+        gap: 2px;
+        padding: 6px;
+    }
+
+    .navItem {
+        min-height: 43px;
+        padding-inline: 10px;
+        font-size: 11px;
+    }
+
+    .themeButton {
+        width: 46px;
+        height: 46px;
+    }
+
+    .resumeButton {
+        min-height: 46px;
+        padding-inline: 16px;
+        font-size: 11px;
+    }
+}
+
+@media (max-width: 1080px) {
+    .header {
+        top: 14px;
+        padding-inline: 22px;
+    }
+
+    .navbar,
+    .headerScrolled .navbar {
+        min-height: 78px;
+        padding-inline: 18px;
+        gap: 14px;
+    }
+
+    .brandLogo {
+        width: 52px;
+        height: 52px;
+        font-size: 16px;
+    }
+
+    .brandCaption {
+        font-size: 9px;
+        letter-spacing: 1.2px;
+    }
+
+    .themeButton,
+    .menuButton {
+        width: 48px;
+        height: 48px;
+    }
+
+    .mobileMenu {
+        top: 100px;
+    }
+}
+
+@media (max-width: 768px) {
+    .header {
+        padding-inline: 16px;
+    }
+
+    .navbar,
+    .headerScrolled .navbar {
+        min-height: 74px;
+        padding-inline: 15px;
+        border-radius: 18px;
+    }
+
+    .brandLogo {
+        width: 48px;
+        height: 48px;
+        border-radius: 14px;
+    }
+
+    .brandCaption {
+        font-size: 8px;
+        letter-spacing: 1px;
+    }
+
+    .themeButton,
+    .menuButton {
+        width: 44px;
+        height: 44px;
+    }
+
+    .mobileMenu {
+        top: 91px;
+    }
+}
+
+@media (max-width: 600px) {
+    .header {
+        top: 10px;
+        padding-inline: 12px;
+    }
+
+    .navbar,
+    .headerScrolled .navbar {
+        min-height: 68px;
+        padding-inline: 11px;
+        gap: 8px;
+        border-radius: 15px;
+    }
+
+    .brand {
+        gap: 9px;
+    }
+
+    .brandLogo {
+        width: 42px;
+        height: 42px;
+        border-radius: 12px;
+        font-size: 13px;
+    }
+
+    .brandCaption {
+        font-size: 7px;
+        letter-spacing: 0.65px;
+        gap: 6px;
+    }
+
+    .captionDot {
+        width: 5px;
+        height: 5px;
+    }
+
+    .actions {
+        gap: 7px;
+    }
+
+    .themeButton,
+    .menuButton {
+        width: 40px;
+        height: 40px;
+        border-radius: 11px;
+    }
+
+    .mobileMenu {
+        top: 81px;
+        left: 12px;
+        right: 12px;
+    }
+}
+
+@media (max-width: 430px) {
+    .navbar,
+    .headerScrolled .navbar {
+        min-height: 65px;
+        padding-inline: 9px;
+    }
+
+    .brand {
+        gap: 7px;
+    }
+
+    .brandLogo {
+        width: 39px;
+        height: 39px;
+        font-size: 12px;
+    }
+
+    .brandCaption {
+        font-size: 6.5px;
+        letter-spacing: 0.45px;
+        gap: 5px;
+    }
+
+    .themeButton,
+    .menuButton {
+        width: 37px;
+        height: 37px;
+    }
+
+    .mobileMenu {
+        top: 77px;
+    }
+}
+
+@media (max-width: 380px) {
+    .navbar,
+    .headerScrolled .navbar {
+        min-height: 61px;
+        padding-inline: 8px;
+        gap: 5px;
+    }
+
+    .brand {
+        gap: 6px;
+    }
+
+    .brandLogo {
+        width: 36px;
+        height: 36px;
+        font-size: 11px;
+    }
+
+    .brandCaption {
+        font-size: 5.8px;
+        letter-spacing: 0.25px;
+        gap: 4px;
+    }
+
+    .themeButton,
+    .menuButton {
+        width: 34px;
+        height: 34px;
+    }
+
+    .mobileMenu {
+        top: 73px;
+    }
+}
+
+@media (max-width: 340px) {
+    .brandCaption {
+        display: none;
+    }
+
+    .navbar,
+    .headerScrolled .navbar {
+        min-height: 58px;
+    }
+
+    .brandLogo {
+        width: 33px;
+        height: 33px;
+    }
+
+    .themeButton,
+    .menuButton {
+        width: 32px;
+        height: 32px;
+    }
+
+    .mobileMenu {
+        top: 70px;
     }
 }
