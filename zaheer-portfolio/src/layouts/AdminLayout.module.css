@@ -1,82 +1,55 @@
 
 .adminLayout {
-    --sidebar-width: 260px;
-    --sidebar-collapsed-width: 82px;
+    --admin-sidebar-width: 260px;
     --topbar-height: 82px;
 
     min-height: 100vh;
     min-height: 100dvh;
-
     background: var(--page-bg);
     color: var(--text-primary);
 }
 
 .mainArea {
+    min-width: 0;
     min-height: 100vh;
     min-height: 100dvh;
-
-    margin-left: var(--sidebar-width);
-
-    --admin-sidebar-width: var(--sidebar-width);
-
-    transition: margin-left 0.3s ease;
-}
-
-.mainAreaCollapsed {
-    margin-left: var(--sidebar-collapsed-width);
-    --admin-sidebar-width: var(--sidebar-collapsed-width);
+    margin-left: var(--admin-sidebar-width);
+    transition: none;
 }
 
 .pageContent {
+    min-width: 0;
     min-height: 100vh;
-
+    min-height: 100dvh;
     padding: calc(var(--topbar-height) + 27px) 30px 35px;
-
     background: var(--page-bg);
 }
 
-@media (min-width: 769px) and (max-width: 1024px) {
-    .adminLayout {
-        --sidebar-width: 220px;
-        --sidebar-collapsed-width: 72px;
-    }
-
+@media (max-width: 1024px) {
     .pageContent {
-        padding: 108px 20px 30px;
+        padding-left: 22px;
+        padding-right: 22px;
     }
 }
 
 @media (max-width: 768px) {
     .adminLayout {
-        --sidebar-width: 68px;
-        --sidebar-collapsed-width: 68px;
+        --admin-sidebar-width: 0px;
         --topbar-height: 72px;
     }
 
-    .mainArea,
-    .mainAreaCollapsed {
-        margin-left: 68px;
-        --admin-sidebar-width: 68px;
+    .mainArea {
+        margin-left: 0;
     }
 
     .pageContent {
-        padding: 94px 14px 25px;
+        padding: calc(var(--topbar-height) + 18px) 14px 110px;
     }
 }
 
-@media (max-width: 360px) {
-    .adminLayout {
-        --sidebar-width: 60px;
-        --sidebar-collapsed-width: 60px;
-    }
-
-    .mainArea,
-    .mainAreaCollapsed {
-        margin-left: 60px;
-        --admin-sidebar-width: 60px;
-    }
-
+@media (max-width: 380px) {
     .pageContent {
-        padding: 85px 10px 20px;
+        padding-left: 10px;
+        padding-right: 10px;
     }
 }

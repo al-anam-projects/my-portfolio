@@ -1,7 +1,7 @@
+
 package org.example.backend.auth.dto;
 
-
-import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.NotBlank;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -13,9 +13,9 @@ import lombok.Setter;
 @AllArgsConstructor
 public class AuthRequestDTO {
 
-    @NotNull(message = "Username is required")
+    @NotBlank(message = "Username is required")
     private String username;
 
-    @NotNull(message = "Password is required")
+    @NotBlank(message = "Password is required")
     private String password;
 }

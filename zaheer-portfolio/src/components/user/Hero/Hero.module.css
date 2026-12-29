@@ -823,12 +823,36 @@
 }
 
 /* =========================================
-   FLOATING CARDS
+   FLOATING CARDS - AUTOMATIC GRID
 ========================================= */
 
-.floatingCard {
+.floatingCardsContainer {
     position: absolute;
     z-index: 3;
+
+    inset: 0;
+
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: max-content;
+
+    align-content: space-between;
+    align-items: start;
+
+    gap: 20px 12px;
+
+    padding: 25px 0;
+
+    pointer-events: none;
+}
+
+.floatingCard {
+    position: relative;
+
+    width: fit-content;
+    max-width: 100%;
+    min-width: 0;
 
     display: flex;
     align-items: center;
@@ -847,9 +871,17 @@
     -webkit-backdrop-filter: blur(15px);
 
     animation: floatingCard 5s ease-in-out infinite;
+
+    pointer-events: auto;
+}
+
+.floatingCard:nth-child(even) {
+    justify-self: end;
 }
 
 .floatingCard div {
+    min-width: 0;
+
     display: flex;
     flex-direction: column;
     gap: 4px;
@@ -859,17 +891,20 @@
     color: var(--text-primary);
     font-size: 11px;
     font-weight: 900;
+    overflow-wrap: anywhere;
 }
 
 .floatingCard small {
     color: var(--text-muted);
     font-size: 9px;
     font-weight: 650;
+    overflow-wrap: anywhere;
 }
 
 .floatingIcon {
     width: 33px;
     height: 33px;
+    flex-shrink: 0;
 
     display: grid;
     place-items: center;
@@ -878,35 +913,6 @@
     background: var(--section-bg);
 
     font-size: 18px;
-}
-
-.floatingJava {
-    top: 90px;
-    left: -55px;
-}
-
-.floatingJava .floatingIcon {
-    color: #f59e0b;
-}
-
-.floatingAI {
-    top: 220px;
-    right: -62px;
-    animation-delay: 1.2s;
-}
-
-.floatingAI .floatingIcon {
-    color: #a78bfa;
-}
-
-.floatingReact {
-    bottom: 85px;
-    left: -52px;
-    animation-delay: 2s;
-}
-
-.floatingReact .floatingIcon {
-    color: #60a5fa;
 }
 
 /* =========================================
@@ -1023,15 +1029,6 @@
         width: 380px;
         height: 380px;
     }
-
-    .floatingJava,
-    .floatingReact {
-        left: -10px;
-    }
-
-    .floatingAI {
-        right: -10px;
-    }
 }
 
 /* =========================================
@@ -1083,15 +1080,6 @@
     .floatingCard {
         padding: 9px 11px;
     }
-
-    .floatingJava,
-    .floatingReact {
-        left: 0;
-    }
-
-    .floatingAI {
-        right: 0;
-    }
 }
 
 /* =========================================
@@ -1122,18 +1110,6 @@
 
     .profileCard {
         max-width: 390px;
-    }
-
-    .floatingJava {
-        left: max(0px, calc(50% - 230px));
-    }
-
-    .floatingAI {
-        right: max(0px, calc(50% - 230px));
-    }
-
-    .floatingReact {
-        left: max(0px, calc(50% - 230px));
     }
 }
 
@@ -1285,6 +1261,11 @@
         height: 310px;
     }
 
+    .floatingCardsContainer {
+        gap: 12px;
+        padding: 15px 0;
+    }
+
     .floatingCard {
         padding: 8px 10px;
         gap: 8px;
@@ -1294,21 +1275,6 @@
         width: 28px;
         height: 28px;
         font-size: 15px;
-    }
-
-    .floatingJava {
-        top: 25px;
-        left: 0;
-    }
-
-    .floatingAI {
-        top: 175px;
-        right: 0;
-    }
-
-    .floatingReact {
-        bottom: 20px;
-        left: 0;
     }
 }
 
@@ -1390,11 +1356,6 @@
     .avatar {
         width: 61px;
         height: 61px;
-        border-radius: 16px;
-    }
-
-    .avatar span {
-        font-size: 18px;
     }
 
     .profileCaption {
@@ -1410,12 +1371,12 @@
     }
 
     .stackHeading {
-        margin-top: 17px;
+        margin-top: 14px;
         font-size: 8px;
     }
 
     .technologyItem {
-        min-height: 47px;
+        min-height: 45px;
         padding: 7px 9px;
     }
 
@@ -1427,18 +1388,8 @@
         font-size: 8px;
     }
 
-    .cardFooter {
-        margin-top: 14px;
-        padding-top: 12px;
-    }
-
-    .cardFooterStatus,
-    .cardFooterCode {
-        font-size: 8px;
-    }
-
     /* Keep the profile card clean on small phones */
-    .floatingCard {
+    .floatingCardsContainer {
         display: none;
     }
 

@@ -1,0 +1,53 @@
+
+package org.example.backend.register.repository;
+
+import org.example.backend.register.entity.Users;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+
+import java.util.List;
+import java.util.Optional;
+
+@Repository
+public interface UserRepo extends JpaRepository<Users, Long> {
+
+    // =====================================
+    // FIND ACTIVE USERS
+    // =====================================
+
+    // Find active user by email
+    Optional<Users> findByEmailAndDeletedAtIsNull(String email);
+
+    // Find active user by phone number
+    Optional<Users> findByPhoneNumberAndDeletedAtIsNull(String phoneNumber);
+
+    // Find active user by email or phone number
+    Optional<Users> findByEmailOrPhoneNumberAndDeletedAtIsNull(
+            String email,
+            String phoneNumber
+    );
+
+    // Find active user by ID
+    Optional<Users> findByIdAndDeletedAtIsNull(Long id);
+
+    // Find all active users
+    List<Users> findByDeletedAtIsNull();
+
+    // =====================================
+    // FIND DELETED USERS
+    // =====================================
+
+    // Find all inactive/deleted users
+    List<Users> findByDeletedAtIsNotNull();
+
+    // =====================================
+    // CHECK EXISTING USERS
+    // =====================================
+
+    // Check whether an active user already has this email
+    boolean existsByEmailAndDeletedAtIsNull(String email);
+
+    // Check whether an active user already has this phone number
+    boolean existsByPhoneNumberAndDeletedAtIsNull(String phoneNumber);
+}

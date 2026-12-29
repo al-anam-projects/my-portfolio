@@ -1,7 +1,14 @@
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { toast } from "react-toastify";
 import styles from "./Contact.module.css";
+
+import { getContactDetails } from "../../../services/contactService";
+import { submitContactMessage } from "../../../services/messageService";
+
+// =========================================
+// INITIAL FORM
+// =========================================
 
 const initialForm = {
     name: "",
@@ -10,9 +17,40 @@ const initialForm = {
     message: "",
 };
 
+// =========================================
+// CONTACT COMPONENT
+// =========================================
+
 function Contact() {
     const [formData, setFormData] = useState(initialForm);
+    const [contactDetails, setContactDetails] = useState(null);
+
     const [loading, setLoading] = useState(false);
+    const [contactLoading, setContactLoading] = useState(true);
+
+    // =========================================
+    // FETCH CONTACT DETAILS
+    // =========================================
+
+    useEffect(() => {
+        const fetchContactDetails = async () => {
+            try {
+                const response = await getContactDetails();
+                setContactDetails(response || null);
+            } catch (error) {
+                console.error("Failed to load contact details:", error);
+                setContactDetails(null);
+            } finally {
+                setContactLoading(false);
+            }
+        };
+
+        fetchContactDetails();
+    }, []);
+
+    // =========================================
+    // FORM INPUT CHANGE
+    // =========================================
 
     const handleChange = (e) => {
         const { name, value } = e.target;
@@ -23,20 +61,31 @@ function Contact() {
         }));
     };
 
+    // =========================================
+    // SUBMIT MESSAGE
+    // =========================================
+
     const handleSubmit = async (e) => {
         e.preventDefault();
 
+        const payload = {
+            name: formData.name.trim(),
+            email: formData.email.trim(),
+            subject: formData.subject.trim(),
+            message: formData.message.trim(),
+        };
+
         if (
-            !formData.name.trim() ||
-            !formData.email.trim() ||
-            !formData.subject.trim() ||
-            !formData.message.trim()
+            !payload.name ||
+            !payload.email ||
+            !payload.subject ||
+            !payload.message
         ) {
             toast.error("Please fill in all fields.");
             return;
         }
 
-        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(payload.email)) {
             toast.error("Please enter a valid email address.");
             return;
         }
@@ -44,24 +93,60 @@ function Contact() {
         setLoading(true);
 
         try {
-            // Spring Boot API integration will be added later.
-            await new Promise((resolve) => setTimeout(resolve, 1000));
+            await submitContactMessage(payload);
 
-            toast.success("Demo submission successful!");
-            setFormData(initialForm);
-        } catch {
-            toast.error("Something went wrong. Please try again.");
+            toast.success("Your message has been sent successfully!");
+            setFormData({ ...initialForm });
+        } catch (error) {
+            console.error("Contact message submission failed:", error);
+
+            toast.error(
+                error?.response?.data?.message ||
+                "Unable to send your message. Please try again."
+            );
         } finally {
             setLoading(false);
         }
     };
 
+    // =========================================
+    // CONTACT DETAILS
+    // =========================================
+
+    const email = contactDetails?.email || "";
+    const phone = contactDetails?.phone || "";
+    const whatsapp = contactDetails?.whatsapp || "";
+    const location = contactDetails?.location || "";
+    const githubUrl = contactDetails?.githubUrl || "";
+    const linkedinUrl = contactDetails?.linkedinUrl || "";
+
+    const professionalFocus =
+        contactDetails?.professionalFocus ||
+        "Software Development & AI";
+
+    const openToOpportunities =
+        contactDetails?.openToOpportunities ?? true;
+
+    const whatsappNumber = whatsapp.replace(/\D/g, "");
+
+    const whatsappUrl = whatsappNumber
+        ? `https://wa.me/${whatsappNumber}`
+        : "";
+
+    // =========================================
+    // RENDER
+    // =========================================
+
     return (
         <section id="contact" className={styles.contact}>
             <div className={styles.container}>
 
+                {/* SECTION HEADER */}
+
                 <div className={styles.sectionHeader}>
-                    <span className={styles.eyebrow}>Get In Touch</span>
+                    <span className={styles.eyebrow}>
+                        Get In Touch
+                    </span>
 
                     <h2 className={styles.sectionTitle}>
                         Let's Work <span>Together</span>
@@ -78,7 +163,9 @@ function Contact() {
                 <div className={styles.contactGrid}>
 
                     {/* CONTACT INFORMATION */}
+
                     <div className={styles.infoCard}>
+
                         <div className={styles.infoHeading}>
                             <span className={styles.infoEyebrow}>
                                 CONTACT DETAILS
@@ -95,67 +182,163 @@ function Contact() {
 
                         <div className={styles.contactDetails}>
 
-                            <a
-                                href="mailto:yourmail@example.com"
-                                className={styles.detailItem}
-                            >
-                                <span className={styles.detailIcon}>✉</span>
-                                <span className={styles.detailText}>
-                                    <small>Email Address</small>
-                                    <strong>yourmail@example.com</strong>
-                                </span>
-                            </a>
+                            {/* EMAIL */}
+
+                            {email && (
+                                <a
+                                    href={`mailto:${email}`}
+                                    className={styles.detailItem}
+                                >
+                                    <span className={styles.detailIcon}>
+                                        ✉
+                                    </span>
+
+                                    <span className={styles.detailText}>
+                                        <small>Email Address</small>
+                                        <strong>{email}</strong>
+                                    </span>
+                                </a>
+                            )}
+
+                            {/* PHONE */}
+
+                            {phone && (
+                                <a
+                                    href={`tel:${phone.replace(/\s/g, "")}`}
+                                    className={styles.detailItem}
+                                >
+                                    <span className={styles.detailIcon}>
+                                        ☎
+                                    </span>
+
+                                    <span className={styles.detailText}>
+                                        <small>Phone Number</small>
+                                        <strong>{phone}</strong>
+                                    </span>
+                                </a>
+                            )}
+
+                            {/* WHATSAPP */}
+
+                            {whatsapp && (
+                                <a
+                                    href={whatsappUrl}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className={styles.detailItem}
+                                >
+                                    <span className={styles.detailIcon}>
+                                        ◉
+                                    </span>
+
+                                    <span className={styles.detailText}>
+                                        <small>WhatsApp</small>
+                                        <strong>{whatsapp}</strong>
+                                    </span>
+                                </a>
+                            )}
+
+                            {/* LOCATION */}
+
+                            {location && (
+                                <div className={styles.detailItem}>
+                                    <span className={styles.detailIcon}>
+                                        ⌖
+                                    </span>
+
+                                    <span className={styles.detailText}>
+                                        <small>Location</small>
+                                        <strong>{location}</strong>
+                                    </span>
+                                </div>
+                            )}
+
+                            {/* PROFESSIONAL FOCUS */}
 
                             <div className={styles.detailItem}>
-                                <span className={styles.detailIcon}>⌖</span>
-                                <span className={styles.detailText}>
-                                    <small>Location</small>
-                                    <strong>Tuticorin, Tamil Nadu, India</strong>
+                                <span className={styles.detailIcon}>
+                                    ⌘
                                 </span>
-                            </div>
 
-                            <div className={styles.detailItem}>
-                                <span className={styles.detailIcon}>⌘</span>
                                 <span className={styles.detailText}>
                                     <small>Professional Focus</small>
-                                    <strong>Software Development & AI</strong>
+                                    <strong>{professionalFocus}</strong>
                                 </span>
                             </div>
+
+                            {/* EMPTY STATE */}
+
+                            {!contactLoading &&
+                                !email &&
+                                !phone &&
+                                !whatsapp &&
+                                !location && (
+                                    <p>
+                                        Contact information is not
+                                        available right now.
+                                    </p>
+                                )}
+
                         </div>
 
-                        <div className={styles.socialSection}>
-                            <p>Find me on</p>
+                        {/* SOCIAL LINKS */}
 
-                            <div className={styles.socialLinks}>
-                                <a
-                                    href="https://github.com/"
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                >
-                                    GitHub
-                                </a>
+                        {(githubUrl || linkedinUrl) && (
+                            <div className={styles.socialSection}>
+                                <p>Find me on</p>
 
-                                <a
-                                    href="https://linkedin.com/"
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                >
-                                    LinkedIn
-                                </a>
+                                <div className={styles.socialLinks}>
+
+                                    {githubUrl && (
+                                        <a
+                                            href={githubUrl}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                        >
+                                            GitHub
+                                        </a>
+                                    )}
+
+                                    {linkedinUrl && (
+                                        <a
+                                            href={linkedinUrl}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                        >
+                                            LinkedIn
+                                        </a>
+                                    )}
+
+                                </div>
                             </div>
-                        </div>
+                        )}
+
+                        {/* AVAILABILITY */}
 
                         <div className={styles.availability}>
-                            <span className={styles.availabilityDot} />
-                            Open to opportunities
+                            <span
+                                className={styles.availabilityDot}
+                                style={{
+                                    opacity: openToOpportunities ? 1 : 0.35,
+                                }}
+                            />
+
+                            {openToOpportunities
+                                ? "Open to opportunities"
+                                : "Currently unavailable for opportunities"}
                         </div>
+
                     </div>
 
                     {/* CONTACT FORM */}
+
                     <div className={styles.formCard}>
+
                         <div className={styles.formHeading}>
                             <span>HAVE A PROJECT IN MIND?</span>
+
                             <h3>Send Me a Message</h3>
+
                             <p>
                                 Fill out the form below and I'll be happy
                                 to hear from you.
@@ -166,7 +349,11 @@ function Contact() {
                             onSubmit={handleSubmit}
                             className={styles.form}
                         >
+
+                            {/* NAME + EMAIL */}
+
                             <div className={styles.inputRow}>
+
                                 <div className={styles.formGroup}>
                                     <label htmlFor="contact-name">
                                         Your Name
@@ -180,7 +367,9 @@ function Contact() {
                                         onChange={handleChange}
                                         placeholder="John Doe"
                                         autoComplete="name"
+                                        maxLength={100}
                                         required
+                                        disabled={loading}
                                     />
                                 </div>
 
@@ -197,10 +386,15 @@ function Contact() {
                                         onChange={handleChange}
                                         placeholder="john@example.com"
                                         autoComplete="email"
+                                        maxLength={150}
                                         required
+                                        disabled={loading}
                                     />
                                 </div>
+
                             </div>
+
+                            {/* SUBJECT */}
 
                             <div className={styles.formGroup}>
                                 <label htmlFor="contact-subject">
@@ -214,9 +408,13 @@ function Contact() {
                                     value={formData.subject}
                                     onChange={handleChange}
                                     placeholder="What would you like to discuss?"
+                                    maxLength={200}
                                     required
+                                    disabled={loading}
                                 />
                             </div>
+
+                            {/* MESSAGE */}
 
                             <div className={styles.formGroup}>
                                 <label htmlFor="contact-message">
@@ -230,9 +428,13 @@ function Contact() {
                                     onChange={handleChange}
                                     placeholder="Write your message here..."
                                     rows={6}
+                                    maxLength={5000}
                                     required
+                                    disabled={loading}
                                 />
                             </div>
+
+                            {/* SUBMIT */}
 
                             <button
                                 type="submit"
@@ -240,14 +442,17 @@ function Contact() {
                                 className={styles.submitButton}
                             >
                                 {loading ? "Sending..." : "Send Message"}
-                                <span>➤</span>
+
+                                <span>
+                                    {loading ? "..." : "➤"}
+                                </span>
                             </button>
 
                             <p className={styles.formNote}>
-                                Your message is currently handled by a
-                                frontend demo. Backend delivery will be
-                                enabled later.
+                                Your information will be used only
+                                to respond to your enquiry.
                             </p>
+
                         </form>
                     </div>
 

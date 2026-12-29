@@ -1,83 +1,211 @@
 
+import { useEffect, useState } from "react";
 import styles from "./About.module.css";
+import aboutService from "../../../services/aboutService";
 
-const highlights = [
-    {
-        number: "01",
-        icon: "</>",
-        title: "Software Development",
-        description:
-            "Building full-stack applications using Java, Spring Boot, React.js, PostgreSQL and REST APIs.",
-        tags: ["Java", "Spring Boot", "React.js"],
-    },
-    {
-        number: "02",
-        icon: "AI",
-        title: "Artificial Intelligence",
-        description:
-            "Learning Machine Learning, LLMs, RAG and AI-powered application development.",
-        tags: ["Machine Learning", "LLMs", "RAG"],
-    },
-    {
-        number: "03",
-        icon: "DB",
-        title: "Data & Analytics",
-        description:
-            "Working with business data, Excel, Power BI dashboards and database management.",
-        tags: ["Power BI", "Excel", "SQL"],
-    },
-    {
-        number: "04",
-        icon: "ED",
-        title: "Academic Foundation",
-        description:
-            "B.Tech in Artificial Intelligence and Data Science with a CGPA of 8.41.",
-        tags: ["B.Tech", "AI & Data Science", "8.41 CGPA"],
-    },
-];
+// =========================================
+// DEFAULT CONTENT
+// =========================================
 
-const details = [
-    {
-        label: "Education",
-        value: "B.Tech – AI & Data Science",
+const defaultAbout = {
+    sectionEyebrow: "GET TO KNOW ME",
+    sectionTitle: "About",
+    sectionTitleHighlight: "Me",
+    sectionDescription:
+        "A little about my background, technical interests and the direction I am working towards.",
+
+    introLabel: "WHO I AM",
+    introHeading: "Building technology",
+    introHeadingSecond: "that solves",
+    introHeadingHighlight: " real problems.",
+
+    paragraphs: [
+        "I am Mohammed Zaheer Hussain M., a B.Tech graduate in Artificial Intelligence and Data Science, currently working as a Data Analyst.",
+        "My work involves business data analysis, Excel and Power BI reporting. Alongside my professional role, I build full-stack applications using Java, Spring Boot, React.js and PostgreSQL.",
+        "I am also exploring Machine Learning, Deep Learning, Large Language Models and Retrieval-Augmented Generation (RAG) to develop practical AI-powered applications.",
+    ],
+
+    careerGoal: {
+        icon: "◎",
+        label: "MY CAREER GOAL",
+        title: "Software Developer & AI Engineer",
+        description:
+            "Building scalable software systems and intelligent AI solutions while continuously improving my engineering skills.",
     },
-    {
-        label: "Experience",
-        value: "Data Analyst",
-    },
-    {
-        label: "Location",
-        value: "Tuticorin, Tamil Nadu",
-    },
-    {
-        label: "Career Focus",
-        value: "Software Development & AI",
-    },
-];
+
+    details: [
+        { label: "Education", value: "B.Tech – AI & Data Science" },
+        { label: "Experience", value: "Data Analyst" },
+        { label: "Location", value: "Tuticorin, Tamil Nadu" },
+        { label: "Career Focus", value: "Software Development & AI" },
+    ],
+
+    expertiseEyebrow: "WHAT I DO",
+    expertiseTitle: "My Expertise",
+
+    highlights: [
+        {
+            number: "01",
+            icon: "</>",
+            title: "Software Development",
+            description:
+                "Building full-stack applications using Java, Spring Boot, React.js, PostgreSQL and REST APIs.",
+            tags: ["Java", "Spring Boot", "React.js"],
+        },
+        {
+            number: "02",
+            icon: "AI",
+            title: "Artificial Intelligence",
+            description:
+                "Learning Machine Learning, LLMs, RAG and AI-powered application development.",
+            tags: ["Machine Learning", "LLMs", "RAG"],
+        },
+        {
+            number: "03",
+            icon: "DB",
+            title: "Data & Analytics",
+            description:
+                "Working with business data, Excel, Power BI dashboards and database management.",
+            tags: ["Power BI", "Excel", "SQL"],
+        },
+        {
+            number: "04",
+            icon: "ED",
+            title: "Academic Foundation",
+            description:
+                "B.Tech in Artificial Intelligence and Data Science with a CGPA of 8.41.",
+            tags: ["B.Tech", "AI & Data Science", "8.41 CGPA"],
+        },
+    ],
+
+    educationEyebrow: "ACADEMIC BACKGROUND",
+    institution:
+        "B.S. Abdur Rahman Crescent Institute of Science & Technology",
+    degree: "B.Tech – Artificial Intelligence and Data Science",
+    educationDuration: "2022–2026",
+    cgpa: "8.41",
+    cgpaLabel: "CGPA",
+    educationIcon: "ED",
+
+    bottomMessage:
+        "Learning continuously. Building practically. Growing professionally.",
+
+    showSectionHeader: true,
+    showIntroduction: true,
+    showCareerGoal: true,
+    showPersonalDetails: true,
+    showExpertise: true,
+    showEducation: true,
+    showBottomMessage: true,
+};
+
+// =========================================
+// SAFE DATA NORMALIZATION
+// =========================================
+
+const normalizeAbout = (data) => {
+    if (!data || typeof data !== "object") {
+        return defaultAbout;
+    }
+
+    return {
+        ...defaultAbout,
+        ...data,
+
+        paragraphs: Array.isArray(data.paragraphs)
+            ? data.paragraphs.filter(
+                  (item) => typeof item === "string"
+              )
+            : defaultAbout.paragraphs,
+
+        careerGoal:
+            data.careerGoal &&
+            typeof data.careerGoal === "object" &&
+            !Array.isArray(data.careerGoal)
+                ? {
+                      ...defaultAbout.careerGoal,
+                      ...data.careerGoal,
+                  }
+                : defaultAbout.careerGoal,
+
+        details: Array.isArray(data.details)
+            ? data.details.filter(
+                  (item) =>
+                      item &&
+                      typeof item === "object" &&
+                      !Array.isArray(item)
+              )
+            : defaultAbout.details,
+
+        highlights: Array.isArray(data.highlights)
+            ? data.highlights.filter(
+                  (item) =>
+                      item &&
+                      typeof item === "object" &&
+                      !Array.isArray(item)
+              )
+            : defaultAbout.highlights,
+    };
+};
+
+// =========================================
+// ABOUT COMPONENT
+// =========================================
 
 function About() {
+    const [about, setAbout] = useState(defaultAbout);
+
+    useEffect(() => {
+        let isMounted = true;
+
+        const fetchAbout = async () => {
+            try {
+                const response = await aboutService.getPublicAbout();
+
+                const responseData =
+                    response?.data?.data ??
+                    response?.data ??
+                    response;
+
+                if (isMounted) {
+                    setAbout(normalizeAbout(responseData));
+                }
+            } catch (error) {
+                console.error("Failed to load About content:", error);
+            }
+        };
+
+        fetchAbout();
+
+        return () => {
+            isMounted = false;
+        };
+    }, []);
+
     return (
         <section id="about" className={styles.about}>
             <div className={styles.container}>
 
                 {/* SECTION HEADER */}
 
-                <div className={styles.sectionHeader}>
-                    <span className={styles.eyebrow}>
-                        GET TO KNOW ME
-                    </span>
+                {about.showSectionHeader && (
+                    <div className={styles.sectionHeader}>
+                        <span className={styles.eyebrow}>
+                            {about.sectionEyebrow}
+                        </span>
 
-                    <h2 className={styles.sectionTitle}>
-                        About <span>Me</span>
-                    </h2>
+                        <h2 className={styles.sectionTitle}>
+                            {about.sectionTitle}{" "}
+                            <span>{about.sectionTitleHighlight}</span>
+                        </h2>
 
-                    <p className={styles.sectionDescription}>
-                        A little about my background, technical interests
-                        and the direction I am working towards.
-                    </p>
+                        <p className={styles.sectionDescription}>
+                            {about.sectionDescription}
+                        </p>
 
-                    <div className={styles.headingLine} />
-                </div>
+                        <div className={styles.headingLine} />
+                    </div>
+                )}
 
                 {/* MAIN CONTENT */}
 
@@ -85,177 +213,192 @@ function About() {
 
                     {/* INTRODUCTION */}
 
-                    <div className={styles.introduction}>
-                        <div className={styles.introLabel}>
-                            <span className={styles.introDot} />
-                            WHO I AM
-                        </div>
-
-                        <h3 className={styles.introTitle}>
-                            Building technology
-                            <br />
-                            that solves
-                            <span> real problems.</span>
-                        </h3>
-
-                        <p className={styles.paragraph}>
-                            I am Mohammed Zaheer Hussain M., a B.Tech
-                            graduate in Artificial Intelligence and
-                            Data Science, currently working as a
-                            Data Analyst.
-                        </p>
-
-                        <p className={styles.paragraph}>
-                            My work involves business data analysis,
-                            Excel and Power BI reporting. Alongside
-                            my professional role, I build full-stack
-                            applications using Java, Spring Boot,
-                            React.js and PostgreSQL.
-                        </p>
-
-                        <p className={styles.paragraph}>
-                            I am also exploring Machine Learning,
-                            Deep Learning, Large Language Models
-                            and Retrieval-Augmented Generation (RAG)
-                            to develop practical AI-powered applications.
-                        </p>
-
-                        {/* CAREER GOAL */}
-
-                        <div className={styles.goalCard}>
-                            <div className={styles.goalIcon}>
-                                ◎
+                    {about.showIntroduction && (
+                        <div className={styles.introduction}>
+                            <div className={styles.introLabel}>
+                                <span className={styles.introDot} />
+                                {about.introLabel}
                             </div>
 
-                            <div className={styles.goalContent}>
-                                <span className={styles.goalLabel}>
-                                    MY CAREER GOAL
-                                </span>
+                            <h3 className={styles.introTitle}>
+                                {about.introHeading}
+                                <br />
+                                {about.introHeadingSecond}
+                                <span>{about.introHeadingHighlight}</span>
+                            </h3>
 
-                                <h4>
-                                    Software Developer & AI Engineer
-                                </h4>
-
-                                <p>
-                                    Building scalable software systems
-                                    and intelligent AI solutions while
-                                    continuously improving my engineering
-                                    skills.
-                                </p>
-                            </div>
-                        </div>
-
-                        {/* PERSONAL DETAILS */}
-
-                        <div className={styles.detailsGrid}>
-                            {details.map((item) => (
-                                <div
-                                    className={styles.detailItem}
-                                    key={item.label}
+                            {about.paragraphs.map((paragraph, index) => (
+                                <p
+                                    className={styles.paragraph}
+                                    key={index}
                                 >
-                                    <span className={styles.detailLabel}>
-                                        {item.label}
-                                    </span>
-
-                                    <span className={styles.detailValue}>
-                                        {item.value}
-                                    </span>
-                                </div>
+                                    {paragraph}
+                                </p>
                             ))}
+
+                            {/* CAREER GOAL */}
+
+                            {about.showCareerGoal && (
+                                <div className={styles.goalCard}>
+                                    <div className={styles.goalIcon}>
+                                        {about.careerGoal.icon}
+                                    </div>
+
+                                    <div className={styles.goalContent}>
+                                        <span className={styles.goalLabel}>
+                                            {about.careerGoal.label}
+                                        </span>
+
+                                        <h4>
+                                            {about.careerGoal.title}
+                                        </h4>
+
+                                        <p>
+                                            {about.careerGoal.description}
+                                        </p>
+                                    </div>
+                                </div>
+                            )}
+
+                            {/* PERSONAL DETAILS */}
+
+                            {about.showPersonalDetails && (
+                                <div className={styles.detailsGrid}>
+                                    {about.details.map((item, index) => (
+                                        <div
+                                            className={styles.detailItem}
+                                            key={`${item.label}-${index}`}
+                                        >
+                                            <span
+                                                className={styles.detailLabel}
+                                            >
+                                                {item.label}
+                                            </span>
+
+                                            <span
+                                                className={styles.detailValue}
+                                            >
+                                                {item.value}
+                                            </span>
+                                        </div>
+                                    ))}
+                                </div>
+                            )}
                         </div>
-                    </div>
+                    )}
 
                     {/* EXPERTISE */}
 
-                    <div className={styles.highlightsSection}>
-                        <div className={styles.highlightsHeader}>
-                            <div>
-                                <span className={styles.highlightsEyebrow}>
-                                    WHAT I DO
-                                </span>
+                    {about.showExpertise && (
+                        <div className={styles.highlightsSection}>
+                            <div className={styles.highlightsHeader}>
+                                <div>
+                                    <span
+                                        className={styles.highlightsEyebrow}
+                                    >
+                                        {about.expertiseEyebrow}
+                                    </span>
 
-                                <h3>My Expertise</h3>
+                                    <h3>{about.expertiseTitle}</h3>
+                                </div>
+
+                                <span className={styles.highlightsCount}>
+                                    {String(about.highlights.length).padStart(
+                                        2,
+                                        "0"
+                                    )}{" "}
+                                    AREAS
+                                </span>
                             </div>
 
-                            <span className={styles.highlightsCount}>
-                                04 AREAS
-                            </span>
-                        </div>
+                            <div className={styles.highlightsGrid}>
+                                {about.highlights.map((item, index) => (
+                                    <article
+                                        className={styles.highlightCard}
+                                        key={`${item.number}-${index}`}
+                                    >
+                                        <div className={styles.cardTop}>
+                                            <div className={styles.cardIcon}>
+                                                {item.icon}
+                                            </div>
 
-                        <div className={styles.highlightsGrid}>
-                            {highlights.map((item) => (
-                                <article
-                                    className={styles.highlightCard}
-                                    key={item.number}
-                                >
-                                    <div className={styles.cardTop}>
-                                        <div className={styles.cardIcon}>
-                                            {item.icon}
+                                            <span
+                                                className={styles.cardNumber}
+                                            >
+                                                {item.number}
+                                            </span>
                                         </div>
 
-                                        <span className={styles.cardNumber}>
-                                            {item.number}
+                                        <h4 className={styles.cardTitle}>
+                                            {item.title}
+                                        </h4>
+
+                                        <p
+                                            className={
+                                                styles.cardDescription
+                                            }
+                                        >
+                                            {item.description}
+                                        </p>
+
+                                        <div className={styles.cardTags}>
+                                            {(Array.isArray(item.tags)
+                                                ? item.tags
+                                                : []
+                                            ).map((tag, tagIndex) => (
+                                                <span key={`${tag}-${tagIndex}`}>
+                                                    {tag}
+                                                </span>
+                                            ))}
+                                        </div>
+                                    </article>
+                                ))}
+                            </div>
+
+                            {/* EDUCATION */}
+
+                            {about.showEducation && (
+                                <div className={styles.educationCard}>
+                                    <div className={styles.educationIcon}>
+                                        {about.educationIcon}
+                                    </div>
+
+                                    <div
+                                        className={styles.educationContent}
+                                    >
+                                        <span>
+                                            {about.educationEyebrow}
                                         </span>
+
+                                        <h4>{about.institution}</h4>
+
+                                        <p>
+                                            {about.degree}
+                                            {about.educationDuration
+                                                ? ` · ${about.educationDuration}`
+                                                : ""}
+                                        </p>
                                     </div>
 
-                                    <h4 className={styles.cardTitle}>
-                                        {item.title}
-                                    </h4>
-
-                                    <p className={styles.cardDescription}>
-                                        {item.description}
-                                    </p>
-
-                                    <div className={styles.cardTags}>
-                                        {item.tags.map((tag) => (
-                                            <span key={tag}>
-                                                {tag}
-                                            </span>
-                                        ))}
+                                    <div className={styles.cgpa}>
+                                        <strong>{about.cgpa}</strong>
+                                        <span>{about.cgpaLabel}</span>
                                     </div>
-                                </article>
-                            ))}
+                                </div>
+                            )}
                         </div>
-
-                        {/* EDUCATION */}
-
-                        <div className={styles.educationCard}>
-                            <div className={styles.educationIcon}>
-                                ED
-                            </div>
-
-                            <div className={styles.educationContent}>
-                                <span>ACADEMIC BACKGROUND</span>
-
-                                <h4>
-                                    B.S. Abdur Rahman Crescent Institute
-                                    of Science & Technology
-                                </h4>
-
-                                <p>
-                                    B.Tech – Artificial Intelligence
-                                    and Data Science · 2022–2026
-                                </p>
-                            </div>
-
-                            <div className={styles.cgpa}>
-                                <strong>8.41</strong>
-                                <span>CGPA</span>
-                            </div>
-                        </div>
-                    </div>
+                    )}
                 </div>
 
                 {/* BOTTOM MESSAGE */}
 
-                <div className={styles.bottomMessage}>
-                    <span className={styles.bottomDot} />
+                {about.showBottomMessage && (
+                    <div className={styles.bottomMessage}>
+                        <span className={styles.bottomDot} />
 
-                    <p>
-                        Learning continuously. Building practically.
-                        Growing professionally.
-                    </p>
-                </div>
+                        <p>{about.bottomMessage}</p>
+                    </div>
+                )}
             </div>
         </section>
     );

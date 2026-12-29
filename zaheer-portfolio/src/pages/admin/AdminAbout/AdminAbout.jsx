@@ -1,8 +1,11 @@
 
 import { useEffect, useMemo, useState } from "react";
+import aboutService from "../../../services/aboutService";
 import styles from "./AdminAbout.module.css";
 
-const STORAGE_KEY = "mzh-about-content";
+// ============================================
+// DEFAULT CONTENT
+// ============================================
 
 const defaultContent = {
     sectionEyebrow: "GET TO KNOW ME",
@@ -19,7 +22,7 @@ const defaultContent = {
     paragraphs: [
         "I am Mohammed Zaheer Hussain M., a B.Tech graduate in Artificial Intelligence and Data Science, currently working as a Data Analyst.",
         "My work involves business data analysis, Excel and Power BI reporting. Alongside my professional role, I build full-stack applications using Java, Spring Boot, React.js and PostgreSQL.",
-        "I am also exploring Machine Learning, Deep Learning, Large Language Models and Retrieval-Augmented Generation (RAG) to develop practical AI-powered applications.",
+        "I am also exploring Machine Learning, Deep Learning, Large Language Models and Retrieval-Augmented Generation (RAG) to develop practical AI-powered applications."
     ],
 
     careerGoal: {
@@ -27,14 +30,14 @@ const defaultContent = {
         label: "MY CAREER GOAL",
         title: "Software Developer & AI Engineer",
         description:
-            "Building scalable software systems and intelligent AI solutions while continuously improving my engineering skills.",
+            "Building scalable software systems and intelligent AI solutions while continuously improving my engineering skills."
     },
 
     details: [
         { label: "Education", value: "B.Tech – AI & Data Science" },
         { label: "Experience", value: "Data Analyst" },
         { label: "Location", value: "Tuticorin, Tamil Nadu" },
-        { label: "Career Focus", value: "Software Development & AI" },
+        { label: "Career Focus", value: "Software Development & AI" }
     ],
 
     expertiseEyebrow: "WHAT I DO",
@@ -47,7 +50,7 @@ const defaultContent = {
             title: "Software Development",
             description:
                 "Building full-stack applications using Java, Spring Boot, React.js, PostgreSQL and REST APIs.",
-            tags: ["Java", "Spring Boot", "React.js"],
+            tags: ["Java", "Spring Boot", "React.js"]
         },
         {
             number: "02",
@@ -55,7 +58,7 @@ const defaultContent = {
             title: "Artificial Intelligence",
             description:
                 "Learning Machine Learning, LLMs, RAG and AI-powered application development.",
-            tags: ["Machine Learning", "LLMs", "RAG"],
+            tags: ["Machine Learning", "LLMs", "RAG"]
         },
         {
             number: "03",
@@ -63,7 +66,7 @@ const defaultContent = {
             title: "Data & Analytics",
             description:
                 "Working with business data, Excel, Power BI dashboards and database management.",
-            tags: ["Power BI", "Excel", "SQL"],
+            tags: ["Power BI", "Excel", "SQL"]
         },
         {
             number: "04",
@@ -71,8 +74,8 @@ const defaultContent = {
             title: "Academic Foundation",
             description:
                 "B.Tech in Artificial Intelligence and Data Science with a CGPA of 8.41.",
-            tags: ["B.Tech", "AI & Data Science", "8.41 CGPA"],
-        },
+            tags: ["B.Tech", "AI & Data Science", "8.41 CGPA"]
+        }
     ],
 
     educationEyebrow: "ACADEMIC BACKGROUND",
@@ -93,247 +96,400 @@ const defaultContent = {
     showPersonalDetails: true,
     showExpertise: true,
     showEducation: true,
-    showBottomMessage: true,
+    showBottomMessage: true
 };
+
+// ============================================
+// HELPERS
+// ============================================
 
 const clone = (value) => JSON.parse(JSON.stringify(value));
 
-function readContent() {
-    try {
-        const saved = localStorage.getItem(STORAGE_KEY);
-        if (!saved) return clone(defaultContent);
-
-        return {
-            ...clone(defaultContent),
-            ...JSON.parse(saved),
-        };
-    } catch {
-        return clone(defaultContent);
+const parseArray = (value, fallback = []) => {
+    if (Array.isArray(value)) {
+        return value;
     }
-}
 
-// ========================================
-// REUSABLE FORM COMPONENTS
-// ========================================
+    if (typeof value === "string") {
+        try {
+            const parsed = JSON.parse(value);
+            return Array.isArray(parsed) ? parsed : fallback;
+        } catch {
+            return value.trim() ? [value] : fallback;
+        }
+    }
 
-function Field({
-    label,
-    value,
-    onChange,
-    placeholder,
-    multiline = false,
-    rows = 3,
-    hint,
-}) {
-    return (
-        <label className={styles.field}>
-            <span className={styles.fieldLabel}>{label}</span>
+    return fallback;
+};
 
-            {multiline ? (
-                <textarea
-                    value={value ?? ""}
-                    rows={rows}
-                    placeholder={placeholder}
-                    onChange={(e) => onChange(e.target.value)}
-                />
-            ) : (
-                <input
-                    type="text"
-                    value={value ?? ""}
-                    placeholder={placeholder}
-                    onChange={(e) => onChange(e.target.value)}
-                />
-            )}
+const normalizeContent = (response = {}) => {
+    const defaults = clone(defaultContent);
 
-            {hint && <small>{hint}</small>}
-        </label>
-    );
-}
+    return {
+        ...defaults,
+        ...response,
 
-function Toggle({ label, checked, onChange }) {
-    return (
-        <label className={styles.toggleRow}>
-            <span>{label}</span>
-            <input
-                type="checkbox"
-                checked={Boolean(checked)}
-                onChange={(e) => onChange(e.target.checked)}
-            />
-            <span className={styles.toggleTrack}>
-                <span />
-            </span>
-        </label>
-    );
-}
+        paragraphs: parseArray(
+            response.paragraphs,
+            defaults.paragraphs
+        ),
 
-function Panel({ title, description, children, action }) {
-    return (
-        <section className={styles.panel}>
-            <div className={styles.panelHeader}>
-                <div>
-                    <h3>{title}</h3>
-                    {description && <p>{description}</p>}
-                </div>
-                {action}
-            </div>
-            {children}
-        </section>
-    );
-}
+        details: parseArray(
+            response.details,
+            defaults.details
+        ),
 
-// ========================================
-// ABOUT ADMIN
-// ========================================
+        highlights: parseArray(
+            response.highlights,
+            defaults.highlights
+        ),
+
+        careerGoal: {
+            ...defaults.careerGoal,
+            ...(response.careerGoal &&
+            typeof response.careerGoal === "object" &&
+            !Array.isArray(response.careerGoal)
+                ? response.careerGoal
+                : {})
+        }
+    };
+};
+
+// ============================================
+// COMPONENT
+// ============================================
 
 function AboutAdmin() {
-    const [content, setContent] = useState(readContent);
+    const [content, setContent] = useState(clone(defaultContent));
     const [activeTab, setActiveTab] = useState("introduction");
+
+    const [loading, setLoading] = useState(true);
+    const [saving, setSaving] = useState(false);
     const [saved, setSaved] = useState(false);
+    const [error, setError] = useState("");
+
+    // ----------------------------------------
+    // SAFE PREVIEW DATA
+    // ----------------------------------------
+
+    const previewParagraphs = useMemo(
+        () => parseArray(content.paragraphs),
+        [content.paragraphs]
+    );
+
+    const previewDetails = useMemo(
+        () => parseArray(content.details),
+        [content.details]
+    );
+
+    const previewHighlights = useMemo(
+        () => parseArray(content.highlights),
+        [content.highlights]
+    );
+
+    // ----------------------------------------
+    // LOAD CONTENT FROM BACKEND
+    // ----------------------------------------
+
+    const loadAboutContent = async () => {
+        try {
+            setLoading(true);
+            setError("");
+
+            const response = await aboutService.getAdminAbout();
+
+            setContent(normalizeContent(response || {}));
+        } catch (err) {
+            console.error("Failed to load About content:", err);
+
+            setContent(clone(defaultContent));
+
+            setError(
+                err.response?.data?.message ||
+                "Unable to load About content. Showing default content."
+            );
+        } finally {
+            setLoading(false);
+        }
+    };
 
     useEffect(() => {
-        const handleStorage = (event) => {
-            if (event.key === STORAGE_KEY) {
-                setContent(readContent());
-            }
-        };
-
-        window.addEventListener("storage", handleStorage);
-        return () => window.removeEventListener("storage", handleStorage);
+        loadAboutContent();
     }, []);
 
-    const update = (key, value) => {
-        setContent((current) => ({
-            ...current,
-            [key]: value,
+    // ----------------------------------------
+    // UPDATE FUNCTIONS
+    // ----------------------------------------
+
+    const updateField = (field, value) => {
+        setContent((previous) => ({
+            ...previous,
+            [field]: value
         }));
+
         setSaved(false);
     };
 
-    const updateNested = (parent, key, value) => {
-        setContent((current) => ({
-            ...current,
+    const updateNestedField = (parent, field, value) => {
+        setContent((previous) => ({
+            ...previous,
             [parent]: {
-                ...current[parent],
-                [key]: value,
-            },
+                ...previous[parent],
+                [field]: value
+            }
         }));
+
         setSaved(false);
     };
 
-    const updateArrayItem = (key, index, field, value) => {
-        setContent((current) => ({
-            ...current,
-            [key]: current[key].map((item, i) =>
-                i === index ? { ...item, [field]: value } : item
-            ),
+    const updateArrayItem = (field, index, key, value) => {
+        setContent((previous) => {
+            const items = parseArray(previous[field]).map((item, i) =>
+                i === index
+                    ? { ...item, [key]: value }
+                    : item
+            );
+
+            return {
+                ...previous,
+                [field]: items
+            };
+        });
+
+        setSaved(false);
+    };
+
+    const addParagraph = () => {
+        setContent((previous) => ({
+            ...previous,
+            paragraphs: [
+                ...parseArray(previous.paragraphs),
+                ""
+            ]
         }));
+
+        setSaved(false);
+    };
+
+    const removeParagraph = (index) => {
+        setContent((previous) => ({
+            ...previous,
+            paragraphs: parseArray(previous.paragraphs).filter(
+                (_, i) => i !== index
+            )
+        }));
+
         setSaved(false);
     };
 
     const addDetail = () => {
-        update("details", [
-            ...content.details,
-            { label: "New Detail", value: "Add your information" },
-        ]);
+        setContent((previous) => ({
+            ...previous,
+            details: [
+                ...parseArray(previous.details),
+                { label: "", value: "" }
+            ]
+        }));
+
+        setSaved(false);
     };
 
     const addHighlight = () => {
-        update("highlights", [
-            ...content.highlights,
-            {
-                number: String(content.highlights.length + 1).padStart(2, "0"),
-                icon: "NEW",
-                title: "New Expertise",
-                description: "Describe this area of expertise.",
-                tags: ["New Skill"],
-            },
-        ]);
+        setContent((previous) => ({
+            ...previous,
+            highlights: [
+                ...parseArray(previous.highlights),
+                {
+                    number: String(
+                        parseArray(previous.highlights).length + 1
+                    ).padStart(2, "0"),
+                    icon: "✦",
+                    title: "",
+                    description: "",
+                    tags: []
+                }
+            ]
+        }));
+
+        setSaved(false);
     };
 
-    const removeItem = (key, index) => {
-        update(
-            key,
-            content[key].filter((_, i) => i !== index)
-        );
+    const removeItem = (field, index) => {
+        setContent((previous) => ({
+            ...previous,
+            [field]: parseArray(previous[field]).filter(
+                (_, i) => i !== index
+            )
+        }));
+
+        setSaved(false);
     };
 
-    const saveContent = () => {
+    // ----------------------------------------
+    // SAVE TO BACKEND
+    // ----------------------------------------
+
+    const handleSave = async () => {
         try {
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(content));
-            window.dispatchEvent(new Event("about-content-updated"));
-            setSaved(true);
-        } catch {
+            setSaving(true);
             setSaved(false);
-            alert("Unable to save. Please check your browser storage.");
+            setError("");
+
+            const payload = {
+                ...content,
+                paragraphs: parseArray(content.paragraphs),
+                details: parseArray(content.details),
+                highlights: parseArray(content.highlights)
+            };
+
+            const response = await aboutService.updateAbout(payload);
+
+            setContent(
+                normalizeContent(response || payload)
+            );
+
+            setSaved(true);
+        } catch (err) {
+            console.error("Failed to save About content:", err);
+
+            setError(
+                err.response?.data?.message ||
+                "Unable to save About content. Please try again."
+            );
+        } finally {
+            setSaving(false);
         }
     };
 
-    const resetContent = () => {
-        if (!window.confirm("Reset all About section content to defaults?")) {
-            return;
-        }
+    // ----------------------------------------
+    // RESET CONTENT
+    // ----------------------------------------
 
-        const fresh = clone(defaultContent);
-        setContent(fresh);
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(fresh));
-        window.dispatchEvent(new Event("about-content-updated"));
-        setSaved(true);
+    const handleReset = async () => {
+        const confirmed = window.confirm(
+            "Are you sure you want to reset the About section to its default content?"
+        );
+
+        if (!confirmed) return;
+
+        try {
+            setSaving(true);
+            setSaved(false);
+            setError("");
+
+            const response = await aboutService.updateAbout(
+                clone(defaultContent)
+            );
+
+            setContent(
+                normalizeContent(response || defaultContent)
+            );
+
+            setSaved(true);
+        } catch (err) {
+            console.error("Failed to reset About content:", err);
+
+            setError(
+                err.response?.data?.message ||
+                "Unable to reset About content."
+            );
+        } finally {
+            setSaving(false);
+        }
     };
 
-    const tabs = [
-        { id: "introduction", label: "Introduction" },
-        { id: "details", label: "Personal Details" },
-        { id: "expertise", label: "Expertise Cards" },
-        { id: "education", label: "Education" },
-        { id: "visibility", label: "Visibility" },
-    ];
+    // ========================================
+    // LOADING
+    // ========================================
 
-    const previewParagraphs = useMemo(
-        () => content.paragraphs || [],
-        [content.paragraphs]
-    );
+    if (loading) {
+        return (
+            <div className={styles.loadingState}>
+                <div className={styles.loader}></div>
+                <p>Loading About section...</p>
+            </div>
+        );
+    }
+
+    // ========================================
+    // RENDER
+    // ========================================
 
     return (
         <div className={styles.editor}>
+
             {/* PAGE HEADER */}
+
             <div className={styles.pageHeader}>
                 <div>
                     <div className={styles.breadcrumb}>
-                        ADMIN <span>/</span> PORTFOLIO <span>/</span> ABOUT
+                        <span>Dashboard</span>
+                        <span>/</span>
+                        <span>Portfolio</span>
+                        <span>/</span>
+                        <strong>About Section</strong>
                     </div>
+
                     <h1>About Section</h1>
+
                     <p>
-                        Manage your introduction, expertise, education and
-                        personal information.
+                        Manage your introduction, expertise,
+                        education and personal details.
                     </p>
                 </div>
 
                 <div className={styles.headerActions}>
                     <button
-                        className={styles.resetButton}
                         type="button"
-                        onClick={resetContent}
+                        className={styles.resetButton}
+                        onClick={handleReset}
+                        disabled={saving}
                     >
                         Reset
                     </button>
+
                     <button
-                        className={styles.saveButton}
                         type="button"
-                        onClick={saveContent}
+                        className={styles.saveButton}
+                        onClick={handleSave}
+                        disabled={saving}
                     >
-                        {saved ? "✓ Saved" : "Save Changes"}
+                        {saving ? "Saving..." : "Save Changes"}
                     </button>
                 </div>
             </div>
 
-            {/* EDITOR TABS */}
+            {/* STATUS MESSAGES */}
+
+            {error && (
+                <div className={styles.errorMessage}>
+                    {error}
+                </div>
+            )}
+
+            {saved && (
+                <div className={styles.successMessage}>
+                    About section saved successfully.
+                </div>
+            )}
+
+            {/* TABS */}
+
             <div className={styles.tabs}>
-                {tabs.map((tab) => (
+                {[
+                    { id: "introduction", label: "Introduction" },
+                    { id: "details", label: "Personal Details" },
+                    { id: "expertise", label: "Expertise Cards" },
+                    { id: "education", label: "Education" },
+                    { id: "visibility", label: "Visibility" }
+                ].map((tab) => (
                     <button
-                        type="button"
                         key={tab.id}
+                        type="button"
                         className={
-                            activeTab === tab.id ? styles.activeTab : ""
+                            activeTab === tab.id
+                                ? styles.activeTab
+                                : styles.tab
                         }
                         onClick={() => setActiveTab(tab.id)}
                     >
@@ -342,176 +498,329 @@ function AboutAdmin() {
                 ))}
             </div>
 
+            {/* EDITOR AND PREVIEW */}
+
             <div className={styles.editorGrid}>
-                {/* LEFT: EDITOR */}
+
+                {/* LEFT EDITOR */}
+
                 <div className={styles.editorContent}>
 
+                    {/* INTRODUCTION TAB */}
+
                     {activeTab === "introduction" && (
-                        <>
-                            <Panel
-                                title="Section Heading"
-                                description="Control the title and introductory text."
-                            >
-                                <div className={styles.formGrid}>
-                                    <Field
-                                        label="Eyebrow"
-                                        value={content.sectionEyebrow}
-                                        onChange={(v) => update("sectionEyebrow", v)}
-                                    />
-                                    <Field
-                                        label="Title"
-                                        value={content.sectionTitle}
-                                        onChange={(v) => update("sectionTitle", v)}
-                                    />
-                                    <Field
-                                        label="Highlighted Title"
-                                        value={content.sectionTitleHighlight}
-                                        onChange={(v) =>
-                                            update("sectionTitleHighlight", v)
-                                        }
-                                    />
-                                    <Field
-                                        label="Description"
-                                        value={content.sectionDescription}
-                                        onChange={(v) =>
-                                            update("sectionDescription", v)
-                                        }
-                                        multiline
-                                    />
+                        <div className={styles.panel}>
+                            <div className={styles.panelHeader}>
+                                <div>
+                                    <h2>Introduction</h2>
+                                    <p>
+                                        Configure your About section heading
+                                        and introduction.
+                                    </p>
                                 </div>
-                            </Panel>
+                            </div>
 
-                            <Panel
-                                title="Introduction"
-                                description="Edit your personal introduction and paragraphs."
-                            >
-                                <div className={styles.formGrid}>
-                                    <Field
-                                        label="Introduction Label"
-                                        value={content.introLabel}
-                                        onChange={(v) => update("introLabel", v)}
-                                    />
-                                    <Field
-                                        label="First Heading Line"
-                                        value={content.introHeading}
-                                        onChange={(v) => update("introHeading", v)}
-                                    />
-                                    <Field
-                                        label="Second Heading Line"
-                                        value={content.introHeadingSecond}
-                                        onChange={(v) =>
-                                            update("introHeadingSecond", v)
-                                        }
-                                    />
-                                    <Field
-                                        label="Highlighted Heading"
-                                        value={content.introHeadingHighlight}
-                                        onChange={(v) =>
-                                            update("introHeadingHighlight", v)
+                            <div className={styles.formGrid}>
+
+                                <div className={styles.field}>
+                                    <label>Section Eyebrow</label>
+                                    <input
+                                        value={content.sectionEyebrow || ""}
+                                        onChange={(e) =>
+                                            updateField(
+                                                "sectionEyebrow",
+                                                e.target.value
+                                            )
                                         }
                                     />
                                 </div>
 
-                                <div className={styles.paragraphEditor}>
-                                    <div className={styles.subHeading}>
-                                        Introduction Paragraphs
+                                <div className={styles.field}>
+                                    <label>Section Title</label>
+                                    <input
+                                        value={content.sectionTitle || ""}
+                                        onChange={(e) =>
+                                            updateField(
+                                                "sectionTitle",
+                                                e.target.value
+                                            )
+                                        }
+                                    />
+                                </div>
+
+                                <div className={styles.field}>
+                                    <label>Title Highlight</label>
+                                    <input
+                                        value={
+                                            content.sectionTitleHighlight || ""
+                                        }
+                                        onChange={(e) =>
+                                            updateField(
+                                                "sectionTitleHighlight",
+                                                e.target.value
+                                            )
+                                        }
+                                    />
+                                </div>
+
+                                <div className={styles.field}>
+                                    <label>Section Description</label>
+                                    <textarea
+                                        rows={3}
+                                        value={
+                                            content.sectionDescription || ""
+                                        }
+                                        onChange={(e) =>
+                                            updateField(
+                                                "sectionDescription",
+                                                e.target.value
+                                            )
+                                        }
+                                    />
+                                </div>
+
+                            </div>
+
+                            <div className={styles.divider}></div>
+
+                            <div className={styles.panelHeader}>
+                                <div>
+                                    <h2>Introduction Content</h2>
+                                    <p>
+                                        Write your personal introduction.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div className={styles.formGrid}>
+
+                                <div className={styles.field}>
+                                    <label>Introduction Label</label>
+                                    <input
+                                        value={content.introLabel || ""}
+                                        onChange={(e) =>
+                                            updateField(
+                                                "introLabel",
+                                                e.target.value
+                                            )
+                                        }
+                                    />
+                                </div>
+
+                                <div className={styles.field}>
+                                    <label>Introduction Heading</label>
+                                    <input
+                                        value={content.introHeading || ""}
+                                        onChange={(e) =>
+                                            updateField(
+                                                "introHeading",
+                                                e.target.value
+                                            )
+                                        }
+                                    />
+                                </div>
+
+                                <div className={styles.field}>
+                                    <label>Second Heading</label>
+                                    <input
+                                        value={
+                                            content.introHeadingSecond || ""
+                                        }
+                                        onChange={(e) =>
+                                            updateField(
+                                                "introHeadingSecond",
+                                                e.target.value
+                                            )
+                                        }
+                                    />
+                                </div>
+
+                                <div className={styles.field}>
+                                    <label>Highlighted Heading</label>
+                                    <input
+                                        value={
+                                            content.introHeadingHighlight || ""
+                                        }
+                                        onChange={(e) =>
+                                            updateField(
+                                                "introHeadingHighlight",
+                                                e.target.value
+                                            )
+                                        }
+                                    />
+                                </div>
+
+                            </div>
+
+                            {/* PARAGRAPHS */}
+
+                            <div className={styles.dynamicSection}>
+                                <div className={styles.dynamicHeader}>
+                                    <div>
+                                        <h3>Introduction Paragraphs</h3>
+                                        <p>
+                                            Add or edit your introduction
+                                            paragraphs.
+                                        </p>
                                     </div>
 
-                                    {previewParagraphs.map((paragraph, index) => (
+                                    <button
+                                        type="button"
+                                        className={styles.addButton}
+                                        onClick={addParagraph}
+                                    >
+                                        + Add Paragraph
+                                    </button>
+                                </div>
+
+                                {parseArray(content.paragraphs).map(
+                                    (paragraph, index) => (
                                         <div
-                                            className={styles.paragraphItem}
+                                            className={styles.paragraphEditor}
                                             key={index}
                                         >
-                                            <Field
-                                                label={`Paragraph ${index + 1}`}
-                                                value={paragraph}
-                                                multiline
-                                                onChange={(value) => {
-                                                    const next = [...content.paragraphs];
-                                                    next[index] = value;
-                                                    update("paragraphs", next);
+                                            <div
+                                                className={
+                                                    styles.paragraphNumber
+                                                }
+                                            >
+                                                Paragraph {index + 1}
+                                            </div>
+
+                                            <textarea
+                                                rows={3}
+                                                value={
+                                                    typeof paragraph === "string"
+                                                        ? paragraph
+                                                        : ""
+                                                }
+                                                onChange={(e) => {
+                                                    const paragraphs =
+                                                        parseArray(
+                                                            content.paragraphs
+                                                        );
+
+                                                    paragraphs[index] =
+                                                        e.target.value;
+
+                                                    updateField(
+                                                        "paragraphs",
+                                                        paragraphs
+                                                    );
                                                 }}
                                             />
+
                                             <button
                                                 type="button"
                                                 className={styles.removeButton}
                                                 onClick={() =>
-                                                    update(
-                                                        "paragraphs",
-                                                        content.paragraphs.filter(
-                                                            (_, i) => i !== index
-                                                        )
-                                                    )
+                                                    removeParagraph(index)
                                                 }
                                             >
                                                 Remove
                                             </button>
                                         </div>
-                                    ))}
+                                    )
+                                )}
+                            </div>
 
-                                    <button
-                                        type="button"
-                                        className={styles.addButton}
-                                        onClick={() =>
-                                            update("paragraphs", [
-                                                ...content.paragraphs,
-                                                "Write a new paragraph.",
-                                            ])
-                                        }
-                                    >
-                                        + Add Paragraph
-                                    </button>
+                            {/* CAREER GOAL */}
+
+                            <div className={styles.divider}></div>
+
+                            <div className={styles.panelHeader}>
+                                <div>
+                                    <h2>Career Goal Card</h2>
+                                    <p>
+                                        Configure your career goal information.
+                                    </p>
                                 </div>
-                            </Panel>
+                            </div>
 
-                            <Panel
-                                title="Career Goal"
-                                description="Edit your career direction card."
-                            >
-                                <div className={styles.formGrid}>
-                                    <Field
-                                        label="Icon / Symbol"
-                                        value={content.careerGoal.icon}
-                                        onChange={(v) =>
-                                            updateNested("careerGoal", "icon", v)
+                            <div className={styles.formGrid}>
+
+                                <div className={styles.field}>
+                                    <label>Icon</label>
+                                    <input
+                                        value={
+                                            content.careerGoal?.icon || ""
                                         }
-                                    />
-                                    <Field
-                                        label="Label"
-                                        value={content.careerGoal.label}
-                                        onChange={(v) =>
-                                            updateNested("careerGoal", "label", v)
-                                        }
-                                    />
-                                    <Field
-                                        label="Career Goal Title"
-                                        value={content.careerGoal.title}
-                                        onChange={(v) =>
-                                            updateNested("careerGoal", "title", v)
-                                        }
-                                    />
-                                    <Field
-                                        label="Description"
-                                        value={content.careerGoal.description}
-                                        onChange={(v) =>
-                                            updateNested(
+                                        onChange={(e) =>
+                                            updateNestedField(
                                                 "careerGoal",
-                                                "description",
-                                                v
+                                                "icon",
+                                                e.target.value
                                             )
                                         }
-                                        multiline
                                     />
                                 </div>
-                            </Panel>
-                        </>
+
+                                <div className={styles.field}>
+                                    <label>Label</label>
+                                    <input
+                                        value={
+                                            content.careerGoal?.label || ""
+                                        }
+                                        onChange={(e) =>
+                                            updateNestedField(
+                                                "careerGoal",
+                                                "label",
+                                                e.target.value
+                                            )
+                                        }
+                                    />
+                                </div>
+
+                                <div className={styles.field}>
+                                    <label>Career Goal Title</label>
+                                    <input
+                                        value={
+                                            content.careerGoal?.title || ""
+                                        }
+                                        onChange={(e) =>
+                                            updateNestedField(
+                                                "careerGoal",
+                                                "title",
+                                                e.target.value
+                                            )
+                                        }
+                                    />
+                                </div>
+
+                                <div className={styles.field}>
+                                    <label>Description</label>
+                                    <textarea
+                                        rows={3}
+                                        value={
+                                            content.careerGoal?.description || ""
+                                        }
+                                        onChange={(e) =>
+                                            updateNestedField(
+                                                "careerGoal",
+                                                "description",
+                                                e.target.value
+                                            )
+                                        }
+                                    />
+                                </div>
+
+                            </div>
+                        </div>
                     )}
 
+                    {/* PERSONAL DETAILS TAB */}
+
                     {activeTab === "details" && (
-                        <Panel
-                            title="Personal Details"
-                            description="Add, edit or remove the information shown in your details grid."
-                            action={
+                        <div className={styles.panel}>
+                            <div className={styles.panelHeader}>
+                                <div>
+                                    <h2>Personal Details</h2>
+                                    <p>
+                                        Manage the personal information
+                                        displayed in your About section.
+                                    </p>
+                                </div>
+
                                 <button
                                     type="button"
                                     className={styles.addButton}
@@ -519,111 +828,167 @@ function AboutAdmin() {
                                 >
                                     + Add Detail
                                 </button>
-                            }
-                        >
-                            <div className={styles.dynamicList}>
-                                {content.details.map((item, index) => (
-                                    <div
-                                        className={styles.dynamicCard}
-                                        key={index}
-                                    >
-                                        <div className={styles.dynamicCardTop}>
-                                            <strong>
-                                                Detail {String(index + 1).padStart(2, "0")}
-                                            </strong>
-                                            <button
-                                                type="button"
-                                                className={styles.removeButton}
-                                                onClick={() =>
-                                                    removeItem("details", index)
-                                                }
-                                            >
-                                                Delete
-                                            </button>
-                                        </div>
-
-                                        <div className={styles.formGrid}>
-                                            <Field
-                                                label="Label"
-                                                value={item.label}
-                                                onChange={(v) =>
-                                                    updateArrayItem(
-                                                        "details",
-                                                        index,
-                                                        "label",
-                                                        v
-                                                    )
-                                                }
-                                            />
-                                            <Field
-                                                label="Value"
-                                                value={item.value}
-                                                onChange={(v) =>
-                                                    updateArrayItem(
-                                                        "details",
-                                                        index,
-                                                        "value",
-                                                        v
-                                                    )
-                                                }
-                                            />
-                                        </div>
-                                    </div>
-                                ))}
                             </div>
-                        </Panel>
-                    )}
 
-                    {activeTab === "expertise" && (
-                        <>
-                            <Panel
-                                title="Expertise Section Heading"
-                                description="Customize the heading above your expertise cards."
-                            >
-                                <div className={styles.formGrid}>
-                                    <Field
-                                        label="Eyebrow"
-                                        value={content.expertiseEyebrow}
-                                        onChange={(v) =>
-                                            update("expertiseEyebrow", v)
-                                        }
-                                    />
-                                    <Field
-                                        label="Heading"
-                                        value={content.expertiseTitle}
-                                        onChange={(v) =>
-                                            update("expertiseTitle", v)
-                                        }
-                                    />
-                                </div>
-                            </Panel>
-
-                            <Panel
-                                title="Expertise Cards"
-                                description="Create as many expertise cards as you need. Each card can have its own tags."
-                                action={
-                                    <button
-                                        type="button"
-                                        className={styles.addButton}
-                                        onClick={addHighlight}
-                                    >
-                                        + Add Card
-                                    </button>
-                                }
-                            >
-                                <div className={styles.dynamicList}>
-                                    {content.highlights.map((item, index) => (
+                            <div className={styles.dynamicCards}>
+                                {parseArray(content.details).map(
+                                    (detail, index) => (
                                         <div
                                             className={styles.dynamicCard}
                                             key={index}
                                         >
-                                            <div className={styles.dynamicCardTop}>
-                                                <strong>
-                                                    Expertise Card {index + 1}
-                                                </strong>
+                                            <div
+                                                className={
+                                                    styles.dynamicCardHeader
+                                                }
+                                            >
+                                                <h3>
+                                                    Detail {index + 1}
+                                                </h3>
+
                                                 <button
                                                     type="button"
-                                                    className={styles.removeButton}
+                                                    className={
+                                                        styles.removeButton
+                                                    }
+                                                    onClick={() =>
+                                                        removeItem(
+                                                            "details",
+                                                            index
+                                                        )
+                                                    }
+                                                >
+                                                    Remove
+                                                </button>
+                                            </div>
+
+                                            <div className={styles.formGrid}>
+                                                <div className={styles.field}>
+                                                    <label>Label</label>
+                                                    <input
+                                                        value={
+                                                            detail.label || ""
+                                                        }
+                                                        onChange={(e) =>
+                                                            updateArrayItem(
+                                                                "details",
+                                                                index,
+                                                                "label",
+                                                                e.target.value
+                                                            )
+                                                        }
+                                                    />
+                                                </div>
+
+                                                <div className={styles.field}>
+                                                    <label>Value</label>
+                                                    <input
+                                                        value={
+                                                            detail.value || ""
+                                                        }
+                                                        onChange={(e) =>
+                                                            updateArrayItem(
+                                                                "details",
+                                                                index,
+                                                                "value",
+                                                                e.target.value
+                                                            )
+                                                        }
+                                                    />
+                                                </div>
+                                            </div>
+                                        </div>
+                                    )
+                                )}
+                            </div>
+                        </div>
+                    )}
+
+                    {/* EXPERTISE TAB */}
+
+                    {activeTab === "expertise" && (
+                        <div className={styles.panel}>
+                            <div className={styles.panelHeader}>
+                                <div>
+                                    <h2>Expertise Section</h2>
+                                    <p>
+                                        Manage your expertise heading and cards.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div className={styles.formGrid}>
+                                <div className={styles.field}>
+                                    <label>Eyebrow</label>
+                                    <input
+                                        value={
+                                            content.expertiseEyebrow || ""
+                                        }
+                                        onChange={(e) =>
+                                            updateField(
+                                                "expertiseEyebrow",
+                                                e.target.value
+                                            )
+                                        }
+                                    />
+                                </div>
+
+                                <div className={styles.field}>
+                                    <label>Section Title</label>
+                                    <input
+                                        value={
+                                            content.expertiseTitle || ""
+                                        }
+                                        onChange={(e) =>
+                                            updateField(
+                                                "expertiseTitle",
+                                                e.target.value
+                                            )
+                                        }
+                                    />
+                                </div>
+                            </div>
+
+                            <div className={styles.divider}></div>
+
+                            <div className={styles.panelHeader}>
+                                <div>
+                                    <h2>Expertise Cards</h2>
+                                    <p>
+                                        Add, edit or remove expertise cards.
+                                    </p>
+                                </div>
+
+                                <button
+                                    type="button"
+                                    className={styles.addButton}
+                                    onClick={addHighlight}
+                                >
+                                    + Add Card
+                                </button>
+                            </div>
+
+                            <div className={styles.dynamicCards}>
+                                {parseArray(content.highlights).map(
+                                    (item, index) => (
+                                        <div
+                                            className={styles.dynamicCard}
+                                            key={index}
+                                        >
+                                            <div
+                                                className={
+                                                    styles.dynamicCardHeader
+                                                }
+                                            >
+                                                <h3>
+                                                    Expertise {index + 1}
+                                                </h3>
+
+                                                <button
+                                                    type="button"
+                                                    className={
+                                                        styles.removeButton
+                                                    }
                                                     onClick={() =>
                                                         removeItem(
                                                             "highlights",
@@ -631,330 +996,555 @@ function AboutAdmin() {
                                                         )
                                                     }
                                                 >
-                                                    Delete Card
+                                                    Remove
                                                 </button>
                                             </div>
 
                                             <div className={styles.formGrid}>
-                                                <Field
-                                                    label="Card Number"
-                                                    value={item.number}
-                                                    onChange={(v) =>
-                                                        updateArrayItem(
-                                                            "highlights",
-                                                            index,
-                                                            "number",
-                                                            v
-                                                        )
-                                                    }
-                                                />
-                                                <Field
-                                                    label="Icon / Symbol"
-                                                    value={item.icon}
-                                                    onChange={(v) =>
-                                                        updateArrayItem(
-                                                            "highlights",
-                                                            index,
-                                                            "icon",
-                                                            v
-                                                        )
-                                                    }
-                                                />
-                                                <Field
-                                                    label="Card Title"
-                                                    value={item.title}
-                                                    onChange={(v) =>
-                                                        updateArrayItem(
-                                                            "highlights",
-                                                            index,
-                                                            "title",
-                                                            v
-                                                        )
-                                                    }
-                                                />
-                                                <Field
-                                                    label="Tags (comma separated)"
-                                                    value={item.tags.join(", ")}
-                                                    onChange={(v) =>
-                                                        updateArrayItem(
-                                                            "highlights",
-                                                            index,
-                                                            "tags",
-                                                            v.split(",").map(
-                                                                (tag) => tag.trim()
-                                                            ).filter(Boolean)
-                                                        )
-                                                    }
-                                                    hint="Example: Java, Spring Boot, React"
-                                                />
-                                                <div className={styles.fullWidth}>
-                                                    <Field
-                                                        label="Description"
-                                                        value={item.description}
-                                                        multiline
-                                                        onChange={(v) =>
+                                                <div className={styles.field}>
+                                                    <label>Number</label>
+                                                    <input
+                                                        value={
+                                                            item.number || ""
+                                                        }
+                                                        onChange={(e) =>
+                                                            updateArrayItem(
+                                                                "highlights",
+                                                                index,
+                                                                "number",
+                                                                e.target.value
+                                                            )
+                                                        }
+                                                    />
+                                                </div>
+
+                                                <div className={styles.field}>
+                                                    <label>Icon</label>
+                                                    <input
+                                                        value={
+                                                            item.icon || ""
+                                                        }
+                                                        onChange={(e) =>
+                                                            updateArrayItem(
+                                                                "highlights",
+                                                                index,
+                                                                "icon",
+                                                                e.target.value
+                                                            )
+                                                        }
+                                                    />
+                                                </div>
+
+                                                <div className={styles.field}>
+                                                    <label>Title</label>
+                                                    <input
+                                                        value={
+                                                            item.title || ""
+                                                        }
+                                                        onChange={(e) =>
+                                                            updateArrayItem(
+                                                                "highlights",
+                                                                index,
+                                                                "title",
+                                                                e.target.value
+                                                            )
+                                                        }
+                                                    />
+                                                </div>
+
+                                                <div className={styles.field}>
+                                                    <label>Description</label>
+                                                    <textarea
+                                                        rows={3}
+                                                        value={
+                                                            item.description || ""
+                                                        }
+                                                        onChange={(e) =>
                                                             updateArrayItem(
                                                                 "highlights",
                                                                 index,
                                                                 "description",
-                                                                v
+                                                                e.target.value
+                                                            )
+                                                        }
+                                                    />
+                                                </div>
+
+                                                <div className={styles.field}>
+                                                    <label>
+                                                        Tags (comma separated)
+                                                    </label>
+                                                    <input
+                                                        value={parseArray(
+                                                            item.tags
+                                                        ).join(", ")}
+                                                        onChange={(e) =>
+                                                            updateArrayItem(
+                                                                "highlights",
+                                                                index,
+                                                                "tags",
+                                                                e.target.value
+                                                                    .split(",")
+                                                                    .map((tag) =>
+                                                                        tag.trim()
+                                                                    )
+                                                                    .filter(
+                                                                        Boolean
+                                                                    )
                                                             )
                                                         }
                                                     />
                                                 </div>
                                             </div>
                                         </div>
-                                    ))}
-                                </div>
-                            </Panel>
-                        </>
+                                    )
+                                )}
+                            </div>
+                        </div>
                     )}
+
+                    {/* EDUCATION TAB */}
 
                     {activeTab === "education" && (
-                        <Panel
-                            title="Academic Background"
-                            description="Manage the education card displayed in your About section."
-                        >
-                            <div className={styles.formGrid}>
-                                <Field
-                                    label="Education Label"
-                                    value={content.educationEyebrow}
-                                    onChange={(v) =>
-                                        update("educationEyebrow", v)
-                                    }
-                                />
-                                <Field
-                                    label="Icon / Symbol"
-                                    value={content.educationIcon}
-                                    onChange={(v) =>
-                                        update("educationIcon", v)
-                                    }
-                                />
-                                <Field
-                                    label="Institution"
-                                    value={content.institution}
-                                    onChange={(v) => update("institution", v)}
-                                />
-                                <Field
-                                    label="Degree"
-                                    value={content.degree}
-                                    onChange={(v) => update("degree", v)}
-                                />
-                                <Field
-                                    label="Duration"
-                                    value={content.educationDuration}
-                                    onChange={(v) =>
-                                        update("educationDuration", v)
-                                    }
-                                />
-                                <Field
-                                    label="CGPA"
-                                    value={content.cgpa}
-                                    onChange={(v) => update("cgpa", v)}
-                                />
-                                <Field
-                                    label="CGPA Label"
-                                    value={content.cgpaLabel}
-                                    onChange={(v) => update("cgpaLabel", v)}
-                                />
+                        <div className={styles.panel}>
+                            <div className={styles.panelHeader}>
+                                <div>
+                                    <h2>Education</h2>
+                                    <p>
+                                        Manage your academic background.
+                                    </p>
+                                </div>
                             </div>
-                        </Panel>
+
+                            <div className={styles.formGrid}>
+                                <div className={styles.field}>
+                                    <label>Education Eyebrow</label>
+                                    <input
+                                        value={
+                                            content.educationEyebrow || ""
+                                        }
+                                        onChange={(e) =>
+                                            updateField(
+                                                "educationEyebrow",
+                                                e.target.value
+                                            )
+                                        }
+                                    />
+                                </div>
+
+                                <div className={styles.field}>
+                                    <label>Institution</label>
+                                    <input
+                                        value={content.institution || ""}
+                                        onChange={(e) =>
+                                            updateField(
+                                                "institution",
+                                                e.target.value
+                                            )
+                                        }
+                                    />
+                                </div>
+
+                                <div className={styles.field}>
+                                    <label>Degree</label>
+                                    <input
+                                        value={content.degree || ""}
+                                        onChange={(e) =>
+                                            updateField(
+                                                "degree",
+                                                e.target.value
+                                            )
+                                        }
+                                    />
+                                </div>
+
+                                <div className={styles.field}>
+                                    <label>Duration</label>
+                                    <input
+                                        value={
+                                            content.educationDuration || ""
+                                        }
+                                        onChange={(e) =>
+                                            updateField(
+                                                "educationDuration",
+                                                e.target.value
+                                            )
+                                        }
+                                    />
+                                </div>
+
+                                <div className={styles.field}>
+                                    <label>CGPA</label>
+                                    <input
+                                        value={content.cgpa || ""}
+                                        onChange={(e) =>
+                                            updateField(
+                                                "cgpa",
+                                                e.target.value
+                                            )
+                                        }
+                                    />
+                                </div>
+
+                                <div className={styles.field}>
+                                    <label>CGPA Label</label>
+                                    <input
+                                        value={content.cgpaLabel || ""}
+                                        onChange={(e) =>
+                                            updateField(
+                                                "cgpaLabel",
+                                                e.target.value
+                                            )
+                                        }
+                                    />
+                                </div>
+
+                                <div className={styles.field}>
+                                    <label>Education Icon</label>
+                                    <input
+                                        value={content.educationIcon || ""}
+                                        onChange={(e) =>
+                                            updateField(
+                                                "educationIcon",
+                                                e.target.value
+                                            )
+                                        }
+                                    />
+                                </div>
+                            </div>
+                        </div>
                     )}
+
+                    {/* VISIBILITY TAB */}
 
                     {activeTab === "visibility" && (
-                        <Panel
-                            title="Section Visibility"
-                            description="Choose which parts of the About section should appear on your public portfolio."
-                        >
-                            <div className={styles.visibilityList}>
-                                <Toggle
-                                    label="Section Heading"
-                                    checked={content.showSectionHeader}
-                                    onChange={(v) =>
-                                        update("showSectionHeader", v)
+                        <div className={styles.panel}>
+                            <div className={styles.panelHeader}>
+                                <div>
+                                    <h2>Section Visibility</h2>
+                                    <p>
+                                        Choose which About section elements
+                                        appear on your portfolio.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div className={styles.toggleList}>
+                                {[
+                                    {
+                                        key: "showSectionHeader",
+                                        label: "Section Header",
+                                        description:
+                                            "Show the About section heading and description."
+                                    },
+                                    {
+                                        key: "showIntroduction",
+                                        label: "Introduction",
+                                        description:
+                                            "Show your introduction and paragraphs."
+                                    },
+                                    {
+                                        key: "showCareerGoal",
+                                        label: "Career Goal",
+                                        description:
+                                            "Show your career goal card."
+                                    },
+                                    {
+                                        key: "showPersonalDetails",
+                                        label: "Personal Details",
+                                        description:
+                                            "Show your personal information."
+                                    },
+                                    {
+                                        key: "showExpertise",
+                                        label: "Expertise",
+                                        description:
+                                            "Show your expertise cards."
+                                    },
+                                    {
+                                        key: "showEducation",
+                                        label: "Education",
+                                        description:
+                                            "Show your academic background."
+                                    },
+                                    {
+                                        key: "showBottomMessage",
+                                        label: "Bottom Message",
+                                        description:
+                                            "Show the closing message."
                                     }
-                                />
-                                <Toggle
-                                    label="Introduction"
-                                    checked={content.showIntroduction}
-                                    onChange={(v) =>
-                                        update("showIntroduction", v)
-                                    }
-                                />
-                                <Toggle
-                                    label="Career Goal Card"
-                                    checked={content.showCareerGoal}
-                                    onChange={(v) =>
-                                        update("showCareerGoal", v)
-                                    }
-                                />
-                                <Toggle
-                                    label="Personal Details"
-                                    checked={content.showPersonalDetails}
-                                    onChange={(v) =>
-                                        update("showPersonalDetails", v)
-                                    }
-                                />
-                                <Toggle
-                                    label="Expertise Cards"
-                                    checked={content.showExpertise}
-                                    onChange={(v) =>
-                                        update("showExpertise", v)
-                                    }
-                                />
-                                <Toggle
-                                    label="Education Card"
-                                    checked={content.showEducation}
-                                    onChange={(v) =>
-                                        update("showEducation", v)
-                                    }
-                                />
-                                <Toggle
-                                    label="Bottom Message"
-                                    checked={content.showBottomMessage}
-                                    onChange={(v) =>
-                                        update("showBottomMessage", v)
+                                ].map((item) => (
+                                    <label
+                                        className={styles.toggleItem}
+                                        key={item.key}
+                                    >
+                                        <div>
+                                            <strong>{item.label}</strong>
+                                            <p>{item.description}</p>
+                                        </div>
+
+                                        <input
+                                            type="checkbox"
+                                            checked={
+                                                Boolean(content[item.key])
+                                            }
+                                            onChange={(e) =>
+                                                updateField(
+                                                    item.key,
+                                                    e.target.checked
+                                                )
+                                            }
+                                        />
+                                    </label>
+                                ))}
+                            </div>
+
+                            <div className={styles.divider}></div>
+
+                            <div className={styles.field}>
+                                <label>Bottom Message</label>
+                                <textarea
+                                    rows={3}
+                                    value={content.bottomMessage || ""}
+                                    onChange={(e) =>
+                                        updateField(
+                                            "bottomMessage",
+                                            e.target.value
+                                        )
                                     }
                                 />
                             </div>
-
-                            <Field
-                                label="Bottom Message"
-                                value={content.bottomMessage}
-                                onChange={(v) => update("bottomMessage", v)}
-                            />
-                        </Panel>
+                        </div>
                     )}
 
+                    {/* BOTTOM ACTIONS */}
+
                     <div className={styles.bottomActions}>
-                        <span>
-                            {saved
-                                ? "Your About content has been saved."
-                                : "Remember to save your changes."}
-                        </span>
+                        <button
+                            type="button"
+                            className={styles.resetButton}
+                            onClick={handleReset}
+                            disabled={saving}
+                        >
+                            Reset to Default
+                        </button>
+
                         <button
                             type="button"
                             className={styles.saveButton}
-                            onClick={saveContent}
+                            onClick={handleSave}
+                            disabled={saving}
                         >
-                            {saved ? "✓ Saved" : "Save About Section"}
+                            {saving ? "Saving..." : "Save Changes"}
                         </button>
                     </div>
                 </div>
 
-                {/* RIGHT: LIVE PREVIEW */}
+                {/* RIGHT LIVE PREVIEW */}
+
                 <aside className={styles.preview}>
                     <div className={styles.previewHeader}>
                         <div>
-                            <span className={styles.previewEyebrow}>
-                                LIVE CONTENT PREVIEW
-                            </span>
-                            <h3>About Overview</h3>
+                            <span>LIVE PREVIEW</span>
+                            <h2>About Section</h2>
                         </div>
-                        <span className={styles.previewDot} />
+
+                        <span className={styles.previewIndicator}>
+                            Live
+                        </span>
                     </div>
 
-                    {content.showSectionHeader && (
-                        <div className={styles.previewSection}>
-                            <span className={styles.previewLabel}>
-                                {content.sectionEyebrow}
-                            </span>
-                            <h2>
-                                {content.sectionTitle}{" "}
-                                <span>{content.sectionTitleHighlight}</span>
-                            </h2>
-                            <p>{content.sectionDescription}</p>
-                        </div>
-                    )}
+                    <div className={styles.previewContent}>
 
-                    {content.showIntroduction && (
-                        <div className={styles.previewBlock}>
-                            <span className={styles.previewLabel}>
-                                {content.introLabel}
-                            </span>
-                            <h3>
-                                {content.introHeading}{" "}
-                                {content.introHeadingSecond}
-                                <span>{content.introHeadingHighlight}</span>
-                            </h3>
+                        {/* SECTION HEADER */}
 
-                            {previewParagraphs.map((paragraph, index) => (
-                                <p key={index}>{paragraph}</p>
-                            ))}
+                        {content.showSectionHeader && (
+                            <div className={styles.previewSectionHeader}>
+                                <span className={styles.previewEyebrow}>
+                                    {content.sectionEyebrow}
+                                </span>
 
-                            {content.showCareerGoal && (
-                                <div className={styles.previewGoal}>
-                                    <strong>
-                                        {content.careerGoal.icon}{" "}
-                                        {content.careerGoal.label}
-                                    </strong>
-                                    <h4>{content.careerGoal.title}</h4>
-                                    <p>{content.careerGoal.description}</p>
+                                <h2>
+                                    {content.sectionTitle}{" "}
+                                    <span>
+                                        {content.sectionTitleHighlight}
+                                    </span>
+                                </h2>
+
+                                <p>{content.sectionDescription}</p>
+                            </div>
+                        )}
+
+                        {/* INTRODUCTION */}
+
+                        {content.showIntroduction && (
+                            <div className={styles.previewIntroduction}>
+                                <span className={styles.previewLabel}>
+                                    {content.introLabel}
+                                </span>
+
+                                <h3>
+                                    {content.introHeading}{" "}
+                                    {content.introHeadingSecond}
+                                    <span>
+                                        {content.introHeadingHighlight}
+                                    </span>
+                                </h3>
+
+                                <div className={styles.previewParagraphs}>
+                                    {previewParagraphs.map(
+                                        (paragraph, index) => (
+                                            <p key={index}>
+                                                {typeof paragraph === "string"
+                                                    ? paragraph
+                                                    : ""}
+                                            </p>
+                                        )
+                                    )}
                                 </div>
-                            )}
-                        </div>
-                    )}
+                            </div>
+                        )}
 
-                    {content.showPersonalDetails && (
-                        <div className={styles.previewDetails}>
-                            <span className={styles.previewLabel}>
-                                PERSONAL DETAILS
-                            </span>
-                            {content.details.map((item, index) => (
-                                <div key={index}>
-                                    <span>{item.label}</span>
-                                    <strong>{item.value}</strong>
+                        {/* CAREER GOAL */}
+
+                        {content.showCareerGoal && (
+                            <div className={styles.previewCareer}>
+                                <span>
+                                    {content.careerGoal?.icon}
+                                </span>
+
+                                <div>
+                                    <small>
+                                        {content.careerGoal?.label}
+                                    </small>
+
+                                    <h4>
+                                        {content.careerGoal?.title}
+                                    </h4>
+
+                                    <p>
+                                        {content.careerGoal?.description}
+                                    </p>
                                 </div>
-                            ))}
-                        </div>
-                    )}
+                            </div>
+                        )}
 
-                    {content.showExpertise && (
-                        <div className={styles.previewBlock}>
-                            <span className={styles.previewLabel}>
-                                {content.expertiseEyebrow}
-                            </span>
-                            <h3>{content.expertiseTitle}</h3>
+                        {/* PERSONAL DETAILS */}
 
-                            <div className={styles.previewCards}>
-                                {content.highlights.map((item, index) => (
+                        {content.showPersonalDetails && (
+                            <div className={styles.previewDetails}>
+                                <h3>Personal Details</h3>
+
+                                {previewDetails.map((detail, index) => (
                                     <div
-                                        className={styles.previewCard}
+                                        className={styles.previewDetail}
                                         key={index}
                                     >
-                                        <div>
-                                            <strong>{item.icon}</strong>
-                                            <span>{item.number}</span>
-                                        </div>
-                                        <h4>{item.title}</h4>
-                                        <p>{item.description}</p>
-                                        <small>{item.tags.join(" · ")}</small>
+                                        <span>{detail.label}</span>
+                                        <strong>{detail.value}</strong>
                                     </div>
                                 ))}
                             </div>
-                        </div>
-                    )}
+                        )}
 
-                    {content.showEducation && (
-                        <div className={styles.previewEducation}>
-                            <span className={styles.previewLabel}>
-                                {content.educationEyebrow}
-                            </span>
-                            <strong>{content.institution}</strong>
-                            <p>{content.degree}</p>
-                            <p>{content.educationDuration}</p>
-                            <div>
-                                <strong>{content.cgpa}</strong>
-                                <span>{content.cgpaLabel}</span>
+                        {/* EXPERTISE */}
+
+                        {content.showExpertise && (
+                            <div className={styles.previewExpertise}>
+                                <span className={styles.previewEyebrow}>
+                                    {content.expertiseEyebrow}
+                                </span>
+
+                                <h3>{content.expertiseTitle}</h3>
+
+                                <div className={styles.previewCards}>
+                                    {previewHighlights.map(
+                                        (item, index) => (
+                                            <div
+                                                className={styles.previewCard}
+                                                key={index}
+                                            >
+                                                <div
+                                                    className={
+                                                        styles.previewCardTop
+                                                    }
+                                                >
+                                                    <span>{item.icon}</span>
+                                                    <small>
+                                                        {item.number}
+                                                    </small>
+                                                </div>
+
+                                                <h4>{item.title}</h4>
+
+                                                <p>
+                                                    {item.description}
+                                                </p>
+
+                                                <div
+                                                    className={
+                                                        styles.previewTags
+                                                    }
+                                                >
+                                                    {parseArray(
+                                                        item.tags
+                                                    ).map((tag, tagIndex) => (
+                                                        <span key={tagIndex}>
+                                                            {tag}
+                                                        </span>
+                                                    ))}
+                                                </div>
+                                            </div>
+                                        )
+                                    )}
+                                </div>
                             </div>
-                        </div>
-                    )}
+                        )}
 
-                    {content.showBottomMessage && (
-                        <div className={styles.previewBottom}>
-                            {content.bottomMessage}
-                        </div>
-                    )}
+                        {/* EDUCATION */}
+
+                        {content.showEducation && (
+                            <div className={styles.previewEducation}>
+                                <span className={styles.previewEyebrow}>
+                                    {content.educationEyebrow}
+                                </span>
+
+                                <div
+                                    className={
+                                        styles.previewEducationCard
+                                    }
+                                >
+                                    <span>
+                                        {content.educationIcon}
+                                    </span>
+
+                                    <div>
+                                        <h4>{content.institution}</h4>
+                                        <p>{content.degree}</p>
+                                        <small>
+                                            {content.educationDuration}
+                                        </small>
+                                    </div>
+
+                                    <strong>
+                                        {content.cgpa}
+                                        <small>
+                                            {content.cgpaLabel}
+                                        </small>
+                                    </strong>
+                                </div>
+                            </div>
+                        )}
+
+                        {/* BOTTOM MESSAGE */}
+
+                        {content.showBottomMessage && (
+                            <div className={styles.previewBottom}>
+                                {content.bottomMessage}
+                            </div>
+                        )}
+
+                    </div>
                 </aside>
             </div>
         </div>

@@ -1,6 +1,8 @@
+
 package org.example.backend.auth;
 
 import org.example.backend.register.entity.Users;
+
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -16,14 +18,23 @@ public class CustomUserDetails implements UserDetails {
         this.user = user;
     }
 
+    // =====================================
+    // AUTHORITIES
+    // =====================================
+
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
+
+        // No role-based authorization.
+        // Authentication is handled through JWT.
         return Collections.singleton(
-                new SimpleGrantedAuthority(
-                        "ROLE_" + user.getRole().name()
-                )
+                new SimpleGrantedAuthority("AUTHENTICATED")
         );
     }
+
+    // =====================================
+    // AUTHENTICATION DETAILS
+    // =====================================
 
     @Override
     public String getPassword() {
@@ -32,8 +43,15 @@ public class CustomUserDetails implements UserDetails {
 
     @Override
     public String getUsername() {
-        // Used as the authenticated username
         return user.getEmail();
+    }
+
+    // =====================================
+    // USER INFORMATION
+    // =====================================
+
+    public Long getId() {
+        return user.getId();
     }
 
     public String getEmail() {
@@ -48,9 +66,9 @@ public class CustomUserDetails implements UserDetails {
         return user.getFullName();
     }
 
-    public Long getId() {
-        return user.getId();
-    }
+    // =====================================
+    // ACCOUNT STATUS
+    // =====================================
 
     @Override
     public boolean isAccountNonExpired() {
@@ -69,6 +87,6 @@ public class CustomUserDetails implements UserDetails {
 
     @Override
     public boolean isEnabled() {
-        return true;
+        return user.getDeletedAt() == null;
     }
 }

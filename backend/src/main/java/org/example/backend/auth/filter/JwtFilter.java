@@ -6,10 +6,6 @@ import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
-import org.example.backend.Customer.entity.Customer;
-import org.example.backend.Customer.repo.CustomerRepository;
-
-import org.example.backend.auth.CustomerUserDetails;
 import org.example.backend.auth.service.UserDetailService;
 import org.example.backend.auth.util.JwtUtils;
 
@@ -28,21 +24,18 @@ public class JwtFilter extends OncePerRequestFilter {
 
     private final JwtUtils jwtUtils;
     private final UserDetailService userDetailService;
-    private final CustomerRepository customerRepository;
 
     public JwtFilter(
             JwtUtils jwtUtils,
-            UserDetailService userDetailService,
-            CustomerRepository customerRepository
+            UserDetailService userDetailService
     ) {
         this.jwtUtils = jwtUtils;
         this.userDetailService = userDetailService;
-        this.customerRepository = customerRepository;
     }
 
-    // =========================================
+    // =====================================
     // SKIP CORS PREFLIGHT REQUESTS
-    // =========================================
+    // =====================================
 
     @Override
     protected boolean shouldNotFilter(HttpServletRequest request) {
@@ -50,9 +43,9 @@ public class JwtFilter extends OncePerRequestFilter {
         return "OPTIONS".equalsIgnoreCase(request.getMethod());
     }
 
-    // =========================================
+    // =====================================
     // JWT FILTER
-    // =========================================
+    // =====================================
 
     @Override
     protected void doFilterInternal(
@@ -63,8 +56,9 @@ public class JwtFilter extends OncePerRequestFilter {
 
         String authHeader = request.getHeader("Authorization");
 
-        // Guest/public requests do not need JWT authentication.
+        // No token: continue as an unauthenticated request.
         if (authHeader == null || !authHeader.startsWith("Bearer ")) {
+
             filterChain.doFilter(request, response);
             return;
         }
@@ -77,25 +71,25 @@ public class JwtFilter extends OncePerRequestFilter {
 
                 // Check token expiration.
                 if (jwtUtils.isTokenExpired(token)) {
+
                     SecurityContextHolder.clearContext();
+
                     filterChain.doFilter(request, response);
                     return;
                 }
 
+                // Only portfolio tokens are accepted.
                 String accountType = jwtUtils.extractAccountType(token);
 
-                if ("CUSTOMER".equals(accountType)) {
-
-                    authenticateCustomer(token, request);
-
-                } else if ("ADMIN".equals(accountType)) {
-
-                    authenticateAdmin(token, request);
-
-                } else {
+                if (!"ADMIN".equals(accountType)) {
 
                     SecurityContextHolder.clearContext();
+
+                    filterChain.doFilter(request, response);
+                    return;
                 }
+
+                authenticateUser(token, request);
             }
 
         } catch (Exception e) {
@@ -106,63 +100,16 @@ public class JwtFilter extends OncePerRequestFilter {
         filterChain.doFilter(request, response);
     }
 
-    // =========================================
-    // CUSTOMER AUTHENTICATION
-    // =========================================
+    // =====================================
+    // PORTFOLIO USER AUTHENTICATION
+    // =====================================
 
-    private void authenticateCustomer(
+    private void authenticateUser(
             String token,
             HttpServletRequest request
     ) {
 
-        Long customerId = Long.valueOf(
-                jwtUtils.extractUser(token)
-        );
-
-        Customer customer = customerRepository
-                .findByIdAndActiveTrue(customerId)
-                .orElse(null);
-
-        if (customer == null) {
-            return;
-        }
-
-        if (!"CUSTOMER".equals(customer.getRole())) {
-            return;
-        }
-
-        CustomerUserDetails customerDetails =
-                new CustomerUserDetails(customer);
-
-        if (!customerDetails.isEnabled()) {
-            return;
-        }
-
-        UsernamePasswordAuthenticationToken authentication =
-                new UsernamePasswordAuthenticationToken(
-                        customerDetails,
-                        null,
-                        customerDetails.getAuthorities()
-                );
-
-        authentication.setDetails(
-                new WebAuthenticationDetailsSource()
-                        .buildDetails(request)
-        );
-
-        SecurityContextHolder.getContext()
-                .setAuthentication(authentication);
-    }
-
-    // =========================================
-    // ADMIN / SUBADMIN AUTHENTICATION
-    // =========================================
-
-    private void authenticateAdmin(
-            String token,
-            HttpServletRequest request
-    ) {
-
+        // Validate JWT and verify that the user still exists.
         if (!jwtUtils.validation(token)) {
             return;
         }
@@ -194,12 +141,3 @@ public class JwtFilter extends OncePerRequestFilter {
                 .setAuthentication(authentication);
     }
 }
-
-
-
-
-
-
-
-
-

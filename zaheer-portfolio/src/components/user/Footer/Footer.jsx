@@ -8,16 +8,13 @@ const footerLinks = [
     { name: "Projects", href: "#projects" },
     { name: "Experience", href: "#experience" },
     { name: "Education", href: "#education" },
-    { name: "Future Aspirations", href: "#future" },
     { name: "Contact", href: "#contact" },
 ];
 
 function Footer() {
     const currentYear = new Date().getFullYear();
 
-    const scrollToTop = (e) => {
-        e.preventDefault();
-
+    const scrollToTop = () => {
         window.scrollTo({
             top: 0,
             behavior: "smooth",
@@ -28,120 +25,89 @@ function Footer() {
         <footer className={styles.footer}>
             <div className={styles.container}>
 
-                {/* TOP CONTENT */}
-                <div className={styles.footerTop}>
+                <div className={styles.footerMain}>
 
-                    {/* BRAND */}
-                    <div className={styles.brandSection}>
+                    <a
+                        href="#home"
+                        onClick={scrollToTop}
+                        className={styles.brand}
+                    >
+                        <span className={styles.logo}>MZH</span>
+                        <span>
+                            Mohammed Zaheer<span className={styles.dot}>.</span>
+                        </span>
+                    </a>
+
+                    <nav className={styles.navigation}>
+                        {footerLinks.map((link) => (
+                            <a key={link.name} href={link.href}>
+                                {link.name}
+                            </a>
+                        ))}
+                    </nav>
+
+                    <div className={styles.socialLinks}>
                         <a
-                            href="#home"
-                            onClick={scrollToTop}
-                            className={styles.brand}
+                            href="https://github.com/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label="GitHub"
                         >
-                            <span className={styles.brandLogo}>MZH</span>
-
-                            <span className={styles.brandName}>
-                                Mohammed Zaheer
-                                <span>.</span>
-                            </span>
+                            GitHub
                         </a>
 
-                        <p className={styles.brandDescription}>
-                            Software Developer and AI Engineer passionate
-                            about building modern applications, intelligent
-                            solutions and meaningful digital experiences.
-                        </p>
-
-                        <div className={styles.socialLinks}>
-                            <a
-                                href="https://github.com/"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                            >
-                                GitHub
-                            </a>
-
-                            <a
-                                href="https://linkedin.com/"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                            >
-                                LinkedIn
-                            </a>
-
-                            <a href="mailto:yourmail@example.com">
-                                Email
-                            </a>
-                        </div>
-                    </div>
-
-                    {/* QUICK LINKS */}
-                    <div className={styles.linksSection}>
-                        <h3>Explore</h3>
-
-                        <div className={styles.quickLinks}>
-                            {footerLinks.map((link) => (
-                                <a key={link.name} href={link.href}>
-                                    {link.name}
-                                </a>
-                            ))}
-                        </div>
-                    </div>
-
-                    {/* CONTACT */}
-                    <div className={styles.connectSection}>
-                        <h3>Let's Connect</h3>
-
-                        <p>
-                            Have an opportunity, project or interesting
-                            idea? Let's connect and create something
-                            meaningful together.
-                        </p>
+                        <a
+                            href="https://linkedin.com/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label="LinkedIn"
+                        >
+                            LinkedIn
+                        </a>
 
                         <a
                             href="mailto:yourmail@example.com"
-                            className={styles.emailLink}
+                            aria-label="Email"
                         >
-                            yourmail@example.com
+                            Email
                         </a>
-
-                        <span className={styles.location}>
-                            Tuticorin, Tamil Nadu, India
-                        </span>
                     </div>
+
                 </div>
 
-                {/* BOTTOM CONTENT */}
                 <div className={styles.footerBottom}>
+
                     <p>
                         © {currentYear} Mohammed Zaheer Hussain M.
                         All rights reserved.
                     </p>
 
-                    <p className={styles.builtWith}>
-                        Designed & Developed with React
+                    <p className={styles.credit}>
+                        Built with React & Spring Boot
                     </p>
 
-                  <button
-    type="button"
-    onClick={scrollToTop}
-    aria-label="Back to top"
-    className={styles.backToTop}
->
-    <svg
-        viewBox="0 0 24 24"
-        fill="none"
-        aria-hidden="true"
-    >
-        <path
-            d="M12 19V5M5.5 11.5 12 5l6.5 6.5"
-            stroke="currentColor"
-            strokeWidth="1.7"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-        />
-    </svg>
-</button>
+                    <button
+                        type="button"
+                        onClick={scrollToTop}
+                        className={styles.backToTop}
+                        aria-label="Back to top"
+                        title="Back to top"
+                    >
+                        <svg
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            aria-hidden="true"
+                        >
+                            <path
+                                d="M12 19V5M5.5 11.5 12 5l6.5 6.5"
+                                stroke="currentColor"
+                                strokeWidth="1.8"
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                            />
+                        </svg>
+                    </button>
+
                 </div>
 
             </div>

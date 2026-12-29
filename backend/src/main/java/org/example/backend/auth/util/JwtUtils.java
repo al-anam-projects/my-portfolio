@@ -19,11 +19,9 @@ import java.util.Date;
 public class JwtUtils {
 
     private final UserDetailService userDetailService;
-
-    // JWT SECRET FROM ENVIRONMENT VARIABLE
     private final SecretKey KEY;
 
-    // JWT EXPIRATION TIME (30 DAYS)
+    // JWT expiration: 30 days
     private static final long EXPIRATION =
             1000L * 60 * 60 * 24 * 30;
 
@@ -34,26 +32,35 @@ public class JwtUtils {
 
         this.userDetailService = userDetailService;
 
-        // Decode Base64 secret and generate signing key
         this.KEY = Keys.hmacShaKeyFor(
                 Decoders.BASE64.decode(secret)
         );
     }
 
-    // GENERATE ADMIN / SUBADMIN TOKEN
-    public String generateToken(Long id) {
+    // =====================================
+    // GENERATE PORTFOLIO USER TOKEN
+    // =====================================
+
+    public String generateToken(Long userId) {
 
         return Jwts.builder()
-                .subject(String.valueOf(id))
+                .subject(String.valueOf(userId))
                 .issuedAt(new Date())
                 .expiration(
-                        new Date(System.currentTimeMillis() + EXPIRATION)
+                        new Date(
+                                System.currentTimeMillis() + EXPIRATION
+                        )
                 )
                 .signWith(KEY)
                 .compact();
     }
 
+    // =====================================
     // GENERATE CUSTOMER TOKEN
+    // Keep if customer authentication
+    // still uses this backend.
+    // =====================================
+
     public String generateCustomerToken(Long customerId) {
 
         return Jwts.builder()
@@ -61,19 +68,27 @@ public class JwtUtils {
                 .claim("accountType", "CUSTOMER")
                 .issuedAt(new Date())
                 .expiration(
-                        new Date(System.currentTimeMillis() + EXPIRATION)
+                        new Date(
+                                System.currentTimeMillis() + EXPIRATION
+                        )
                 )
                 .signWith(KEY)
                 .compact();
     }
 
+    // =====================================
     // EXTRACT USER ID
+    // =====================================
+
     public String extractUser(String token) {
 
         return extractClaims(token).getSubject();
     }
 
+    // =====================================
     // EXTRACT CLAIMS
+    // =====================================
+
     private Claims extractClaims(String token) {
 
         return Jwts.parser()
@@ -83,19 +98,25 @@ public class JwtUtils {
                 .getPayload();
     }
 
+    // =====================================
     // EXTRACT ACCOUNT TYPE
+    // =====================================
+
     public String extractAccountType(String token) {
 
         Object accountType =
                 extractClaims(token).get("accountType");
 
-        // Existing ADMIN / SUBADMIN tokens have no accountType
+        // Existing portfolio tokens have no accountType claim.
         return accountType == null
                 ? "ADMIN"
                 : accountType.toString();
     }
 
-    // VALIDATE ADMIN / SUBADMIN TOKEN
+    // =====================================
+    // VALIDATE PORTFOLIO USER TOKEN
+    // =====================================
+
     public boolean validation(String token) {
 
         try {
@@ -104,12 +125,13 @@ public class JwtUtils {
                 return false;
             }
 
-            Long id = Long.valueOf(extractUser(token));
+            Long userId = Long.valueOf(extractUser(token));
 
             UserDetails userDetails =
-                    userDetailService.loadUserById(id);
+                    userDetailService.loadUserById(userId);
 
-            return userDetails != null;
+            return userDetails != null
+                    && userDetails.isEnabled();
 
         } catch (Exception e) {
 
@@ -117,7 +139,10 @@ public class JwtUtils {
         }
     }
 
+    // =====================================
     // CHECK TOKEN EXPIRATION
+    // =====================================
+
     public boolean isTokenExpired(String token) {
 
         try {
@@ -125,8 +150,8 @@ public class JwtUtils {
             Date expiration =
                     extractClaims(token).getExpiration();
 
-            return expiration == null ||
-                    expiration.before(new Date());
+            return expiration == null
+                    || expiration.before(new Date());
 
         } catch (Exception e) {
 

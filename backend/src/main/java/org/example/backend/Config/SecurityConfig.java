@@ -48,33 +48,29 @@ public class SecurityConfig {
         this.jwtFilter = jwtFilter;
     }
 
-    // =========================================
+    // =====================================
     // PASSWORD ENCODER
-    // =========================================
+    // =====================================
 
     @Bean
     public PasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder();
     }
 
-    // =========================================
+    // =====================================
     // CORS CONFIGURATION
-    // =========================================
+    // =====================================
 
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {
 
         CorsConfiguration config = new CorsConfiguration();
 
-        // FRONTEND ALLOWED ORIGINS
-
         config.setAllowedOrigins(List.of(
                 "http://localhost:5173",
                 "http://127.0.0.1:5173",
-                "https://chai-chew-nine.vercel.app"
+                "https://YOUR-PORTFOLIO.vercel.app"
         ));
-
-        // ALLOWED HTTP METHODS
 
         config.setAllowedMethods(List.of(
                 "GET",
@@ -85,23 +81,15 @@ public class SecurityConfig {
                 "OPTIONS"
         ));
 
-        // ALLOWED REQUEST HEADERS
-
         config.setAllowedHeaders(List.of(
-                "*"
+                "Authorization",
+                "Content-Type",
+                "Accept"
         ));
 
-        // EXPOSED RESPONSE HEADERS
-
-        config.setExposedHeaders(List.of(
-                "Authorization"
-        ));
-
-        // JWT / COOKIE CREDENTIAL SUPPORT
+        config.setExposedHeaders(List.of("Authorization"));
 
         config.setAllowCredentials(true);
-
-        // CACHE PREFLIGHT RESPONSE FOR 1 HOUR
 
         config.setMaxAge(3600L);
 
@@ -113,9 +101,9 @@ public class SecurityConfig {
         return source;
     }
 
-    // =========================================
+    // =====================================
     // SECURITY FILTER CHAIN
-    // =========================================
+    // =====================================
 
     @Bean
     public SecurityFilterChain filterChain(
@@ -123,80 +111,53 @@ public class SecurityConfig {
     ) throws Exception {
 
         http
-
-                // CORS
-
                 .cors(cors ->
-                        cors.configurationSource(
-                                corsConfigurationSource()
-                        )
+                        cors.configurationSource(corsConfigurationSource())
                 )
-
-                // CSRF
 
                 .csrf(AbstractHttpConfigurer::disable)
-
-                // AUTHORIZATION
-
-                .authorizeHttpRequests(auth -> auth
-
-                        // BROWSER PREFLIGHT REQUESTS
-
-                        .requestMatchers(
-                                HttpMethod.OPTIONS,
-                                "/**"
-                        ).permitAll()
-
-                        // ERROR ENDPOINT
-
-                        .requestMatchers(
-                                "/error"
-                        ).permitAll()
-
-                        // PUBLIC ADMIN AUTHENTICATION
-
-                        .requestMatchers(
-                                "/api/tea-shop/auth/login",
-                                "/api/tea-shop/auth/pin-auth"
-                        ).permitAll()
-
-                        // PUBLIC CUSTOMER AUTHENTICATION
-
-                        .requestMatchers(
-                                "/api/tea-shop/customer/auth/login"
-                        ).permitAll()
-
-                        // PUBLIC GUEST ORDER CREATION
-
-                        .requestMatchers(
-                                HttpMethod.POST,
-                                "/api/tea-shop/public/orders"
-                        ).permitAll()
-
-                        // PUBLIC CUSTOMER MENU AND TRACKING
-
-                        .requestMatchers(
-                                HttpMethod.GET,
-                                "/api/tea-shop/public/**"
-                        ).permitAll()
-
-                        // ALL REMAINING ENDPOINTS REQUIRE AUTHENTICATION
-
-                        .anyRequest().authenticated()
-                )
-
-                // STATELESS JWT AUTHENTICATION
 
                 .sessionManagement(session ->
                         session.sessionCreationPolicy(
                                 SessionCreationPolicy.STATELESS
                         )
+                )
+
+                .authorizeHttpRequests(auth -> auth
+
+                        // Allow CORS preflight requests
+                        .requestMatchers(
+                                HttpMethod.OPTIONS,
+                                "/**"
+                        ).permitAll()
+
+                        // Error endpoint
+                        .requestMatchers("/error").permitAll()
+
+                        // Public authentication APIs
+                        .requestMatchers(
+                                HttpMethod.POST,
+                                "/api/zaheer-portfolio/auth/login",
+                                "/api/zaheer-portfolio/auth/pin-auth"
+                        ).permitAll()
+
+                        // Public Hero API
+                        .requestMatchers(
+                                HttpMethod.GET,
+                                "/api/zaheer-portfolio/hero"
+                        ).permitAll()
+
+                        // Public About API
+                        .requestMatchers(
+                                HttpMethod.GET,
+                                "/api/zaheer-portfolio/about"
+                        ).permitAll()
+
+                        // Everything else requires authentication
+                        .anyRequest().authenticated()
                 );
 
-        // =====================================
         // JWT FILTER
-        // =====================================
-
         http.addFilterBefore(
                 jwtFilter,
                 UsernamePasswordAuthenticationFilter.class
@@ -205,9 +166,9 @@ public class SecurityConfig {
         return http.build();
     }
 
-    // =========================================
+    // =====================================
     // AUTHENTICATION MANAGER
-    // =========================================
+    // =====================================
 
     @Bean
     public AuthenticationManager authenticationManager() {

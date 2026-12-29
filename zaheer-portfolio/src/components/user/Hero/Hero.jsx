@@ -1,14 +1,151 @@
 
+import { useEffect, useState } from "react";
+
+import { getPublicHero } from "../../../services/heroService";
 import styles from "./Hero.module.css";
 
-const technologies = [
-    { name: "Java", category: "Primary Language", icon: "☕" },
-    { name: "Spring Boot", category: "Backend Development", icon: "⌘" },
-    { name: "React.js", category: "Frontend Development", icon: "⚛" },
-    { name: "Generative AI", category: "AI Engineering", icon: "✦" },
-];
+// =========================================
+// DEFAULT HERO DATA
+// =========================================
+
+const defaultData = {
+    brand: "MZH",
+    availability: "Open to Software Developer Opportunities",
+    eyebrow: "HELLO, WELCOME TO MY PORTFOLIO",
+
+    firstName: "Mohammed",
+    lastName: "Zaheer Hussain",
+    headingSuffix: ".",
+
+    designation: "Software Developer & AI Engineer",
+
+    description:
+        "I am a B.Tech graduate in Artificial Intelligence and Data Science, passionate about building modern software applications and intelligent AI-powered solutions.\n\nWorking with Java, Spring Boot, React and Generative AI, I enjoy transforming ideas into practical technology solutions.",
+
+    technologyTags: "Java, Spring Boot, React, AI / ML",
+
+    primaryButtonText: "Explore My Projects",
+    primaryButtonLink: "#projects",
+
+    secondaryButtonText: "Download Resume",
+    secondaryButtonLink: "/resume.pdf",
+
+    github: "https://github.com/YOUR_USERNAME",
+    linkedin: "https://www.linkedin.com/in/YOUR_USERNAME/",
+    email: "YOUR_EMAIL@example.com",
+
+    cardHeading: "PERSONAL PROFILE",
+    cardCaption: "DEVELOPER IDENTITY",
+    cardName: "Mohammed Zaheer Hussain M.",
+    cardRole: "Software Developer & AI Engineer",
+    cardLogo: "MZH",
+    cardFooter: "Continuously Building & Learning",
+
+    technologies: `Java | Primary Language | ☕
+Spring Boot | Backend Development | ⌘
+React.js | Frontend Development | ⚛
+Generative AI | AI Engineering | ✦`,
+
+    floatingCards: `Java | Backend | ☕
+AI & ML | Intelligence | ✦
+React | Frontend | ⚛`,
+
+    showAvailability: true,
+    showEyebrow: true,
+    showDescription: true,
+    showTechnologyTags: true,
+    showPrimaryButton: true,
+    showSecondaryButton: true,
+    showSocialLinks: true,
+    showProfileCard: true,
+    showFloatingCards: true,
+};
+
+// =========================================
+// HELPER FUNCTIONS
+// =========================================
+
+const parseItems = (value) => {
+    if (!value) return [];
+
+    return value
+        .split("\n")
+        .map((line) => {
+            const [name, category, icon] = line
+                .split("|")
+                .map((item) => item.trim());
+
+            return {
+                name,
+                category,
+                icon,
+            };
+        })
+        .filter((item) => item.name);
+};
+
+// =========================================
+// HERO COMPONENT
+// =========================================
 
 function Hero() {
+    const [heroData, setHeroData] = useState(defaultData);
+
+    // =====================================
+    // FETCH HERO DATA
+    // =====================================
+
+    useEffect(() => {
+        let isMounted = true;
+
+        const fetchHero = async () => {
+            try {
+                const response = await getPublicHero();
+
+                if (!isMounted || !response) return;
+
+                setHeroData({
+                    ...defaultData,
+                    ...response,
+                });
+            } catch (error) {
+                console.error(
+                    "Unable to load Hero API. Using default content.",
+                    error
+                );
+            }
+        };
+
+        fetchHero();
+
+        return () => {
+            isMounted = false;
+        };
+    }, []);
+
+    // =====================================
+    // DYNAMIC DATA
+    // =====================================
+
+    const technologies = parseItems(heroData.technologies);
+
+    const floatingCards = parseItems(heroData.floatingCards);
+
+    const technologyTags = heroData.technologyTags
+        ? heroData.technologyTags
+              .split(",")
+              .map((item) => item.trim())
+              .filter(Boolean)
+        : [];
+
+    const descriptionParagraphs = heroData.description
+        ? heroData.description.split("\n").filter(Boolean)
+        : [];
+
+    // =====================================
+    // RENDER
+    // =====================================
+
     return (
         <section id="home" className={styles.hero}>
 
@@ -24,256 +161,293 @@ function Hero() {
 
                 <div className={styles.content}>
 
-                    <div className={styles.availability}>
-                        <span className={styles.statusDot}></span>
-                        <span>
-                            Open to Software Developer Opportunities
-                        </span>
-                    </div>
+                    {/* AVAILABILITY */}
 
-                    <p className={styles.eyebrow}>
-                        HELLO, WELCOME TO MY PORTFOLIO
-                    </p>
+                    {heroData.showAvailability && (
+                        <div className={styles.availability}>
+                            <span className={styles.statusDot}></span>
+                            <span>{heroData.availability}</span>
+                        </div>
+                    )}
+
+                    {/* EYEBROW */}
+
+                    {heroData.showEyebrow && (
+                        <p className={styles.eyebrow}>
+                            {heroData.eyebrow}
+                        </p>
+                    )}
+
+                    {/* NAME */}
 
                     <h1 className={styles.heading}>
-                        Mohammed
+                        {heroData.firstName}
+
                         <br />
+
                         <span className={styles.nameHighlight}>
-                            Zaheer Hussain
+                            {heroData.lastName}
                         </span>
-                        <span className={styles.headingDot}>.</span>
+
+                        <span className={styles.headingDot}>
+                            {heroData.headingSuffix}
+                        </span>
                     </h1>
+
+                    {/* DESIGNATION */}
 
                     <div className={styles.roleWrapper}>
                         <span className={styles.roleLine}></span>
 
                         <h2 className={styles.role}>
-                            Software Developer
-                            <span className={styles.roleAnd}> & </span>
-                            <span className={styles.roleHighlight}>
-                                AI Engineer
-                            </span>
+                            {heroData.designation}
                         </h2>
                     </div>
 
-                    <p className={styles.description}>
-                        I am a B.Tech graduate in Artificial Intelligence
-                        and Data Science, passionate about building
-                        modern software applications and intelligent
-                        AI-powered solutions.
+                    {/* DESCRIPTION */}
 
-                        <br />
+                    {heroData.showDescription && (
+                        <p className={styles.description}>
+                            {descriptionParagraphs.map((paragraph, index) => (
+                                <span key={index}>
+                                    {paragraph}
 
-                        Working with Java, Spring Boot, React and
-                        Generative AI, I enjoy transforming ideas
-                        into practical technology solutions.
-                    </p>
+                                    {index !== descriptionParagraphs.length - 1 && (
+                                        <>
+                                            <br />
+                                            <br />
+                                        </>
+                                    )}
+                                </span>
+                            ))}
+                        </p>
+                    )}
 
                     {/* TECHNOLOGY TAGS */}
 
-                    <div className={styles.expertise}>
-                        <span>Java</span>
-                        <span>Spring Boot</span>
-                        <span>React</span>
-                        <span>AI / ML</span>
-                    </div>
+                    {heroData.showTechnologyTags && (
+                        <div className={styles.expertise}>
+                            {technologyTags.map((technology, index) => (
+                                <span key={index}>
+                                    {technology}
+                                </span>
+                            ))}
+                        </div>
+                    )}
 
                     {/* ACTION BUTTONS */}
 
                     <div className={styles.actions}>
 
-                        <a
-                            href="#projects"
-                            className={styles.primaryButton}
-                        >
-                            Explore My Projects
-                        </a>
+                        {heroData.showPrimaryButton && (
+                            <a
+                                href={heroData.primaryButtonLink}
+                                className={styles.primaryButton}
+                            >
+                                {heroData.primaryButtonText}
+                            </a>
+                        )}
 
-                        <a
-                            href="/resume.pdf"
-                            download
-                            className={styles.secondaryButton}
-                        >
-                            Download Resume
-                        </a>
+                        {heroData.showSecondaryButton && (
+                            <a
+                                href={heroData.secondaryButtonLink}
+                                download
+                                className={styles.secondaryButton}
+                            >
+                                {heroData.secondaryButtonText}
+                            </a>
+                        )}
 
                     </div>
 
                     {/* SOCIAL LINKS */}
 
-                    <div className={styles.socialSection}>
+                    {heroData.showSocialLinks && (
+                        <div className={styles.socialSection}>
 
-                        <span className={styles.socialLabel}>
-                            LET'S CONNECT
-                        </span>
+                            <span className={styles.socialLabel}>
+                                LET'S CONNECT
+                            </span>
 
-                        <div className={styles.socialLinks}>
+                            <div className={styles.socialLinks}>
 
-                            <a
-                                href="https://github.com/YOUR_USERNAME"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                            >
-                                GitHub
-                            </a>
+                                {heroData.github && (
+                                    <a
+                                        href={heroData.github}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                    >
+                                        GitHub
+                                    </a>
+                                )}
 
-                            <a
-                                href="https://www.linkedin.com/in/YOUR_USERNAME/"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                            >
-                                LinkedIn
-                            </a>
+                                {heroData.linkedin && (
+                                    <a
+                                        href={heroData.linkedin}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                    >
+                                        LinkedIn
+                                    </a>
+                                )}
 
-                            <a href="mailto:YOUR_EMAIL@example.com">
-                                Email
-                            </a>
+                                {heroData.email && (
+                                    <a href={`mailto:${heroData.email}`}>
+                                        Email
+                                    </a>
+                                )}
 
+                            </div>
                         </div>
-                    </div>
+                    )}
+
                 </div>
 
                 {/* RIGHT PROFILE VISUAL */}
 
-                <div className={styles.visual}>
+                {heroData.showProfileCard && (
+                    <div className={styles.visual}>
 
-                    <div className={styles.visualOrb}></div>
+                        <div className={styles.visualOrb}></div>
 
-                    {/* PROFILE CARD */}
+                        {/* PROFILE CARD */}
 
-                    <div className={styles.profileCard}>
+                        <div className={styles.profileCard}>
 
-                        {/* CARD HEADER */}
+                            {/* CARD HEADER */}
 
-                        <div className={styles.cardTop}>
+                            <div className={styles.cardTop}>
 
-                            <div className={styles.windowDots}>
-                                <span></span>
-                                <span></span>
-                                <span></span>
-                            </div>
-
-                            <span className={styles.cardTopLabel}>
-                                PERSONAL PROFILE
-                            </span>
-
-                            <span className={styles.cardMenu}>
-                                •••
-                            </span>
-
-                        </div>
-
-                        {/* PROFILE IDENTITY */}
-
-                        <div className={styles.profileIdentity}>
-
-                            <div className={styles.avatarWrapper}>
-
-                                <div className={styles.avatar}>
-                                    <span>MZH</span>
+                                <div className={styles.windowDots}>
+                                    <span></span>
+                                    <span></span>
+                                    <span></span>
                                 </div>
 
-                                <span className={styles.avatarStatus}></span>
+                                <span className={styles.cardTopLabel}>
+                                    {heroData.cardHeading}
+                                </span>
+
+                                <span className={styles.cardMenu}>
+                                    •••
+                                </span>
 
                             </div>
 
-                            <div className={styles.profileNameWrapper}>
+                            {/* PROFILE IDENTITY */}
 
-                                <p className={styles.profileCaption}>
-                                    DEVELOPER IDENTITY
-                                </p>
+                            <div className={styles.profileIdentity}>
 
-                                <h3 className={styles.profileName}>
-                                    Mohammed Zaheer
-                                    <br />
-                                    Hussain M.
-                                </h3>
+                                <div className={styles.avatarWrapper}>
 
-                                <p className={styles.profileRole}>
-                                    Software Developer & AI Engineer
-                                </p>
-
-                            </div>
-                        </div>
-
-                        <div className={styles.cardDivider}></div>
-
-                        {/* TECHNOLOGY STACK */}
-
-                        <div className={styles.stackHeading}>
-                            <span>TECHNOLOGY STACK</span>
-                            <span className={styles.stackCount}>04</span>
-                        </div>
-
-                        <div className={styles.technologyList}>
-
-                            {technologies.map((tech) => (
-                                <div
-                                    className={styles.technologyItem}
-                                    key={tech.name}
-                                >
-
-                                    <div className={styles.technologyIcon}>
-                                        {tech.icon}
+                                    <div className={styles.avatar}>
+                                        <span>{heroData.cardLogo}</span>
                                     </div>
 
-                                    <div className={styles.technologyInfo}>
-                                        <strong>{tech.name}</strong>
-                                        <span>{tech.category}</span>
-                                    </div>
+                                    <span className={styles.avatarStatus}></span>
 
                                 </div>
-                            ))}
 
-                        </div>
+                                <div className={styles.profileNameWrapper}>
 
-                        {/* CARD FOOTER */}
+                                    <p className={styles.profileCaption}>
+                                        {heroData.cardCaption}
+                                    </p>
 
-                        <div className={styles.cardFooter}>
+                                    <h3 className={styles.profileName}>
+                                        {heroData.cardName}
+                                    </h3>
 
-                            <div className={styles.cardFooterStatus}>
-                                <span className={styles.statusDot}></span>
-                                Continuously Building & Learning
+                                    <p className={styles.profileRole}>
+                                        {heroData.cardRole}
+                                    </p>
+
+                                </div>
                             </div>
 
-                            <span className={styles.cardFooterCode}>
-                                MZH.01
-                            </span>
+                            <div className={styles.cardDivider}></div>
+
+                            {/* TECHNOLOGY STACK */}
+
+                            <div className={styles.stackHeading}>
+                                <span>TECHNOLOGY STACK</span>
+
+                                <span className={styles.stackCount}>
+                                    {String(technologies.length).padStart(2, "0")}
+                                </span>
+                            </div>
+
+                            <div className={styles.technologyList}>
+
+                                {technologies.map((tech, index) => (
+                                    <div
+                                        className={styles.technologyItem}
+                                        key={`${tech.name}-${index}`}
+                                    >
+
+                                        <div className={styles.technologyIcon}>
+                                            {tech.icon}
+                                        </div>
+
+                                        <div className={styles.technologyInfo}>
+                                            <strong>{tech.name}</strong>
+                                            <span>{tech.category}</span>
+                                        </div>
+
+                                    </div>
+                                ))}
+
+                            </div>
+
+                            {/* CARD FOOTER */}
+
+                            <div className={styles.cardFooter}>
+
+                                <div className={styles.cardFooterStatus}>
+                                    <span className={styles.statusDot}></span>
+                                    {heroData.cardFooter}
+                                </div>
+
+                                <span className={styles.cardFooterCode}>
+                                    {heroData.brand}.01
+                                </span>
+
+                            </div>
 
                         </div>
 
+                        {/* FLOATING TECHNOLOGY CARDS */}
+
+                        {heroData.showFloatingCards && (
+                            <div className={styles.floatingCardsContainer}>
+
+                                {floatingCards.map((card, index) => (
+                                    <div
+                                        key={`${card.name}-${index}`}
+                                        className={styles.floatingCard}
+                                        style={{
+                                            "--card-index": index,
+                                        }}
+                                    >
+
+                                        <span className={styles.floatingIcon}>
+                                            {card.icon}
+                                        </span>
+
+                                        <div>
+                                            <strong>{card.name}</strong>
+                                            <small>{card.category}</small>
+                                        </div>
+
+                                    </div>
+                                ))}
+
+                            </div>
+                        )}
+
                     </div>
+                )}
 
-                    {/* FLOATING TECHNOLOGY CARDS */}
-
-                    <div className={`${styles.floatingCard} ${styles.floatingJava}`}>
-                        <span className={styles.floatingIcon}>☕</span>
-
-                        <div>
-                            <strong>Java</strong>
-                            <small>Backend</small>
-                        </div>
-                    </div>
-
-                    <div className={`${styles.floatingCard} ${styles.floatingAI}`}>
-                        <span className={styles.floatingIcon}>✦</span>
-
-                        <div>
-                            <strong>AI & ML</strong>
-                            <small>Intelligence</small>
-                        </div>
-                    </div>
-
-                    <div className={`${styles.floatingCard} ${styles.floatingReact}`}>
-                        <span className={styles.floatingIcon}>⚛</span>
-
-                        <div>
-                            <strong>React</strong>
-                            <small>Frontend</small>
-                        </div>
-                    </div>
-
-                </div>
             </div>
         </section>
     );

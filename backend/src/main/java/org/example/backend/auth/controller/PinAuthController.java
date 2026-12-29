@@ -1,5 +1,6 @@
-
 package org.example.backend.auth.controller;
+
+import lombok.RequiredArgsConstructor;
 
 import org.example.backend.auth.dto.AuthResponseDTO;
 import org.example.backend.auth.dto.PinAuthRequestDTO;
@@ -7,38 +8,27 @@ import org.example.backend.auth.service.PinAuthService;
 import org.example.backend.auth.util.JwtUtils;
 import org.example.backend.register.entity.Users;
 
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-@RequestMapping("/api/tea-shop/auth")
-@CrossOrigin(origins = {
-        "http://localhost:5173",
-        "http://127.0.0.1:5173"
-})
+@RequestMapping("/api/zaheer-portfolio/auth")
+@RequiredArgsConstructor
 public class PinAuthController {
 
     private final PinAuthService pinAuthService;
     private final JwtUtils jwtUtils;
 
-    public PinAuthController(
-            PinAuthService pinAuthService,
-            JwtUtils jwtUtils) {
-
-        this.pinAuthService = pinAuthService;
-        this.jwtUtils = jwtUtils;
-    }
-
+    // PHONE + PIN LOGIN
     @PostMapping("/pin-auth")
-    public AuthResponseDTO generateToken(
-            @RequestBody PinAuthRequestDTO pinAuthRequestDTO) {
+    public ResponseEntity<AuthResponseDTO> loginWithPin(
+            @RequestBody PinAuthRequestDTO request
+    ) {
 
-        Users user =
-                pinAuthService.authenticateWithPin(pinAuthRequestDTO);
+        Users user = pinAuthService.authenticateWithPin(request);
 
         String token = jwtUtils.generateToken(user.getId());
 
-        String role = user.getRole().name();
-
-        return new AuthResponseDTO(token, role);
+        return ResponseEntity.ok(new AuthResponseDTO(token));
     }
 }

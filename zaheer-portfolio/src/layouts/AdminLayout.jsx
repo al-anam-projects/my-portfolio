@@ -1,33 +1,25 @@
 
 import { Outlet, useNavigate } from "react-router-dom";
-import { useState } from "react";
 
 import Sidebar from "../components/admin/Sidebar/Sidebar";
 import Topbar from "../components/admin/Topbar/Topbar";
+import authService from "../services/authService";
+
 import styles from "./AdminLayout.module.css";
 
 function AdminLayout() {
     const navigate = useNavigate();
-    const [collapsed, setCollapsed] = useState(false);
 
     const handleLogout = () => {
-        localStorage.removeItem("adminToken");
+        authService.logout();
         navigate("/admin/login", { replace: true });
     };
 
     return (
         <div className={styles.adminLayout}>
-            <Sidebar
-                collapsed={collapsed}
-                onToggleCollapse={() => setCollapsed((value) => !value)}
-                onLogout={handleLogout}
-            />
+            <Sidebar onLogout={handleLogout} />
 
-            <div
-                className={`${styles.mainArea} ${
-                    collapsed ? styles.mainAreaCollapsed : ""
-                }`}
-            >
+            <div className={styles.mainArea}>
                 <Topbar />
 
                 <main className={styles.pageContent}>

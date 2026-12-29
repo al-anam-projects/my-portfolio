@@ -1,0 +1,924 @@
+
+.page {
+    width: 100%;
+    min-height: 100%;
+    padding: 28px;
+    color: var(--text-primary, #20242c);
+}
+
+.container {
+    width: 100%;
+    max-width: 1250px;
+    margin: 0 auto;
+}
+
+/* =========================================
+   PAGE HEADER
+========================================= */
+
+.pageHeader {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 30px;
+}
+
+.eyebrow,
+.formEyebrow {
+    display: inline-block;
+    margin-bottom: 10px;
+    color: var(--accent, #b58b45);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.8px;
+}
+
+.pageTitle {
+    margin: 0;
+    font-size: clamp(25px, 3vw, 34px);
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.pageTitle > span {
+    color: var(--accent, #b58b45);
+}
+
+.pageDescription {
+    margin: 10px 0 0;
+    color: var(--text-secondary, #777d88);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* =========================================
+   BUTTONS
+========================================= */
+
+.addButton,
+.saveButton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 44px;
+    padding: 0 19px;
+    border: 1px solid var(--accent, #b58b45);
+    border-radius: 9px;
+    background: var(--accent, #b58b45);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s ease;
+    white-space: nowrap;
+}
+
+.addButton:hover,
+.saveButton:hover {
+    filter: brightness(0.93);
+    transform: translateY(-1px);
+}
+
+.addButton > span {
+    font-size: 20px;
+    line-height: 1;
+}
+
+.cancelButton,
+.refreshButton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 42px;
+    padding: 0 16px;
+    border: 1px solid var(--border-color, #e3e5e9);
+    border-radius: 8px;
+    background: var(--surface, #fff);
+    color: var(--text-primary, #20242c);
+    font-size: 13px;
+    font-weight: 650;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.cancelButton:hover,
+.refreshButton:hover {
+    border-color: var(--accent, #b58b45);
+}
+
+.saveButton:disabled,
+.cancelButton:disabled,
+.refreshButton:disabled,
+.deleteButton:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+/* =========================================
+   ALERTS
+========================================= */
+
+.errorMessage,
+.successMessage {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 13px 15px;
+    margin-bottom: 18px;
+    border-radius: 9px;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.errorMessage {
+    border: 1px solid #efcaca;
+    background: #fff3f3;
+    color: #b42318;
+}
+
+.successMessage {
+    border: 1px solid #c5e6d0;
+    background: #effaf3;
+    color: #16723a;
+}
+
+.errorMessage > span,
+.successMessage > span {
+    font-weight: 800;
+}
+
+.errorMessage > button,
+.successMessage > button {
+    margin-left: auto;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font-size: 21px;
+    cursor: pointer;
+}
+
+/* =========================================
+   TABS
+========================================= */
+
+.tabs {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px;
+    margin-bottom: 22px;
+    border: 1px solid var(--border-color, #e5e7eb);
+    border-radius: 11px;
+    background: var(--surface, #fff);
+    width: fit-content;
+}
+
+.tab,
+.activeTab {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 42px;
+    padding: 0 19px;
+    border: 0;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.tab {
+    background: transparent;
+    color: var(--text-secondary, #777d88);
+}
+
+.tab:hover {
+    background: var(--accent-soft, #f7f0e4);
+    color: var(--text-primary, #20242c);
+}
+
+.activeTab {
+    background: var(--accent, #b58b45);
+    color: #fff;
+}
+
+.tabIcon {
+    font-size: 16px;
+}
+
+/* =========================================
+   STATISTICS
+========================================= */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+    margin-bottom: 28px;
+}
+
+.statCard {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 19px 20px;
+    border: 1px solid var(--border-color, #e5e7eb);
+    border-radius: 11px;
+    background: var(--surface, #fff);
+}
+
+.statLabel {
+    color: var(--text-muted, #9298a2);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+}
+
+.statCard > strong {
+    color: var(--text-primary, #20242c);
+    font-size: 27px;
+    font-weight: 800;
+}
+
+/* =========================================
+   FORM CARD
+========================================= */
+
+.formCard {
+    padding: 25px;
+    margin-bottom: 30px;
+    border: 1px solid var(--border-color, #e5e7eb);
+    border-radius: 13px;
+    background: var(--surface, #fff);
+    box-shadow: 0 5px 22px rgba(20, 25, 35, 0.035);
+}
+
+.formHeader {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 20px;
+    padding-bottom: 20px;
+    margin-bottom: 23px;
+    border-bottom: 1px solid var(--border-color, #e5e7eb);
+}
+
+.formHeader h2 {
+    margin: 0;
+    font-size: 21px;
+    font-weight: 800;
+}
+
+.formHeader p {
+    margin: 7px 0 0;
+    color: var(--text-secondary, #777d88);
+    font-size: 13px;
+}
+
+.formEyebrow {
+    margin-bottom: 7px;
+    font-size: 10px;
+}
+
+.closeButton {
+    width: 34px;
+    height: 34px;
+    border: 1px solid var(--border-color, #e5e7eb);
+    border-radius: 8px;
+    background: var(--surface, #fff);
+    color: var(--text-secondary, #777d88);
+    font-size: 22px;
+    cursor: pointer;
+}
+
+.closeButton:hover {
+    border-color: var(--accent, #b58b45);
+    color: var(--accent, #b58b45);
+}
+
+/* =========================================
+   FORM GRID
+========================================= */
+
+.formGrid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    min-width: 0;
+}
+
+.fullWidth {
+    grid-column: 1 / -1;
+}
+
+.field > label:not(.activeLabel) {
+    color: var(--text-primary, #303540);
+    font-size: 12px;
+    font-weight: 750;
+}
+
+.field > label > span {
+    margin-left: 4px;
+    color: #d34d4d;
+}
+
+.field input:not([type="checkbox"]),
+.field select,
+.field textarea {
+    width: 100%;
+    min-width: 0;
+    padding: 12px 13px;
+    border: 1px solid var(--border-color, #dfe2e7);
+    border-radius: 8px;
+    outline: none;
+    background: var(--page-bg, #fff);
+    color: var(--text-primary, #20242c);
+    font-family: inherit;
+    font-size: 13px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.field input:not([type="checkbox"]),
+.field select {
+    min-height: 43px;
+}
+
+.field textarea {
+    min-height: 100px;
+    resize: vertical;
+    line-height: 1.6;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+    border-color: var(--accent, #b58b45);
+    box-shadow: 0 0 0 3px var(--accent-soft, rgba(181, 139, 69, 0.12));
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+    color: var(--text-muted, #a0a5ae);
+}
+
+.field > small {
+    color: var(--text-muted, #9298a2);
+    font-size: 11px;
+}
+
+/* =========================================
+   ACTIVE CHECKBOX
+========================================= */
+
+.activeLabel {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 15px;
+    border: 1px solid var(--border-color, #e5e7eb);
+    border-radius: 9px;
+    cursor: pointer;
+}
+
+.activeLabel input {
+    width: 17px;
+    height: 17px;
+    accent-color: var(--accent, #b58b45);
+    cursor: pointer;
+}
+
+.activeLabel > span {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.activeLabel strong {
+    color: var(--text-primary, #20242c);
+    font-size: 13px;
+}
+
+.activeLabel small {
+    color: var(--text-secondary, #777d88);
+    font-size: 11px;
+}
+
+/* =========================================
+   FORM ACTIONS
+========================================= */
+
+.formActions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    padding-top: 23px;
+    margin-top: 23px;
+    border-top: 1px solid var(--border-color, #e5e7eb);
+}
+
+/* =========================================
+   RECORD LIST HEADER
+========================================= */
+
+.listHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    margin-bottom: 17px;
+}
+
+.listHeader h2 {
+    margin: 0;
+    color: var(--text-primary, #20242c);
+    font-size: 19px;
+    font-weight: 800;
+}
+
+.listHeader p {
+    margin: 6px 0 0;
+    color: var(--text-secondary, #777d88);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* =========================================
+   LOADING
+========================================= */
+
+.loadingState {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 13px;
+    min-height: 220px;
+    border: 1px solid var(--border-color, #e5e7eb);
+    border-radius: 12px;
+    background: var(--surface, #fff);
+}
+
+.loadingState p {
+    margin: 0;
+    color: var(--text-secondary, #777d88);
+    font-size: 13px;
+}
+
+.spinner {
+    width: 27px;
+    height: 27px;
+    border: 3px solid var(--border-color, #e5e7eb);
+    border-top-color: var(--accent, #b58b45);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* =========================================
+   EMPTY STATE
+========================================= */
+
+.emptyState {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 270px;
+    padding: 30px 20px;
+    border: 1px dashed var(--border-color, #dfe2e7);
+    border-radius: 12px;
+    background: var(--surface, #fff);
+    text-align: center;
+}
+
+.emptyIcon {
+    margin-bottom: 13px;
+    font-size: 34px;
+}
+
+.emptyState h3 {
+    margin: 0;
+    color: var(--text-primary, #20242c);
+    font-size: 17px;
+}
+
+.emptyState p {
+    margin: 8px 0 20px;
+    color: var(--text-secondary, #777d88);
+    font-size: 13px;
+}
+
+/* =========================================
+   RECORD CARDS
+========================================= */
+
+.recordList {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.recordCard {
+    padding: 22px;
+    border: 1px solid var(--border-color, #e5e7eb);
+    border-radius: 12px;
+    background: var(--surface, #fff);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.recordCard:hover {
+    border-color: var(--accent, #b58b45);
+    box-shadow: 0 5px 20px rgba(20, 25, 35, 0.035);
+}
+
+.recordTop {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+}
+
+.recordIcon {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 47px;
+    height: 47px;
+    border: 1px solid var(--border-color, #e5e7eb);
+    border-radius: 11px;
+    background: var(--accent-soft, #f8f3e9);
+    font-size: 22px;
+}
+
+.recordMain {
+    flex: 1;
+    min-width: 0;
+}
+
+.recordTitleRow {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.recordTitleRow h3 {
+    margin: 0;
+    color: var(--text-primary, #20242c);
+    font-size: 16px;
+    font-weight: 800;
+    line-height: 1.5;
+}
+
+.activeBadge,
+.inactiveBadge {
+    display: inline-flex;
+    align-items: center;
+    min-height: 22px;
+    padding: 0 9px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 750;
+}
+
+.activeBadge {
+    background: #e8f7ee;
+    color: #22834b;
+}
+
+.inactiveBadge {
+    background: #f0f1f3;
+    color: #737985;
+}
+
+.specialization {
+    margin: 5px 0;
+    color: var(--accent, #b58b45);
+    font-size: 12px;
+    font-weight: 650;
+}
+
+.recordMain h4 {
+    margin: 5px 0 0;
+    color: var(--text-secondary, #777d88);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.recordActions {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.editButton,
+.deleteButton {
+    min-height: 34px;
+    padding: 0 12px;
+    border: 1px solid var(--border-color, #e5e7eb);
+    border-radius: 7px;
+    background: var(--surface, #fff);
+    font-size: 11px;
+    font-weight: 750;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.editButton {
+    color: var(--text-primary, #20242c);
+}
+
+.editButton:hover {
+    border-color: var(--accent, #b58b45);
+    color: var(--accent, #b58b45);
+}
+
+.deleteButton {
+    border-color: #f0d1d1;
+    color: #c43c3c;
+}
+
+.deleteButton:hover {
+    background: #fff3f3;
+}
+
+/* =========================================
+   RECORD META
+========================================= */
+
+.recordMeta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 22px;
+    padding: 15px 0;
+    margin-top: 17px;
+    border-top: 1px solid var(--border-color, #e5e7eb);
+    border-bottom: 1px solid var(--border-color, #e5e7eb);
+}
+
+.recordMeta span {
+    color: var(--text-secondary, #777d88);
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.recordMeta strong {
+    color: var(--text-primary, #303540);
+    font-weight: 750;
+}
+
+/* =========================================
+   DESCRIPTION
+========================================= */
+
+.recordDescription {
+    margin: 16px 0 0;
+    color: var(--text-secondary, #777d88);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+/* =========================================
+   DETAILS / TAGS
+========================================= */
+
+.recordDetails {
+    margin-top: 17px;
+}
+
+.recordDetails h5 {
+    margin: 0 0 11px;
+    color: var(--text-primary, #303540);
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.detailTags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+.detailTags span {
+    display: inline-flex;
+    align-items: center;
+    min-height: 27px;
+    padding: 4px 10px;
+    border: 1px solid var(--border-color, #e5e7eb);
+    border-radius: 6px;
+    background: var(--page-bg, #f8f9fa);
+    color: var(--text-secondary, #656b75);
+    font-size: 10px;
+    font-weight: 600;
+}
+
+/* =========================================
+   CREDENTIAL
+========================================= */
+
+.credential {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 22px;
+    margin-top: 17px;
+    font-size: 11px;
+}
+
+.credential span {
+    color: var(--text-secondary, #777d88);
+}
+
+.credential strong {
+    color: var(--text-primary, #303540);
+}
+
+.credential a {
+    color: var(--accent, #b58b45);
+    font-weight: 750;
+    text-decoration: none;
+}
+
+.credential a:hover {
+    text-decoration: underline;
+}
+
+/* =========================================
+   RECORD FOOTER
+========================================= */
+
+.recordFooter {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding-top: 13px;
+    margin-top: 17px;
+    border-top: 1px solid var(--border-color, #e5e7eb);
+    color: var(--text-muted, #9298a2);
+    font-size: 10px;
+    font-weight: 650;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 900px) {
+    .page {
+        padding: 22px;
+    }
+
+    .recordTop {
+        flex-wrap: wrap;
+    }
+
+    .recordActions {
+        width: 100%;
+        padding-left: 62px;
+    }
+}
+
+@media (max-width: 650px) {
+    .page {
+        padding: 17px;
+    }
+
+    .pageHeader {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 17px;
+    }
+
+    .pageHeader > .addButton {
+        width: 100%;
+    }
+
+    .tabs {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        width: 100%;
+    }
+
+    .tab,
+    .activeTab {
+        padding: 0 9px;
+        font-size: 12px;
+    }
+
+    .stats {
+        gap: 9px;
+    }
+
+    .statCard {
+        padding: 14px 12px;
+    }
+
+    .statLabel {
+        font-size: 9px;
+        letter-spacing: 0.6px;
+    }
+
+    .statCard > strong {
+        font-size: 23px;
+    }
+
+    .formCard {
+        padding: 18px;
+    }
+
+    .formGrid {
+        grid-template-columns: 1fr;
+        gap: 17px;
+    }
+
+    .fullWidth {
+        grid-column: auto;
+    }
+
+    .formActions {
+        flex-direction: column-reverse;
+    }
+
+    .formActions button {
+        width: 100%;
+    }
+
+    .listHeader {
+        align-items: flex-start;
+    }
+
+    .recordCard {
+        padding: 17px;
+    }
+
+    .recordTop {
+        gap: 11px;
+    }
+
+    .recordIcon {
+        width: 40px;
+        height: 40px;
+        font-size: 19px;
+    }
+
+    .recordTitleRow h3 {
+        font-size: 14px;
+    }
+
+    .recordActions {
+        padding-left: 51px;
+    }
+
+    .recordMeta {
+        gap: 8px 14px;
+    }
+}
+
+@media (max-width: 400px) {
+    .page {
+        padding: 12px;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    .statCard {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .recordActions {
+        padding-left: 0;
+    }
+
+    .recordFooter {
+        flex-direction: column;
+        gap: 6px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .page *,
+    .page *::before,
+    .page *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}

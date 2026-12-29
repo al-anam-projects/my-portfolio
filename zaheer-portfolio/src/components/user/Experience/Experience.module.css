@@ -249,6 +249,7 @@
 
 .roleInformation {
     min-width: 0;
+    flex: 1;
 }
 
 .employmentType {
@@ -297,13 +298,19 @@
 ========================================= */
 
 .metaInformation {
+    min-width: 0;
+
     display: flex;
     flex-direction: column;
+    align-items: flex-start;
     gap: 12px;
+
     padding-top: 5px;
 }
 
 .metaItem {
+    min-width: 0;
+
     display: flex;
     align-items: center;
     gap: 9px;
@@ -311,6 +318,12 @@
     color: var(--text-secondary);
     font-size: 11px;
     font-weight: 700;
+}
+
+.metaItem > span:last-child {
+    min-width: 0;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
 }
 
 .metaIcon {
@@ -523,6 +536,10 @@
     .role {
         font-size: 23px;
     }
+
+    .metaInformation {
+        max-width: 45%;
+    }
 }
 
 /* =========================================
@@ -628,6 +645,10 @@
         gap: 17px;
     }
 
+    .roleInformation {
+        width: 100%;
+    }
+
     .employmentType {
         padding: 6px 8px;
         font-size: 9px;
@@ -646,8 +667,10 @@
 
     .metaInformation {
         width: 100%;
+        max-width: 100%;
         flex-direction: row;
         flex-wrap: wrap;
+        align-items: center;
         gap: 10px 15px;
     }
 
@@ -791,6 +814,11 @@
 
     .metaItem {
         font-size: 8px;
+    }
+
+    .metaIcon {
+        width: 21px;
+        height: 21px;
     }
 
     .responsibilityItem p {
