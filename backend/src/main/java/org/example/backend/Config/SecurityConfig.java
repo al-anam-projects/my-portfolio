@@ -66,12 +66,14 @@ public class SecurityConfig {
 
         CorsConfiguration config = new CorsConfiguration();
 
+        // Allowed frontend origins
         config.setAllowedOrigins(List.of(
                 "http://localhost:5173",
                 "http://127.0.0.1:5173",
-                "https://my-portfolio-8z0z.onrender.com"
+                "https://zaheer-portfolio-one.vercel.app"
         ));
 
+        // Allowed HTTP methods
         config.setAllowedMethods(List.of(
                 "GET",
                 "POST",
@@ -81,13 +83,19 @@ public class SecurityConfig {
                 "OPTIONS"
         ));
 
+        // Allowed request headers
         config.setAllowedHeaders(List.of(
                 "Authorization",
                 "Content-Type",
-                "Accept"
+                "Accept",
+                "Origin",
+                "X-Requested-With"
         ));
 
-        config.setExposedHeaders(List.of("Authorization"));
+        // Exposed response headers
+        config.setExposedHeaders(List.of(
+                "Authorization"
+        ));
 
         config.setAllowCredentials(true);
 
@@ -111,21 +119,25 @@ public class SecurityConfig {
     ) throws Exception {
 
         http
+                // CORS
                 .cors(cors ->
                         cors.configurationSource(corsConfigurationSource())
                 )
 
+                // CSRF
                 .csrf(AbstractHttpConfigurer::disable)
 
+                // Session management
                 .sessionManagement(session ->
                         session.sessionCreationPolicy(
                                 SessionCreationPolicy.STATELESS
                         )
                 )
 
+                // Authorization rules
                 .authorizeHttpRequests(auth -> auth
 
-                        // Allow CORS preflight requests
+                        // Allow preflight requests
                         .requestMatchers(
                                 HttpMethod.OPTIONS,
                                 "/**"
@@ -153,11 +165,14 @@ public class SecurityConfig {
                                 "/api/zaheer-portfolio/about"
                         ).permitAll()
 
-                        // Everything else requires authentication
+                        // All remaining APIs require authentication
                         .anyRequest().authenticated()
                 );
 
+        // =====================================
         // JWT FILTER
+        // =====================================
+
         http.addFilterBefore(
                 jwtFilter,
                 UsernamePasswordAuthenticationFilter.class
