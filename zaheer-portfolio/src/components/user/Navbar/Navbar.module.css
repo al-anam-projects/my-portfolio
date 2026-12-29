@@ -1,4 +1,3 @@
-
 /* =========================================
    MZH PREMIUM FIXED NAVBAR
    Desktop / Laptop / Tablet / Mobile
@@ -98,13 +97,6 @@
     display: flex;
     flex-direction: column;
     gap: 7px;
-}
-
-.brandName {
-    color: var(--text-primary);
-    font-size: 14px;
-    font-weight: 850;
-    white-space: nowrap;
 }
 
 .brandCaption {
@@ -363,10 +355,6 @@
         font-size: 13px;
     }
 
-    .brandName {
-        font-size: 11px;
-    }
-
     .brandCaption {
         font-size: 7px;
         letter-spacing: 0.8px;
@@ -431,10 +419,6 @@
     .brandLogo {
         width: 45px;
         height: 45px;
-    }
-
-    .brandName {
-        font-size: 12px;
     }
 
     .brandCaption {
@@ -639,10 +623,6 @@
         border-radius: 12px;
     }
 
-    .brandName {
-        font-size: 11px;
-    }
-
     .brandCaption {
         font-size: 6px;
         letter-spacing: 0.8px;
@@ -698,13 +678,6 @@
 
     .brandInfo {
         min-width: 0;
-    }
-
-    .brandName {
-        max-width: 230px;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        font-size: 10px;
     }
 
     .brandCaption {
@@ -774,11 +747,6 @@
         font-size: 11px;
     }
 
-    .brandName {
-        max-width: 190px;
-        font-size: 10px;
-    }
-
     .brandCaption {
         font-size: 5.5px;
         letter-spacing: 0.5px;
@@ -828,11 +796,6 @@
         height: 35px;
         border-radius: 10px;
         font-size: 10px;
-    }
-
-    .brandName {
-        max-width: 155px;
-        font-size: 9px;
     }
 
     .brandCaption {
@@ -924,11 +887,6 @@
         min-width: 0;
     }
 
-    .brandName {
-        max-width: 135px;
-        font-size: 8.5px;
-    }
-
     .brandCaption {
         font-size: 4.7px;
         letter-spacing: 0.25px;
@@ -992,11 +950,6 @@
 @media (max-width: 340px) {
     .brandCaption {
         display: none;
-    }
-
-    .brandName {
-        max-width: 125px;
-        font-size: 8px;
     }
 
     .navbar,
