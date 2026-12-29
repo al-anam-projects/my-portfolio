@@ -19,8 +19,14 @@ import org.springframework.web.filter.OncePerRequestFilter;
 
 import java.io.IOException;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
 @Component
 public class JwtFilter extends OncePerRequestFilter {
+
+    private static final Logger logger =
+            LoggerFactory.getLogger(JwtFilter.class);
 
     private final JwtUtils jwtUtils;
     private final UserDetailService userDetailService;
@@ -39,7 +45,6 @@ public class JwtFilter extends OncePerRequestFilter {
 
     @Override
     protected boolean shouldNotFilter(HttpServletRequest request) {
-
         return "OPTIONS".equalsIgnoreCase(request.getMethod());
     }
 
@@ -56,9 +61,7 @@ public class JwtFilter extends OncePerRequestFilter {
 
         String authHeader = request.getHeader("Authorization");
 
-        // No token: continue as an unauthenticated request.
         if (authHeader == null || !authHeader.startsWith("Bearer ")) {
-
             filterChain.doFilter(request, response);
             return;
         }
@@ -69,20 +72,16 @@ public class JwtFilter extends OncePerRequestFilter {
 
             if (SecurityContextHolder.getContext().getAuthentication() == null) {
 
-                // Check token expiration.
                 if (jwtUtils.isTokenExpired(token)) {
-
                     SecurityContextHolder.clearContext();
 
                     filterChain.doFilter(request, response);
                     return;
                 }
 
-                // Only portfolio tokens are accepted.
                 String accountType = jwtUtils.extractAccountType(token);
 
                 if (!"ADMIN".equals(accountType)) {
-
                     SecurityContextHolder.clearContext();
 
                     filterChain.doFilter(request, response);
@@ -95,6 +94,12 @@ public class JwtFilter extends OncePerRequestFilter {
         } catch (Exception e) {
 
             SecurityContextHolder.clearContext();
+
+            logger.warn(
+                    "JWT authentication failed for request {}: {}",
+                    request.getRequestURI(),
+                    e.getMessage()
+            );
         }
 
         filterChain.doFilter(request, response);
@@ -109,7 +114,6 @@ public class JwtFilter extends OncePerRequestFilter {
             HttpServletRequest request
     ) {
 
-        // Validate JWT and verify that the user still exists.
         if (!jwtUtils.validation(token)) {
             return;
         }

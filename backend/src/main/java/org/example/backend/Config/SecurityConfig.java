@@ -66,14 +66,12 @@ public class SecurityConfig {
 
         CorsConfiguration config = new CorsConfiguration();
 
-        // Allowed frontend origins
         config.setAllowedOrigins(List.of(
                 "http://localhost:5173",
                 "http://127.0.0.1:5173",
                 "https://zaheer-portfolio-one.vercel.app"
         ));
 
-        // Allowed HTTP methods
         config.setAllowedMethods(List.of(
                 "GET",
                 "POST",
@@ -83,7 +81,6 @@ public class SecurityConfig {
                 "OPTIONS"
         ));
 
-        // Allowed request headers
         config.setAllowedHeaders(List.of(
                 "Authorization",
                 "Content-Type",
@@ -92,13 +89,11 @@ public class SecurityConfig {
                 "X-Requested-With"
         ));
 
-        // Exposed response headers
         config.setExposedHeaders(List.of(
                 "Authorization"
         ));
 
         config.setAllowCredentials(true);
-
         config.setMaxAge(3600L);
 
         UrlBasedCorsConfigurationSource source =
@@ -163,6 +158,13 @@ public class SecurityConfig {
                         .requestMatchers(
                                 HttpMethod.GET,
                                 "/api/zaheer-portfolio/about"
+                        ).permitAll()
+
+                        // Public Projects APIs
+                        .requestMatchers(
+                                HttpMethod.GET,
+                                "/api/zaheer-portfolio/projects",
+                                "/api/zaheer-portfolio/projects/**"
                         ).permitAll()
 
                         // All remaining APIs require authentication
