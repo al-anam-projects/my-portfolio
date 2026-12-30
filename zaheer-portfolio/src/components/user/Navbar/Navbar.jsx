@@ -244,7 +244,7 @@ function Navbar() {
                 </div>
 
                 <a
-                    href="/resume.pdf"
+                    href="/mohammed_zaheer_hussain_resume.pdf"
                     download
                     className={styles.mobileResume}
                     tabIndex={menuOpen ? 0 : -1}
