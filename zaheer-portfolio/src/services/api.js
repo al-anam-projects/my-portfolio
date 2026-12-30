@@ -17,7 +17,7 @@ const api = axios.create({
 // PUBLIC API ENDPOINTS
 // ============================================
 
-const publicEndpoints = [
+const publicEndpoints = new Set([
     "/contact",
     "/experiences",
     "/projects",
@@ -25,7 +25,9 @@ const publicEndpoints = [
     "/education",
     "/certifications",
     "/services",
-];
+    "/hero",
+    "/about",
+]);
 
 // ============================================
 // CHECK PUBLIC REQUEST
@@ -35,15 +37,10 @@ const isPublicRequest = (url = "") => {
 
     const cleanUrl = url
         .split("?")[0]
-        .replace(/\/+$/, "");
+        .split("#")[0]
+        .replace(/\/+$/, "") || "/";
 
-    return publicEndpoints.some((endpoint) => {
-
-        return (
-            cleanUrl === endpoint ||
-            cleanUrl.endsWith(endpoint)
-        );
-    });
+    return publicEndpoints.has(cleanUrl);
 };
 
 // ============================================
@@ -66,21 +63,9 @@ api.interceptors.request.use(
 
         if (publicRequest) {
 
-            // Do not attach admin JWT
+            // Never attach admin JWT to public APIs
             delete config.headers.Authorization;
             delete config.headers.authorization;
-
-            // Prevent stale cached GET responses
-            if (
-                config.method?.toLowerCase() === "get"
-            ) {
-
-                config.headers["Cache-Control"] =
-                    "no-cache, no-store, must-revalidate";
-
-                config.headers.Pragma = "no-cache";
-                config.headers.Expires = "0";
-            }
 
         } else {
 
@@ -93,9 +78,7 @@ api.interceptors.request.use(
                 sessionStorage.getItem("mzh-token");
 
             if (token) {
-
-                config.headers.Authorization =
-                    `Bearer ${token}`;
+                config.headers.Authorization = `Bearer ${token}`;
             }
         }
 
@@ -105,22 +88,19 @@ api.interceptors.request.use(
 
         if (config.data instanceof FormData) {
 
-            // Browser automatically generates multipart boundary
+            // Browser generates multipart boundary
             delete config.headers["Content-Type"];
             delete config.headers["content-type"];
 
         } else if (config.data !== undefined) {
 
-            config.headers["Content-Type"] =
-                "application/json";
+            config.headers["Content-Type"] = "application/json";
         }
 
         return config;
     },
 
-    (error) => {
-        return Promise.reject(error);
-    }
+    (error) => Promise.reject(error)
 );
 
 // ============================================
@@ -129,9 +109,7 @@ api.interceptors.request.use(
 
 api.interceptors.response.use(
 
-    (response) => {
-        return response;
-    },
+    (response) => response,
 
     (error) => {
 
@@ -141,7 +119,6 @@ api.interceptors.response.use(
 
         if (error.response?.status === 401) {
 
-            // Clear expired authentication data
             localStorage.removeItem("mzh-token");
             sessionStorage.removeItem("mzh-token");
 
@@ -153,7 +130,6 @@ api.interceptors.response.use(
                 window.location.pathname.startsWith("/admin") &&
                 window.location.pathname !== "/admin/login"
             ) {
-
                 window.location.href = "/admin/login";
             }
         }
