@@ -66,12 +66,14 @@ public class SecurityConfig {
 
         CorsConfiguration config = new CorsConfiguration();
 
+        // Allowed frontend origins
         config.setAllowedOrigins(List.of(
                 "http://localhost:5173",
                 "http://127.0.0.1:5173",
                 "https://zaheer-portfolio-one.vercel.app"
         ));
 
+        // Allowed HTTP methods
         config.setAllowedMethods(List.of(
                 "GET",
                 "POST",
@@ -81,6 +83,7 @@ public class SecurityConfig {
                 "OPTIONS"
         ));
 
+        // Allowed request headers
         config.setAllowedHeaders(List.of(
                 "Authorization",
                 "Content-Type",
@@ -89,11 +92,13 @@ public class SecurityConfig {
                 "X-Requested-With"
         ));
 
+        // Headers exposed to frontend
         config.setExposedHeaders(List.of(
                 "Authorization"
         ));
 
         config.setAllowCredentials(true);
+
         config.setMaxAge(3600L);
 
         UrlBasedCorsConfigurationSource source =
@@ -135,7 +140,7 @@ public class SecurityConfig {
                 // Authorization rules
                 .authorizeHttpRequests(auth -> auth
 
-                        // Allow preflight requests
+                        // Allow CORS preflight requests
                         .requestMatchers(
                                 HttpMethod.OPTIONS,
                                 "/**"
@@ -144,33 +149,47 @@ public class SecurityConfig {
                         // Error endpoint
                         .requestMatchers("/error").permitAll()
 
-                        // Public authentication APIs
+                        // =====================================
+                        // PUBLIC AUTHENTICATION APIs
+                        // =====================================
+
                         .requestMatchers(
                                 HttpMethod.POST,
                                 "/api/zaheer-portfolio/auth/login",
                                 "/api/zaheer-portfolio/auth/pin-auth"
                         ).permitAll()
 
-                        // Public Hero API
-                        .requestMatchers(
-                                HttpMethod.GET,
-                                "/api/zaheer-portfolio/hero"
-                        ).permitAll()
+                        // =====================================
+                        // PUBLIC PORTFOLIO GET APIs
+                        // =====================================
 
-                        // Public About API
                         .requestMatchers(
                                 HttpMethod.GET,
-                                "/api/zaheer-portfolio/about"
-                        ).permitAll()
 
-                        // Public Projects APIs
-                        .requestMatchers(
-                                HttpMethod.GET,
+                                "/api/zaheer-portfolio/hero",
+                                "/api/zaheer-portfolio/about",
+                                "/api/zaheer-portfolio/skills",
+                                "/api/zaheer-portfolio/experiences",
+                                "/api/zaheer-portfolio/education",
+                                "/api/zaheer-portfolio/certifications",
+                                "/api/zaheer-portfolio/services",
+
                                 "/api/zaheer-portfolio/projects",
-                                "/api/zaheer-portfolio/projects/**"
+                                "/api/zaheer-portfolio/projects/**",
+
+                                "/api/zaheer-portfolio/contact"
                         ).permitAll()
 
-                        // All remaining APIs require authentication
+                        // Public contact form submission
+                        .requestMatchers(
+                                HttpMethod.POST,
+                                "/api/zaheer-portfolio/contact"
+                        ).permitAll()
+
+                        // =====================================
+                        // ALL REMAINING APIs REQUIRE AUTH
+                        // =====================================
+
                         .anyRequest().authenticated()
                 );
 
