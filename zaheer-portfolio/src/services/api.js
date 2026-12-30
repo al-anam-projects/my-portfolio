@@ -1,6 +1,10 @@
 
 import axios from "axios";
 
+// ============================================
+// AXIOS INSTANCE
+// ============================================
+
 const api = axios.create({
     baseURL: import.meta.env.VITE_API_BASE_URL,
     headers: {
@@ -9,9 +13,9 @@ const api = axios.create({
     timeout: 20000,
 });
 
-// =========================================
+// ============================================
 // PUBLIC API ENDPOINTS
-// =========================================
+// ============================================
 
 const publicEndpoints = [
     "/contact",
@@ -23,15 +27,18 @@ const publicEndpoints = [
     "/services",
 ];
 
-// =========================================
+// ============================================
 // CHECK PUBLIC REQUEST
-// =========================================
+// ============================================
 
 const isPublicRequest = (url = "") => {
 
-    const cleanUrl = url.split("?")[0].replace(/\/+$/, "");
+    const cleanUrl = url
+        .split("?")[0]
+        .replace(/\/+$/, "");
 
     return publicEndpoints.some((endpoint) => {
+
         return (
             cleanUrl === endpoint ||
             cleanUrl.endsWith(endpoint)
@@ -39,11 +46,12 @@ const isPublicRequest = (url = "") => {
     });
 };
 
-// =========================================
+// ============================================
 // REQUEST INTERCEPTOR
-// =========================================
+// ============================================
 
 api.interceptors.request.use(
+
     (config) => {
 
         config.headers = config.headers || {};
@@ -52,18 +60,20 @@ api.interceptors.request.use(
             config.url || ""
         );
 
-        // =====================================
-        // PUBLIC REQUEST CONFIGURATION
-        // =====================================
+        // ====================================
+        // PUBLIC API REQUESTS
+        // ====================================
 
         if (publicRequest) {
 
-            // Never send stored admin JWT
+            // Do not attach admin JWT
             delete config.headers.Authorization;
             delete config.headers.authorization;
 
-            // Avoid stale browser/proxy cached responses
-            if (config.method?.toLowerCase() === "get") {
+            // Prevent stale cached GET responses
+            if (
+                config.method?.toLowerCase() === "get"
+            ) {
 
                 config.headers["Cache-Control"] =
                     "no-cache, no-store, must-revalidate";
@@ -83,17 +93,19 @@ api.interceptors.request.use(
                 sessionStorage.getItem("mzh-token");
 
             if (token) {
+
                 config.headers.Authorization =
                     `Bearer ${token}`;
             }
         }
 
-        // =====================================
+        // ====================================
         // CONTENT TYPE HANDLING
-        // =====================================
+        // ====================================
 
         if (config.data instanceof FormData) {
 
+            // Browser automatically generates multipart boundary
             delete config.headers["Content-Type"];
             delete config.headers["content-type"];
 
@@ -106,22 +118,30 @@ api.interceptors.request.use(
         return config;
     },
 
-    (error) => Promise.reject(error)
+    (error) => {
+        return Promise.reject(error);
+    }
 );
 
-// =========================================
+// ============================================
 // RESPONSE INTERCEPTOR
-// =========================================
+// ============================================
 
 api.interceptors.response.use(
 
-    (response) => response,
+    (response) => {
+        return response;
+    },
 
     (error) => {
 
+        // ====================================
+        // UNAUTHORIZED RESPONSE
+        // ====================================
+
         if (error.response?.status === 401) {
 
-            // Clear authentication data
+            // Clear expired authentication data
             localStorage.removeItem("mzh-token");
             sessionStorage.removeItem("mzh-token");
 
@@ -141,5 +161,9 @@ api.interceptors.response.use(
         return Promise.reject(error);
     }
 );
+
+// ============================================
+// EXPORT
+// ============================================
 
 export default api;
