@@ -3,6 +3,9 @@ import { useEffect, useState } from "react";
 import { useTheme } from "../../../context/ThemeContext";
 import styles from "./Navbar.module.css";
 
+const RESUME_URL = "/mohammed_zaheer_hussain_resume.pdf";
+const RESUME_FILENAME = "Mohammed_Zaheer_Hussain_Resume.pdf";
+
 const navLinks = [
     { name: "Home", id: "home" },
     { name: "About", id: "about" },
@@ -54,6 +57,7 @@ function Navbar() {
     const [menuOpen, setMenuOpen] = useState(false);
     const [scrolled, setScrolled] = useState(false);
 
+    // SCROLL SECTION DETECTION
     useEffect(() => {
         const handleScroll = () => {
             setScrolled(window.scrollY > 20);
@@ -63,7 +67,10 @@ function Navbar() {
             navLinks.forEach(({ id }) => {
                 const section = document.getElementById(id);
 
-                if (section && section.getBoundingClientRect().top <= 180) {
+                if (
+                    section &&
+                    section.getBoundingClientRect().top <= 180
+                ) {
                     current = id;
                 }
             });
@@ -71,12 +78,18 @@ function Navbar() {
             setActiveSection(current);
         };
 
-        window.addEventListener("scroll", handleScroll, { passive: true });
+        window.addEventListener("scroll", handleScroll, {
+            passive: true,
+        });
+
         handleScroll();
 
-        return () => window.removeEventListener("scroll", handleScroll);
+        return () => {
+            window.removeEventListener("scroll", handleScroll);
+        };
     }, []);
 
+    // PREVENT BACKGROUND SCROLL WHEN MOBILE MENU IS OPEN
     useEffect(() => {
         document.body.style.overflow = menuOpen ? "hidden" : "";
 
@@ -85,6 +98,7 @@ function Navbar() {
         };
     }, [menuOpen]);
 
+    // NAVIGATION
     const navigateTo = (id) => {
         document.getElementById(id)?.scrollIntoView({
             behavior: "smooth",
@@ -92,6 +106,11 @@ function Navbar() {
         });
 
         setActiveSection(id);
+        setMenuOpen(false);
+    };
+
+    // CLOSE MOBILE MENU
+    const closeMenu = () => {
         setMenuOpen(false);
     };
 
@@ -111,7 +130,9 @@ function Navbar() {
                         onClick={() => navigateTo("home")}
                         aria-label="Go to homepage"
                     >
-                        <span className={styles.brandLogo}>MZH</span>
+                        <span className={styles.brandLogo}>
+                            MZH
+                        </span>
 
                         <span className={styles.brandInfo}>
                             <span className={styles.brandCaption}>
@@ -152,6 +173,8 @@ function Navbar() {
 
                     {/* ACTIONS */}
                     <div className={styles.actions}>
+
+                        {/* THEME TOGGLE */}
                         <button
                             type="button"
                             className={styles.themeButton}
@@ -162,26 +185,37 @@ function Navbar() {
                             title="Change theme"
                         >
                             <span className={styles.themeIcon}>
-                                {theme === "dark" ? <SunIcon /> : <MoonIcon />}
+                                {theme === "dark" ? (
+                                    <SunIcon />
+                                ) : (
+                                    <MoonIcon />
+                                )}
                             </span>
                         </button>
 
+                        {/* DESKTOP RESUME DOWNLOAD */}
                         <a
-                            href="/resume.pdf"
-                            download
+                            href={RESUME_URL}
+                            download={RESUME_FILENAME}
                             className={styles.resumeButton}
                         >
                             Download CV
                         </a>
 
+                        {/* MOBILE MENU BUTTON */}
                         <button
                             type="button"
                             className={`${styles.menuButton} ${
                                 menuOpen ? styles.menuButtonActive : ""
                             }`}
-                            onClick={() => setMenuOpen((open) => !open)}
-                            aria-label={menuOpen ? "Close menu" : "Open menu"}
+                            onClick={() =>
+                                setMenuOpen((open) => !open)
+                            }
+                            aria-label={
+                                menuOpen ? "Close menu" : "Open menu"
+                            }
                             aria-expanded={menuOpen}
+                            aria-controls="mobile-navigation"
                         >
                             <span></span>
                             <span></span>
@@ -195,28 +229,37 @@ function Navbar() {
                 <button
                     type="button"
                     className={styles.backdrop}
-                    onClick={() => setMenuOpen(false)}
+                    onClick={closeMenu}
                     aria-label="Close navigation menu"
                 />
             )}
 
             {/* MOBILE MENU */}
             <nav
+                id="mobile-navigation"
                 className={`${styles.mobileMenu} ${
                     menuOpen ? styles.mobileMenuOpen : ""
                 }`}
                 aria-label="Mobile navigation"
                 aria-hidden={!menuOpen}
+                inert={!menuOpen}
             >
+                {/* MOBILE HEADER */}
                 <div className={styles.mobileHeader}>
                     <div>
-                        <span className={styles.mobileEyebrow}>EXPLORE</span>
+                        <span className={styles.mobileEyebrow}>
+                            EXPLORE
+                        </span>
+
                         <h3>Navigation</h3>
                     </div>
 
-                    <span className={styles.mobileBrandMark}>MZH</span>
+                    <span className={styles.mobileBrandMark}>
+                        MZH
+                    </span>
                 </div>
 
+                {/* MOBILE LINKS */}
                 <div className={styles.mobileLinks}>
                     {navLinks.map((link, index) => (
                         <button
@@ -229,6 +272,11 @@ function Navbar() {
                                     : ""
                             }`}
                             tabIndex={menuOpen ? 0 : -1}
+                            aria-current={
+                                activeSection === link.id
+                                    ? "location"
+                                    : undefined
+                            }
                         >
                             <span className={styles.mobileNumber}>
                                 {String(index + 1).padStart(2, "0")}
@@ -243,16 +291,18 @@ function Navbar() {
                     ))}
                 </div>
 
+                {/* MOBILE RESUME DOWNLOAD */}
                 <a
-                    href="/mohammed_zaheer_hussain_resume.pdf"
-                    download
+                    href={RESUME_URL}
+                    download={RESUME_FILENAME}
                     className={styles.mobileResume}
                     tabIndex={menuOpen ? 0 : -1}
-                    onClick={() => setMenuOpen(false)}
+                    onClick={closeMenu}
                 >
                     Download My Resume
                 </a>
 
+                {/* MOBILE FOOTER */}
                 <p className={styles.mobileFooter}>
                     SOFTWARE DEVELOPER · AI ENGINEER
                 </p>
