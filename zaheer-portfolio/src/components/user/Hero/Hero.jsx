@@ -5,6 +5,13 @@ import { getPublicHero } from "../../../services/heroService";
 import styles from "./Hero.module.css";
 
 // =========================================
+// RESUME CONFIGURATION
+// =========================================
+
+const RESUME_URL = "/mohammed_zaheer_hussain_resume.pdf";
+const RESUME_FILENAME = "Mohammed_Zaheer_Hussain_Resume.pdf";
+
+// =========================================
 // DEFAULT HERO DATA
 // =========================================
 
@@ -28,7 +35,7 @@ const defaultData = {
     primaryButtonLink: "#projects",
 
     secondaryButtonText: "Download Resume",
-    secondaryButtonLink: "/resume.pdf",
+    secondaryButtonLink: RESUME_URL,
 
     github: "https://github.com/YOUR_USERNAME",
     linkedin: "https://www.linkedin.com/in/YOUR_USERNAME/",
@@ -236,6 +243,8 @@ function Hero() {
 
                     <div className={styles.actions}>
 
+                        {/* PRIMARY BUTTON */}
+
                         {heroData.showPrimaryButton && (
                             <a
                                 href={heroData.primaryButtonLink}
@@ -245,10 +254,12 @@ function Hero() {
                             </a>
                         )}
 
+                        {/* RESUME DOWNLOAD BUTTON */}
+
                         {heroData.showSecondaryButton && (
                             <a
-                                href={heroData.secondaryButtonLink}
-                                download
+                                href={RESUME_URL}
+                                download={RESUME_FILENAME}
                                 className={styles.secondaryButton}
                             >
                                 {heroData.secondaryButtonText}
